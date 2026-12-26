@@ -1,0 +1,27 @@
+PROCESSAMENTO V1.5 — Composteira, adubação e sombras dos ícones
+Instalação: extrair sobre V1.4 na raiz do projeto, preservando as pastas.
+
+Composteira: mantém as 16 receitas existentes: cinco fibras (1 fertilizante, 30 s)
+ou cinco vegetais iguais (2 fertilizantes, 45 s). Limite de 20 materiais, incluindo
+reservas incompletas. A lista mostra as reservas por tipo; fila sem lote completo
+pode ser cancelada. A produção atual não é cancelada. Não há XP novo.
+
+Fertilizante básico: selecionar na hotbar, ficar voltado para um terreno arado
+vazio ou plantação em crescimento e clicar com o botão direito, como no plantio.
+Uma unidade por aplicação válida. Não empilha. Pontos verdes no solo mostram a
+adubação. No próximo dia de crescimento regado e com espaço para o bônus, avança
+2 dias em vez de 1, consumindo a adubação. Se o cultivo só precisa de um dia,
+o bônus fica disponível para outro ciclo/planta. O efeito não substitui água e
+não muda as estações. Remover o solo com a picareta remove a adubação.
+O indicador é gravado no snapshot agrícola como campo bool opcional; saves antigos
+sem esse campo seguem funcionando. Fertilizante superior continua reservado.
+
+Sombras: usa silhueta escura 20%, deslocamento 2 px, filtro nearest. Ícones dos
+processadores, resultado de crafting, ingredientes, fornalhas, equipamentos,
+tooltips, arraste e notificações. Inventário, hotbar, baús e listas que já possuíam
+sombra não recebem duplicação. PNGs originais não foram modificados.
+
+Verificação: executar no Godot teste tests/test_compost_and_icon_shadow.gd e
+os testes das versões anteriores. O pacote foi revisado estaticamente, não foi
+executado no motor neste ambiente. A inserção de insumos diretamente nas máquinas
+pela hotbar e a animação de entrada continuam reservadas para V1.7.

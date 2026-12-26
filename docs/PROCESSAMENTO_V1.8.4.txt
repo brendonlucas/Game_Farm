@@ -1,0 +1,8 @@
+V1.8.4 — Nome dos itens no chão
+Aplicar sobre V1.8.3 na raiz do projeto.
+- Nome do banco de itens ao passar o mouse pela área do ícone no chão.
+- Sem limite de distância, estilo dos nomes de bancadas, sem interceptar cliques.
+- Um nome por cursor quando os drops se sobrepõem.
+- Oculto quando o mouse sai, durante inventário/pausa ou ao recolher.
+- Mantém as regras anteriores de magnetismo, coleta, posição, salvamento e sombras.
+Validação estática; teste no Godot pendente.

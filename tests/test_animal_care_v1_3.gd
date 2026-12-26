@@ -1,0 +1,30 @@
+extends SceneTree
+const A = preload("res://scripts/animals/AnimalManager.gd")
+func _initialize() -> void:
+	_run.call_deferred()
+func _run() -> void:
+	var before: Dictionary = Saves.current.duplicate(true)
+	Saves.current = {"id": "care_test"}
+	assert(A.build("coop")["ok"])
+	var first := str(A.create_animal("chicken", "A")["id"])
+	var second := str(A.create_animal("chicken", "B")["id"])
+	assert(A.supply_info("coop")["capacity"] == 8)
+	assert(A.deposit("coop", "food", 1) == 1)
+	assert(A.deposit("coop", "water", 99) == 8)
+	assert(A.feed_animal(first))
+	assert(not A.feed_animal(first))
+	A.advance_day()
+	var state := A.snapshot()
+	assert(state["animals"][first]["satiety"] == 100)
+	assert(state["animals"][second]["satiety"] == 100)
+	assert(A.supply_info("coop")["food"] == 0)
+	assert(A.supply_info("coop")["water"] == 6)
+	A.advance_day()
+	assert(A.snapshot()["animals"][first]["satiety"] == 70)
+	assert(not A.snapshot()["animals"][first]["fed_today"])
+	assert(A.deposit("barn", "food", 1) == 0)
+	assert(A.mark_grazed([first, second]))
+	assert(A.snapshot()["animals"][first]["satiety"] == 100)
+	Saves.current = before
+	print("Cuidados V1.3: OK")
+	quit()

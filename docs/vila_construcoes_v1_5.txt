@@ -1,0 +1,8 @@
+V1.5 — Construções experimentais
+Depende das etapas V1.1.1, V1.3 e V1.4.
+Abra scenes/world/village_buildings_demo.tscn com F6.
+8 construções; texturas nativas e ampliadas 2x sem suavização.
+Sprites adaptados da imagem conceitual gerada anteriormente; não são desenhados pixel a pixel.
+Cenas com colisão provisória de base e marcador Entrance para integração futura.
+Nenhuma interação, interior ou loja foi conectada.
+A demo é separada do mapa final, não altera saves.

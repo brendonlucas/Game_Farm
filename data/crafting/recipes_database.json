@@ -1,0 +1,2646 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "id": "corda",
+      "name": "Corda",
+      "station": "manual",
+      "min_station_tier": 1,
+      "output": {
+        "id": "corda",
+        "quantity": 1
+      },
+      "ingredients": {
+        "fibra": 5
+      },
+      "skill": "fabricacao",
+      "xp": 2,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "graveto",
+      "name": "Graveto",
+      "station": "manual",
+      "min_station_tier": 1,
+      "output": {
+        "id": "graveto",
+        "quantity": 3
+      },
+      "ingredients": {
+        "madeira": 1
+      },
+      "skill": "fabricacao",
+      "xp": 1,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "tocha",
+      "name": "Tocha",
+      "station": "manual",
+      "min_station_tier": 1,
+      "output": {
+        "id": "tocha",
+        "quantity": 2
+      },
+      "ingredients": {
+        "madeira": 1,
+        "carvao": 1
+      },
+      "skill": "fabricacao",
+      "xp": 3,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "bancada_trabalho",
+      "name": "Bancada de trabalho",
+      "station": "manual",
+      "min_station_tier": 1,
+      "output": {
+        "id": "bancada_trabalho",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 30,
+        "pedra": 10
+      },
+      "skill": "fabricacao",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "caminho_pedra",
+      "name": "Caminho de pedra",
+      "station": "manual",
+      "min_station_tier": 1,
+      "output": {
+        "id": "caminho_pedra",
+        "quantity": 1
+      },
+      "ingredients": {
+        "pedra": 2
+      },
+      "skill": "fabricacao",
+      "xp": 3,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "fornalha_1",
+      "name": "Fornalha I",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "fornalha_1",
+        "quantity": 1
+      },
+      "ingredients": {
+        "pedra": 25,
+        "minerio_ferro": 20
+      },
+      "skill": "fabricacao",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "fornalha_2",
+      "name": "Fornalha II",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "fornalha_2",
+        "quantity": 1
+      },
+      "ingredients": {
+        "pedra": 60,
+        "barra_ferro": 20,
+        "minerio_ouro": 20
+      },
+      "skill": "fabricacao",
+      "xp": 50,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "ferreiro_1",
+      "name": "Ferreiro I",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "ferreiro_1",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 20,
+        "pedra": 20,
+        "barra_cobre": 10
+      },
+      "skill": "fabricacao",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "ferreiro_2",
+      "name": "Ferreiro II",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "ferreiro_2",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 30,
+        "barra_ferro": 20,
+        "barra_ouro": 10
+      },
+      "skill": "fabricacao",
+      "xp": 50,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "carpintaria",
+      "name": "Carpintaria",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "carpintaria",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 50,
+        "barra_cobre": 10
+      },
+      "skill": "fabricacao",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "estacao_culinaria",
+      "name": "Estação de culinária",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "estacao_culinaria",
+        "quantity": 1
+      },
+      "ingredients": {
+        "pedra": 30,
+        "madeira": 20,
+        "barra_ferro": 5
+      },
+      "skill": "fabricacao",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "espantalho",
+      "name": "Espantalho",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "espantalho",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 50,
+        "fibra": 20
+      },
+      "skill": "fabricacao",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "aspersor_1",
+      "name": "Aspersor I",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "aspersor_1",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ferro": 5,
+        "pedra": 5
+      },
+      "skill": "fabricacao",
+      "xp": 15,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "aspersor_2",
+      "name": "Aspersor II",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "aspersor_2",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ouro": 5,
+        "barra_ferro": 5
+      },
+      "skill": "fabricacao",
+      "xp": 25,
+      "unlock": {
+        "type": "skill",
+        "level": 6
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "aspersor_3",
+      "name": "Aspersor III",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "aspersor_3",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_mithril": 5,
+        "barra_ouro": 5
+      },
+      "skill": "fabricacao",
+      "xp": 40,
+      "unlock": {
+        "type": "skill",
+        "level": 9
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "maquina_maionese",
+      "name": "Máquina de maionese",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "maquina_maionese",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 15,
+        "pedra": 15
+      },
+      "skill": "fabricacao",
+      "xp": 20,
+      "unlock": {
+        "type": "skill",
+        "level": 2
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "gerador_sementes",
+      "name": "Gerador de sementes",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "gerador_sementes",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 25,
+        "carvao": 10
+      },
+      "skill": "fabricacao",
+      "xp": 25,
+      "unlock": {
+        "type": "skill",
+        "level": 4
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "composteira",
+      "name": "Composteira",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "composteira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 20,
+        "fibra": 15
+      },
+      "skill": "fabricacao",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "luminaria",
+      "name": "Luminária",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "luminaria",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 10,
+        "carvao": 2
+      },
+      "skill": "fabricacao",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "maquina_geleia",
+      "name": "Máquina de geleia",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "maquina_geleia",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 30,
+        "pedra": 10,
+        "carvao": 5
+      },
+      "skill": "fabricacao",
+      "xp": 20,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "maquina_queijo",
+      "name": "Máquina de queijo",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "maquina_queijo",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 30,
+        "pedra": 15,
+        "barra_cobre": 5
+      },
+      "skill": "fabricacao",
+      "xp": 25,
+      "unlock": {
+        "type": "skill",
+        "level": 4
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "pending_item_registration"
+    },
+    {
+      "id": "barra_cobre",
+      "name": "Barra de Cobre",
+      "station": "furnace",
+      "min_station_tier": 1,
+      "output": {
+        "id": "barra_cobre",
+        "quantity": 1
+      },
+      "ingredients": {
+        "minerio_cobre": 5
+      },
+      "skill": "metalurgia",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {
+        "1": 20,
+        "2": 10
+      },
+      "fuel_per_unit": 1,
+      "mode": "timed",
+      "status": "ready"
+    },
+    {
+      "id": "machado_cobre",
+      "name": "Machado de Cobre",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "machado_cobre",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_cobre": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "picareta_cobre",
+      "name": "Picareta de Cobre",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "picareta_cobre",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_cobre": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "enxada_cobre",
+      "name": "Enxada de Cobre",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "enxada_cobre",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_cobre": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "foice_cobre",
+      "name": "Foice de Cobre",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "foice_cobre",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_cobre": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "regador_cobre",
+      "name": "Regador de Cobre",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "regador_cobre",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_cobre": 5,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "espada_cobre",
+      "name": "Espada de Cobre",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "espada_cobre",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_cobre": 6,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "barra_ferro",
+      "name": "Barra de Ferro",
+      "station": "furnace",
+      "min_station_tier": 1,
+      "output": {
+        "id": "barra_ferro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "minerio_ferro": 5
+      },
+      "skill": "metalurgia",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {
+        "1": 30,
+        "2": 10
+      },
+      "fuel_per_unit": 1,
+      "mode": "timed",
+      "status": "ready"
+    },
+    {
+      "id": "machado_ferro",
+      "name": "Machado de Ferro",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "machado_ferro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ferro": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "picareta_ferro",
+      "name": "Picareta de Ferro",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "picareta_ferro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ferro": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "enxada_ferro",
+      "name": "Enxada de Ferro",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "enxada_ferro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ferro": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "foice_ferro",
+      "name": "Foice de Ferro",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "foice_ferro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ferro": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "regador_ferro",
+      "name": "Regador de Ferro",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "regador_ferro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ferro": 5,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "espada_ferro",
+      "name": "Espada de Ferro",
+      "station": "smith",
+      "min_station_tier": 1,
+      "output": {
+        "id": "espada_ferro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ferro": 6,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "barra_ouro",
+      "name": "Barra de Ouro",
+      "station": "furnace",
+      "min_station_tier": 2,
+      "output": {
+        "id": "barra_ouro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "minerio_ouro": 5
+      },
+      "skill": "metalurgia",
+      "xp": 12,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {
+        "2": 20
+      },
+      "fuel_per_unit": 2,
+      "mode": "timed",
+      "status": "ready"
+    },
+    {
+      "id": "machado_ouro",
+      "name": "Machado de Ouro",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "machado_ouro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ouro": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 40,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "picareta_ouro",
+      "name": "Picareta de Ouro",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "picareta_ouro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ouro": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 40,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "enxada_ouro",
+      "name": "Enxada de Ouro",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "enxada_ouro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ouro": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 40,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "foice_ouro",
+      "name": "Foice de Ouro",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "foice_ouro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ouro": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 40,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "regador_ouro",
+      "name": "Regador de Ouro",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "regador_ouro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ouro": 5,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 40,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "espada_ouro",
+      "name": "Espada de Ouro",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "espada_ouro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_ouro": 6,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 40,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "barra_mithril",
+      "name": "Barra de Mithril",
+      "station": "furnace",
+      "min_station_tier": 2,
+      "output": {
+        "id": "barra_mithril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "minerio_mithril": 5
+      },
+      "skill": "metalurgia",
+      "xp": 18,
+      "unlock": {
+        "type": "skill",
+        "level": 8
+      },
+      "duration_seconds": {
+        "2": 20
+      },
+      "fuel_per_unit": 2,
+      "mode": "timed",
+      "status": "ready"
+    },
+    {
+      "id": "machado_mithril",
+      "name": "Machado de Mithril",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "machado_mithril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_mithril": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 60,
+      "unlock": {
+        "type": "skill",
+        "level": 8
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "picareta_mithril",
+      "name": "Picareta de Mithril",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "picareta_mithril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_mithril": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 60,
+      "unlock": {
+        "type": "skill",
+        "level": 8
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "enxada_mithril",
+      "name": "Enxada de Mithril",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "enxada_mithril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_mithril": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 60,
+      "unlock": {
+        "type": "skill",
+        "level": 8
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "foice_mithril",
+      "name": "Foice de Mithril",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "foice_mithril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_mithril": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 60,
+      "unlock": {
+        "type": "skill",
+        "level": 8
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "regador_mithril",
+      "name": "Regador de Mithril",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "regador_mithril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_mithril": 5,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 60,
+      "unlock": {
+        "type": "skill",
+        "level": 8
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "espada_mithril",
+      "name": "Espada de Mithril",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "espada_mithril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_mithril": 6,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 60,
+      "unlock": {
+        "type": "skill",
+        "level": 8
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "barra_diamante",
+      "name": "Barra de Diamante",
+      "station": "furnace",
+      "min_station_tier": 2,
+      "output": {
+        "id": "barra_diamante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "minerio_diamante": 5
+      },
+      "skill": "metalurgia",
+      "xp": 25,
+      "unlock": {
+        "type": "skill",
+        "level": 12
+      },
+      "duration_seconds": {
+        "2": 30
+      },
+      "fuel_per_unit": 3,
+      "mode": "timed",
+      "status": "ready"
+    },
+    {
+      "id": "machado_diamante",
+      "name": "Machado de Diamante",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "machado_diamante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_diamante": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 80,
+      "unlock": {
+        "type": "skill",
+        "level": 12
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "picareta_diamante",
+      "name": "Picareta de Diamante",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "picareta_diamante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_diamante": 5,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 80,
+      "unlock": {
+        "type": "skill",
+        "level": 12
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "enxada_diamante",
+      "name": "Enxada de Diamante",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "enxada_diamante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_diamante": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 80,
+      "unlock": {
+        "type": "skill",
+        "level": 12
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "foice_diamante",
+      "name": "Foice de Diamante",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "foice_diamante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_diamante": 3,
+        "madeira": 5
+      },
+      "skill": "ferraria",
+      "xp": 80,
+      "unlock": {
+        "type": "skill",
+        "level": 12
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "regador_diamante",
+      "name": "Regador de Diamante",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "regador_diamante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_diamante": 5,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 80,
+      "unlock": {
+        "type": "skill",
+        "level": 12
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "espada_diamante",
+      "name": "Espada de Diamante",
+      "station": "smith",
+      "min_station_tier": 2,
+      "output": {
+        "id": "espada_diamante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "barra_diamante": 6,
+        "madeira": 2
+      },
+      "skill": "ferraria",
+      "xp": 80,
+      "unlock": {
+        "type": "skill",
+        "level": 12
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "tabua_madeira",
+      "name": "Tábua de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "tabua_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 2
+      },
+      "skill": "carpintaria",
+      "xp": 2,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "bau_madeira",
+      "name": "Baú de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "bau_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 50
+      },
+      "skill": "carpintaria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "bau_reforcado",
+      "name": "Baú reforçado",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "bau_reforcado",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 30,
+        "barra_ferro": 10
+      },
+      "skill": "carpintaria",
+      "xp": 35,
+      "unlock": {
+        "type": "skill",
+        "level": 4
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "cerca_madeira",
+      "name": "Cerca de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "cerca_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 2
+      },
+      "skill": "carpintaria",
+      "xp": 3,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "cerca_reforcada",
+      "name": "Cerca reforçada",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "cerca_reforcada",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 2,
+        "barra_ferro": 1
+      },
+      "skill": "carpintaria",
+      "xp": 5,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "portao_madeira",
+      "name": "Portão de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "portao_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 10
+      },
+      "skill": "carpintaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "piso_madeira",
+      "name": "Piso de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "piso_madeira",
+        "quantity": 2
+      },
+      "ingredients": {
+        "tabua_madeira": 1
+      },
+      "skill": "carpintaria",
+      "xp": 3,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "mesa_madeira",
+      "name": "Mesa de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "mesa_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 15
+      },
+      "skill": "carpintaria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "cadeira_madeira",
+      "name": "Cadeira de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "cadeira_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 5
+      },
+      "skill": "carpintaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "banco_madeira",
+      "name": "Banco de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "banco_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 10
+      },
+      "skill": "carpintaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "cama_solteiro",
+      "name": "Cama de solteiro",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "cama_solteiro",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 20,
+        "fibra": 20
+      },
+      "skill": "carpintaria",
+      "xp": 20,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "cama_casal",
+      "name": "Cama de casal",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "cama_casal",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 35,
+        "fibra": 40
+      },
+      "skill": "carpintaria",
+      "xp": 35,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "barril",
+      "name": "Barril",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "barril",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 30,
+        "barra_ferro": 1
+      },
+      "skill": "carpintaria",
+      "xp": 15,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "placa_madeira",
+      "name": "Placa de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "placa_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 5
+      },
+      "skill": "carpintaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "vaso_madeira",
+      "name": "Vaso decorativo de madeira",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "vaso_madeira",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 5
+      },
+      "skill": "carpintaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "estante",
+      "name": "Estante",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "estante",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 20
+      },
+      "skill": "carpintaria",
+      "xp": 20,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "armario",
+      "name": "Armário",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "armario",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tabua_madeira": 30
+      },
+      "skill": "carpintaria",
+      "xp": 30,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "caixa_vendas",
+      "name": "Caixa de vendas",
+      "station": "carpentry",
+      "min_station_tier": 1,
+      "output": {
+        "id": "caixa_vendas",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 30,
+        "barra_cobre": 5
+      },
+      "skill": "carpintaria",
+      "xp": 25,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "pao",
+      "name": "Pão",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "pao",
+        "quantity": 1
+      },
+      "ingredients": {
+        "trigo": 3
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "ovo_frito",
+      "name": "Ovo frito",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "ovo_frito",
+        "quantity": 1
+      },
+      "ingredients": {
+        "ovo": 1
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "omelete",
+      "name": "Omelete",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "omelete",
+        "quantity": 1
+      },
+      "ingredients": {
+        "ovo": 2,
+        "leite": 1
+      },
+      "skill": "culinaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "batata_assada",
+      "name": "Batata assada",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "batata_assada",
+        "quantity": 1
+      },
+      "ingredients": {
+        "batata": 1
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "milho_cozido",
+      "name": "Milho cozido",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "milho_cozido",
+        "quantity": 1
+      },
+      "ingredients": {
+        "milho": 1
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "carne_assada",
+      "name": "Carne assada",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "carne_assada",
+        "quantity": 1
+      },
+      "ingredients": {
+        "carne": 1
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "frango_assado",
+      "name": "Frango assado",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "frango_assado",
+        "quantity": 1
+      },
+      "ingredients": {
+        "carne_de_galinha": 1
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "peixe_grelhado",
+      "name": "Peixe grelhado",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "peixe_grelhado",
+        "quantity": 1
+      },
+      "ingredients": {
+        "peixe": 1
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "salada_simples",
+      "name": "Salada simples",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "salada_simples",
+        "quantity": 1
+      },
+      "ingredients": {
+        "alface": 1,
+        "tomate": 1
+      },
+      "skill": "culinaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "salada_completa",
+      "name": "Salada completa",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "salada_completa",
+        "quantity": 1
+      },
+      "ingredients": {
+        "alface": 1,
+        "tomate": 1,
+        "cenoura": 1,
+        "cebola": 1
+      },
+      "skill": "culinaria",
+      "xp": 20,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "sopa_legumes",
+      "name": "Sopa de legumes",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "sopa_legumes",
+        "quantity": 1
+      },
+      "ingredients": {
+        "batata": 1,
+        "cenoura": 1,
+        "cebola": 1
+      },
+      "skill": "culinaria",
+      "xp": 15,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "sopa_abobora",
+      "name": "Sopa de abóbora",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "sopa_abobora",
+        "quantity": 1
+      },
+      "ingredients": {
+        "abobora": 1,
+        "leite": 1
+      },
+      "skill": "culinaria",
+      "xp": 15,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "ensopado_carne",
+      "name": "Ensopado de carne",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "ensopado_carne",
+        "quantity": 1
+      },
+      "ingredients": {
+        "carne": 1,
+        "batata": 1,
+        "cenoura": 1
+      },
+      "skill": "culinaria",
+      "xp": 20,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "sopa_peixe",
+      "name": "Sopa de peixe",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "sopa_peixe",
+        "quantity": 1
+      },
+      "ingredients": {
+        "peixe": 1,
+        "cebola": 1,
+        "batata": 1
+      },
+      "skill": "culinaria",
+      "xp": 15,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "sanduiche",
+      "name": "Sanduíche",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "sanduiche",
+        "quantity": 1
+      },
+      "ingredients": {
+        "pao": 1,
+        "carne": 1,
+        "alface": 1
+      },
+      "skill": "culinaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "salada_frutas",
+      "name": "Salada de frutas",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "salada_frutas",
+        "quantity": 1
+      },
+      "ingredients": {
+        "maca": 1,
+        "banana": 1,
+        "manga": 1
+      },
+      "skill": "culinaria",
+      "xp": 15,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "feijao_temperado",
+      "name": "Feijão temperado",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "feijao_temperado",
+        "quantity": 1
+      },
+      "ingredients": {
+        "feijao": 2,
+        "alho": 1
+      },
+      "skill": "culinaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "berinjela_assada",
+      "name": "Berinjela assada",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "berinjela_assada",
+        "quantity": 1
+      },
+      "ingredients": {
+        "berinjela": 1,
+        "alho": 1
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "suco_maca",
+      "name": "Suco de maçã",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "suco_maca",
+        "quantity": 1
+      },
+      "ingredients": {
+        "maca": 2
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "suco_laranja",
+      "name": "Suco de laranja",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "suco_laranja",
+        "quantity": 1
+      },
+      "ingredients": {
+        "laranja": 2
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "suco_manga",
+      "name": "Suco de manga",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "suco_manga",
+        "quantity": 1
+      },
+      "ingredients": {
+        "manga": 2
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "suco_carambola",
+      "name": "Suco de carambola",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "suco_carambola",
+        "quantity": 1
+      },
+      "ingredients": {
+        "carambola": 2
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "suco_pera",
+      "name": "Suco de pera",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "suco_pera",
+        "quantity": 1
+      },
+      "ingredients": {
+        "pera": 2
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "agua_coco",
+      "name": "Água de coco",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "agua_coco",
+        "quantity": 1
+      },
+      "ingredients": {
+        "coco": 1
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "vitamina_banana",
+      "name": "Vitamina de banana",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "vitamina_banana",
+        "quantity": 1
+      },
+      "ingredients": {
+        "banana": 2,
+        "leite": 1
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "bolo_simples",
+      "name": "Bolo simples",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "bolo_simples",
+        "quantity": 1
+      },
+      "ingredients": {
+        "trigo": 3,
+        "ovo": 2,
+        "leite": 1,
+        "cana_de_acucar": 1
+      },
+      "skill": "culinaria",
+      "xp": 25,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "maca_caramelizada",
+      "name": "Maçã caramelizada",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "maca_caramelizada",
+        "quantity": 1
+      },
+      "ingredients": {
+        "maca": 1,
+        "cana_de_acucar": 1
+      },
+      "skill": "culinaria",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "leite_mel",
+      "name": "Leite com mel",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "leite_mel",
+        "quantity": 1
+      },
+      "ingredients": {
+        "leite": 1,
+        "mel": 1
+      },
+      "skill": "culinaria",
+      "xp": 8,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "bancada_construcoes",
+      "name": "Bancada de Gestão da Fazenda",
+      "station": "manual",
+      "min_station_tier": 1,
+      "output": {
+        "id": "bancada_construcoes",
+        "quantity": 1
+      },
+      "ingredients": {
+        "madeira": 20,
+        "pedra": 5
+      },
+      "skill": "fabricacao",
+      "xp": 10,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "espaguete",
+      "name": "Espaguete",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "espaguete",
+        "quantity": 1
+      },
+      "ingredients": {
+        "trigo": 3,
+        "tomate": 1
+      },
+      "skill": "culinaria",
+      "xp": 12,
+      "unlock": {
+        "type": "skill",
+        "level": 2
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "torta_maca",
+      "name": "Torta de maçã",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "torta_maca",
+        "quantity": 1
+      },
+      "ingredients": {
+        "maca": 2,
+        "trigo": 2,
+        "cana_de_acucar": 1,
+        "ovo": 1
+      },
+      "skill": "culinaria",
+      "xp": 20,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "torta_morango",
+      "name": "Torta de morango",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "torta_morango",
+        "quantity": 1
+      },
+      "ingredients": {
+        "morango": 2,
+        "trigo": 2,
+        "cana_de_acucar": 1,
+        "ovo": 1
+      },
+      "skill": "culinaria",
+      "xp": 20,
+      "unlock": {
+        "type": "skill",
+        "level": 4
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "cafe",
+      "name": "Café",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "cafe",
+        "quantity": 1
+      },
+      "ingredients": {
+        "grao_cafe": 2
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "cha",
+      "name": "Chá",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "cha",
+        "quantity": 1
+      },
+      "ingredients": {
+        "folha_cha": 2
+      },
+      "skill": "culinaria",
+      "xp": 5,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "costela_assada",
+      "name": "Costela assada",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "costela_assada",
+        "quantity": 1
+      },
+      "ingredients": {
+        "carne": 2,
+        "alho": 1
+      },
+      "skill": "culinaria",
+      "xp": 15,
+      "unlock": {
+        "type": "skill",
+        "level": 3
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "lasanha",
+      "name": "Lasanha",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "lasanha",
+        "quantity": 1
+      },
+      "ingredients": {
+        "trigo": 3,
+        "carne": 1,
+        "tomate": 1,
+        "queijo": 1
+      },
+      "skill": "culinaria",
+      "xp": 25,
+      "unlock": {
+        "type": "skill",
+        "level": 5
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "risoto_cogumelos",
+      "name": "Risoto de cogumelos",
+      "station": "cooking",
+      "min_station_tier": 1,
+      "output": {
+        "id": "risoto_cogumelos",
+        "quantity": 1
+      },
+      "ingredients": {
+        "arroz": 3,
+        "cogumelo": 2,
+        "queijo": 1
+      },
+      "skill": "culinaria",
+      "xp": 20,
+      "unlock": {
+        "type": "skill",
+        "level": 4
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "tecido",
+      "name": "Tecido",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "tecido",
+        "quantity": 1
+      },
+      "ingredients": {
+        "algodao": 2
+      },
+      "skill": "fabricacao",
+      "xp": 7,
+      "unlock": {
+        "type": "basic"
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    },
+    {
+      "id": "tecido_fino",
+      "name": "Tecido fino",
+      "station": "workbench",
+      "min_station_tier": 1,
+      "output": {
+        "id": "tecido_fino",
+        "quantity": 1
+      },
+      "ingredients": {
+        "tecido": 1,
+        "la": 1
+      },
+      "skill": "fabricacao",
+      "xp": 15,
+      "unlock": {
+        "type": "skill",
+        "level": 4
+      },
+      "duration_seconds": {},
+      "fuel_per_unit": 0,
+      "mode": "instant",
+      "status": "ready"
+    }
+  ]
+}

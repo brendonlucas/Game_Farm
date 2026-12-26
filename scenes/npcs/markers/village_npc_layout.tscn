@@ -1,0 +1,382 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_point.tscn" id="point"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="VillageNPCLayout" type="Node2D"]
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "village"
+bounds = Rect2(0, 0, 2688, 1504)
+cell_size = 16
+agent_radius = 12.0
+
+[node name="cece_house_door" parent="." instance=ExtResource("transition")]
+position = Vector2(1648, 485)
+map_id = "village"
+point_id = "cece_house_door"
+facing = "up"
+target_map_id = "cece_house"
+target_point_id = "house_entry"
+
+[node name="general_store_door" parent="." instance=ExtResource("transition")]
+position = Vector2(1216, 648)
+map_id = "village"
+point_id = "general_store_door"
+facing = "up"
+target_map_id = "general_store"
+target_point_id = "store_entrance"
+
+[node name="tavern_door" parent="." instance=ExtResource("transition")]
+position = Vector2(425, 1304)
+map_id = "village"
+point_id = "tavern_door"
+facing = "up"
+target_map_id = "tavern"
+target_point_id = "tavern_entry"
+
+[node name="animal_shop_door" parent="." instance=ExtResource("transition")]
+position = Vector2(2180, 1170)
+map_id = "village"
+point_id = "animal_shop_door"
+facing = "up"
+target_map_id = "animal_shop"
+target_point_id = "animal_shop_entry"
+
+[node name="blacksmith_door" parent="." instance=ExtResource("transition")]
+position = Vector2(552, 423)
+map_id = "village"
+point_id = "blacksmith_door"
+facing = "up"
+target_map_id = "blacksmith"
+target_point_id = "blacksmith_entry"
+
+[node name="carpentry_door" parent="." instance=ExtResource("transition")]
+position = Vector2(1800, 1390)
+map_id = "village"
+point_id = "carpentry_door"
+facing = "up"
+target_map_id = "carpentry"
+target_point_id = "carpentry_entry"
+
+[node name="cece_start" parent="." instance=ExtResource("point")]
+position = Vector2(1690, 525)
+map_id = "village"
+point_id = "cece_start"
+
+[node name="julia_start" parent="." instance=ExtResource("point")]
+position = Vector2(1580, 850)
+map_id = "village"
+point_id = "julia_start"
+
+[node name="luna_start" parent="." instance=ExtResource("point")]
+position = Vector2(600, 455)
+map_id = "village"
+point_id = "luna_start"
+
+[node name="eduardo_start" parent="." instance=ExtResource("point")]
+position = Vector2(650, 455)
+map_id = "village"
+point_id = "eduardo_start"
+
+[node name="astrid_start" parent="." instance=ExtResource("point")]
+position = Vector2(2145, 1210)
+map_id = "village"
+point_id = "astrid_start"
+
+[node name="patricia_start" parent="." instance=ExtResource("point")]
+position = Vector2(2230, 1210)
+map_id = "village"
+point_id = "patricia_start"
+
+[node name="luiz_start" parent="." instance=ExtResource("point")]
+position = Vector2(1160, 680)
+map_id = "village"
+point_id = "luiz_start"
+
+[node name="elizabeth_start" parent="." instance=ExtResource("point")]
+position = Vector2(2200, 1235)
+map_id = "village"
+point_id = "elizabeth_start"
+
+[node name="matilda_start" parent="." instance=ExtResource("point")]
+position = Vector2(465, 1320)
+map_id = "village"
+point_id = "matilda_start"
+
+[node name="antonio_start" parent="." instance=ExtResource("point")]
+position = Vector2(970, 760)
+map_id = "village"
+point_id = "antonio_start"
+
+[node name="rodrigo_start" parent="." instance=ExtResource("point")]
+position = Vector2(920, 1375)
+map_id = "village"
+point_id = "rodrigo_start"
+
+[node name="matheus_start" parent="." instance=ExtResource("point")]
+position = Vector2(1780, 1430)
+map_id = "village"
+point_id = "matheus_start"
+
+[node name="liza_start" parent="." instance=ExtResource("point")]
+position = Vector2(1840, 1430)
+map_id = "village"
+point_id = "liza_start"
+
+[node name="town_square" parent="." instance=ExtResource("activity")]
+position = Vector2(960, 920)
+map_id = "village"
+point_id = "town_square"
+activity_id = "leisure"
+facing = "down"
+
+[node name="cece_flowers" parent="." instance=ExtResource("activity")]
+position = Vector2(1800, 530)
+map_id = "village"
+point_id = "cece_flowers"
+activity_id = "idle"
+facing = "down"
+
+[node name="square_bench" parent="." instance=ExtResource("activity")]
+position = Vector2(790, 1000)
+map_id = "village"
+point_id = "square_bench"
+activity_id = "rest"
+facing = "down"
+
+[node name="village_gate" parent="." instance=ExtResource("activity")]
+position = Vector2(2560, 540)
+map_id = "village"
+point_id = "village_gate"
+activity_id = "travel"
+facing = "down"
+
+[node name="farm_gate" parent="." instance=ExtResource("activity")]
+position = Vector2(2590, 540)
+map_id = "village"
+point_id = "farm_gate"
+activity_id = "travel"
+facing = "down"
+
+[node name="village_lake_path" parent="." instance=ExtResource("transition")]
+position = Vector2(2586, 1238)
+map_id = "village"
+point_id = "village_lake_path"
+facing = "right"
+target_map_id = "path_village_lake"
+target_point_id = "path_village_entry"
+
+[node name="miranda_house_door" parent="." instance=ExtResource("transition")]
+position = Vector2(1510, 830)
+map_id = "village"
+point_id = "miranda_house_door"
+facing = "up"
+target_map_id = "miranda_house"
+target_point_id = "miranda_entry"
+
+[node name="village_forest" parent="." instance=ExtResource("transition")]
+position = Vector2(1381, 127)
+map_id = "village"
+point_id = "village_forest"
+facing = "up"
+target_map_id = "forest"
+target_point_id = "forest_village"
+
+[node name="village_beach" parent="." instance=ExtResource("transition")]
+position = Vector2(944, 1423)
+map_id = "village"
+point_id = "village_beach"
+facing = "down"
+target_map_id = "beach"
+target_point_id = "beach_village"
+
+[node name="julia_investigation" parent="." instance=ExtResource("activity")]
+position = Vector2(1500, 690)
+map_id = "village"
+point_id = "julia_investigation"
+facing = "down"
+activity_id = "investigate"
+
+[node name="julia_square" parent="." instance=ExtResource("activity")]
+position = Vector2(1000, 920)
+map_id = "village"
+point_id = "julia_square"
+facing = "down"
+activity_id = "socialize"
+
+[node name="luiz_square" parent="." instance=ExtResource("activity")]
+position = Vector2(1040, 960)
+map_id = "village"
+point_id = "luiz_square"
+facing = "down"
+activity_id = "leisure"
+
+[node name="elizabeth_square" parent="." instance=ExtResource("activity")]
+position = Vector2(1000, 1000)
+map_id = "village"
+point_id = "elizabeth_square"
+facing = "down"
+activity_id = "leisure"
+
+[node name="elizabeth_visit" parent="." instance=ExtResource("activity")]
+position = Vector2(2190, 1250)
+map_id = "village"
+point_id = "elizabeth_visit"
+facing = "down"
+activity_id = "socialize"
+
+[node name="macedo_house_door" parent="." instance=ExtResource("transition")]
+position = Vector2(690, 490)
+map_id = "village"
+point_id = "macedo_house_door"
+facing = "up"
+target_map_id = "macedo_house"
+target_point_id = "macedo_entry"
+
+[node name="luna_training" parent="." instance=ExtResource("activity")]
+position = Vector2(690, 550)
+map_id = "village"
+point_id = "luna_training"
+facing = "down"
+activity_id = "training"
+
+[node name="luna_square" parent="." instance=ExtResource("activity")]
+position = Vector2(1080, 920)
+map_id = "village"
+point_id = "luna_square"
+facing = "down"
+activity_id = "leisure"
+
+[node name="almeida_house_door" parent="." instance=ExtResource("transition")]
+position = Vector2(2070, 1210)
+map_id = "village"
+point_id = "almeida_house_door"
+facing = "up"
+target_map_id = "almeida_house"
+target_point_id = "almeida_entry"
+
+[node name="atelier_door" parent="." instance=ExtResource("transition")]
+position = Vector2(1980, 1210)
+map_id = "village"
+point_id = "atelier_door"
+facing = "up"
+target_map_id = "atelier"
+target_point_id = "atelier_entry"
+
+[node name="astrid_square" parent="." instance=ExtResource("activity")]
+position = Vector2(920, 960)
+map_id = "village"
+point_id = "astrid_square"
+facing = "up"
+activity_id = "leisure"
+
+[node name="patricia_square" parent="." instance=ExtResource("activity")]
+position = Vector2(920, 1000)
+map_id = "village"
+point_id = "patricia_square"
+facing = "up"
+activity_id = "leisure"
+
+[node name="carvalho_house_door" parent="." instance=ExtResource("transition")]
+position = Vector2(1740, 1240)
+map_id = "village"
+point_id = "carvalho_house_door"
+facing = "up"
+target_map_id = "carvalho_house"
+target_point_id = "carvalho_entry"
+
+[node name="matheus_construction" parent="." instance=ExtResource("activity")]
+position = Vector2(1780, 1330)
+map_id = "village"
+point_id = "matheus_construction"
+facing = "up"
+activity_id = "construction"
+
+[node name="liza_construction" parent="." instance=ExtResource("activity")]
+position = Vector2(1820, 1330)
+map_id = "village"
+point_id = "liza_construction"
+facing = "up"
+activity_id = "inspect_construction"
+
+[node name="matheus_couple_walk" parent="." instance=ExtResource("activity")]
+position = Vector2(1040, 1040)
+map_id = "village"
+point_id = "matheus_couple_walk"
+facing = "down"
+activity_id = "leisure"
+
+[node name="liza_couple_walk" parent="." instance=ExtResource("activity")]
+position = Vector2(1080, 1040)
+map_id = "village"
+point_id = "liza_couple_walk"
+facing = "down"
+activity_id = "leisure"
+
+[node name="antonio_house_door" parent="." instance=ExtResource("transition")]
+position = Vector2(1010, 700)
+map_id = "village"
+point_id = "antonio_house_door"
+facing = "up"
+target_map_id = "antonio_house"
+target_point_id = "antonio_entry"
+
+[node name="town_hall_door" parent="." instance=ExtResource("transition")]
+position = Vector2(970, 800)
+map_id = "village"
+point_id = "town_hall_door"
+facing = "up"
+target_map_id = "town_hall"
+target_point_id = "town_hall_entry"
+
+[node name="matilda_square" parent="." instance=ExtResource("activity")]
+position = Vector2(880, 920)
+map_id = "village"
+point_id = "matilda_square"
+facing = "up"
+activity_id = "leisure"
+
+[node name="matilda_shopping" parent="." instance=ExtResource("activity")]
+position = Vector2(1260, 688)
+map_id = "village"
+point_id = "matilda_shopping"
+facing = "up"
+activity_id = "shopping"
+
+[node name="antonio_square" parent="." instance=ExtResource("activity")]
+position = Vector2(960, 880)
+map_id = "village"
+point_id = "antonio_square"
+facing = "up"
+activity_id = "socialize"
+
+[node name="antonio_store_visit" parent="." instance=ExtResource("activity")]
+position = Vector2(1260, 650)
+map_id = "village"
+point_id = "antonio_store_visit"
+facing = "up"
+activity_id = "inspect_commerce"
+
+[node name="antonio_smith_visit" parent="." instance=ExtResource("activity")]
+position = Vector2(600, 405)
+map_id = "village"
+point_id = "antonio_smith_visit"
+facing = "up"
+activity_id = "inspect_commerce"
+
+[node name="antonio_build_visit" parent="." instance=ExtResource("activity")]
+position = Vector2(1750, 1390)
+map_id = "village"
+point_id = "antonio_build_visit"
+facing = "up"
+activity_id = "inspect_commerce"
+
+[node name="antonio_garden" parent="." instance=ExtResource("activity")]
+position = Vector2(1060, 720)
+map_id = "village"
+point_id = "antonio_garden"
+facing = "up"
+activity_id = "gardening"

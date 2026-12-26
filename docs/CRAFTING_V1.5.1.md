@@ -1,0 +1,4 @@
+# Crafting V1.5.1 — tempo real
+Instalar sobre V1.5. Bancadas físicas não pausam o relógio do mundo; inventário comum mantém a pausa original.
+Fornalhas: valores numéricos anteriores agora em segundos reais (10, 20, 30). O relógio monotônico independe do calendário, inclusive de sono e comandos de debug. Pausa geral e jogo fechado não avançam a produção; apenas mapa carregado. Contador e progresso atualizam com painel aberto. Estado antigo preserva quantidade, reserva e proporção restante, interpretando os valores de duração e saldo como segundos.
+Teste: abrir bancada e verificar relógio; iniciar várias barras, observar painel aberto e coletar sem fechar; abrir pausa e voltar; alterar hora pelo debug; salvar/carregar e conferir saldo e reserva. Teste headless do núcleo em tests/test_furnace_production.gd. Engine não disponível neste ambiente.

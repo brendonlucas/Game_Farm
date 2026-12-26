@@ -1,0 +1,10 @@
+PROCESSAMENTO V1.4 — Geleias e destaque de estações
+Instalar sobre V1.3, extraindo os caminhos relativos na raiz do projeto.
+
+- Sete receitas já cadastradas no núcleo: maçã, laranja, pera, banana, carambola, manga, coco. Cada fruta gera uma geleia correspondente em 60 segundos; fila FIFO com até 20 frutas, sabores independentes no estoque e no save.
+- Painel de geleia: sete linhas mais compactas, quantidade no inventário e pronta por sabor, resumo do estoque, tooltip na fila e nos produtos. Recolher continua recolhendo todos os sabores que couberem no inventário.
+- Hover das 12 estações: bancada de trabalho, ferreiros I/II, fornalhas I/II, carpintaria, culinária e cinco processadoras. Nome do banco de itens, acima da sprite; contorno dourado de 1 pixel na silhueta, acompanha o quadro animado. Sem verificação de distância para o hover. A interação, remoção e fabricação mantêm o alcance original. Baús mantêm regra anterior. Interface aberta ou mouse sobre controles oculta o destaque. Sem mudanças nas colisões, iluminação ou save.
+- O núcleo V1.3 e as sprites V1.1 não precisam ser substituídos. A inserção pela hotbar continua reservada para V1.7.
+
+Teste proposto: godot --headless --path . --script res://tests/test_jam_and_station_hover.gd
+Validação estática e ZIP conferidos; execução no Godot ainda pendente.

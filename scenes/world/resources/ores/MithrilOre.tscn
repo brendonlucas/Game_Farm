@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ResourceNode.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/LootEntry.gd" id="2"]
+
+[sub_resource type="Resource" id="Loot_0"]
+script = ExtResource("2")
+item_id = "minerio_mithril"
+min_amount = 1
+max_amount = 4
+chance_percent = 100.0
+
+[sub_resource type="Resource" id="Loot_1"]
+script = ExtResource("2")
+item_id = "safira"
+min_amount = 1
+max_amount = 1
+chance_percent = 8.0
+
+[sub_resource type="Resource" id="Loot_2"]
+script = ExtResource("2")
+item_id = "esmeralda"
+min_amount = 1
+max_amount = 1
+chance_percent = 5.0
+
+[node name="MithrilOre" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+texture_scale = 0.55
+resource_name = "Minério de mithril"
+minimum_tier = 3
+resistance = 12
+reward_id = "minerio_mithril"
+reward_xp = 20
+ore_color = Color(0.5450980392156862, 0.3215686274509804, 0.8549019607843137, 1)
+ore_icon_path = "res://assets/items/ores/minerio_mithril.png"
+loot_table = Array[Resource]([SubResource("Loot_0"), SubResource("Loot_1"), SubResource("Loot_2")])

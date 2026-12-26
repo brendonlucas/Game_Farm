@@ -1,0 +1,25 @@
+Cursor Dinâmico V1.1 — Gerenciador universal
+Base: Cursor V1.0. Extraia na raiz do projeto. Não substitui project.godot.
+
+O gerenciador mantém as 30 texturas e hotspots da V1.0 carregados.
+Atualiza apenas a seta quando a variante muda; as outras formas nativas permanecem.
+Restaura a seta ao trocar de cena, perder foco ou sair da área do jogo.
+Mapa não reivindica cursor sobre controles GUI ou durante pausa.
+
+API para as próximas etapas:
+CursorManager.register_provider(self, _cursor_context, 10, "world")
+CursorManager.unregister_provider(self, "world")
+func _cursor_context() -> String:
+    return "" # sem reivindicação; ou ID de cursor da lista da V1.0
+
+Escopos: world (mapa), ui (GUI sob o mouse), overlay (ex. arrasto).
+Overlay tem prioridade; dentro de cada escopo vence a maior prioridade,
+e em empate o registro mais recente. Cada proprietário/escopo tem um registro.
+Provedores devem ser nós da cena atual e callbacks sem efeitos colaterais.
+Nós destruídos são descartados. Cursores desconhecidos são ignorados.
+O cursor nativo de um Control (ex. texto) continua prevalecendo sobre a seta.
+Nesta versão nenhum provedor contextual do mapa foi instalado ainda.
+
+Teste opcional com o projeto aberto/importado:
+godot --headless --path . --script res://tests/test_cursor_manager.gd
+Teste não executado no ambiente de criação (Godot indisponível).

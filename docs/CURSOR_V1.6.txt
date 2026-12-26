@@ -1,0 +1,24 @@
+CURSOR DINÂMICO V1.6 — Revisão final e animações
+
+Instalação: extraia na raiz do projeto, sobre Cursor V1.5 (ou V1.0 em diante).
+Pacote consolidado das versões V1.0–V1.6, EXCETO project.godot, deliberadamente
+omitido para preservar as configurações locais. Requer Processamento V1.9 e
+CursorManager já registrado como autoload. Em instalação nova, registre:
+CursorManager="*res://autoload/CursorManager.gd" em [autoload] do project.godot.
+
+- 30 cursores contextuais + 6 PNGs auxiliares de animação, 32x32 RGBA.
+- Interação, inserção e coleta: pulso suave apenas no símbolo, 4 quadros a
+  cada 0,22 s, repetindo em 0,88 s. O hotspot e a silhueta não se movem.
+- Sem animações na seta padrão, digitação, bloqueio ou arraste.
+- A interface real, inventário, hotbar e pausa têm precedência sobre o mundo.
+  Um painel passivo do HUD não suprime sozinho as ações de mundo.
+- Nome do drop e cursor de coleta consultam a mesma regra de hover.
+- Mantém a prioridade dos drops sobre recursos e objetos do mapa.
+- Nenhum evento de entrada, receita, inventário, colisão ou save alterado.
+
+Testes: depois de importar o projeto, executar Godot --headless --path .
+--script res://tests/test_cursor_final.gd e os demais testes de cursor.
+Também testar visualmente menus, pesquisa, arraste, ferramentas, drops (com
+qualquer hotbar), Shift em máquinas, pausa, troca de mapa e foco da janela.
+Verificação estática de PNGs e pacote realizada; execução Godot não disponível
+no ambiente de criação. A validação em jogo permanece pendente.

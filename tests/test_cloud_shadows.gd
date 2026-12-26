@@ -1,0 +1,20 @@
+extends SceneTree
+const Clouds = preload("res://scripts/world/CloudShadows.gd")
+
+func _initialize() -> void:
+	assert(is_equal_approx(Clouds.target_opacity(720.0, "Ensolarado", 0), 0.34))
+	assert(is_equal_approx(Clouds.target_opacity(720.0, "Neve", 3), 0.18))
+	assert(is_equal_approx(Clouds.target_opacity(720.0, "Nublado", 0), 0.42))
+	assert(Clouds.target_opacity(720.0, "Chuva", 0) == 0.0)
+	assert(Clouds.target_opacity(720.0, "Tempestade", 0) == 0.0)
+	assert(Clouds.target_opacity(360.0, "Ensolarado", 3) == 0.0)
+	assert(Clouds.target_opacity(1440.0, "Ensolarado", 0) == 0.0)
+	assert(Clouds.target_opacity(405.0, "Ensolarado", 0) > 0.0)
+	assert(Clouds.target_opacity(405.0, "Ensolarado", 0) < 0.34)
+	assert(Clouds.target_opacity(1080.0, "Ensolarado", 0) > 0.0)
+	assert(Clouds.target_opacity(1080.0, "Ensolarado", 0) < 0.34)
+	var wrapped: Vector2 = Clouds.advance_drift(Vector2(0.99, 0.99), Vector2(2, 2), Vector2(100, 100), 1.0)
+	assert(wrapped.is_equal_approx(Vector2(0.01, 0.01)))
+	assert(Clouds.MASK.get_size() == Vector2(512, 512))
+	print("CloudShadows: regras de clima, horário e deslocamento OK")
+	quit()

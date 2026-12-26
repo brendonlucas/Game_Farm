@@ -1,0 +1,12 @@
+Ambientação V1.1 — Sombras de nuvens mais visíveis
+Aplicar sobre Ambientação V1.0. Não requer alteração no project.godot ou nas cenas.
+
+Opacidade máxima padrão: ensolarado 34%, nublado (futuro) 42%, neve 18%.
+Limite de segurança do efeito: 48%, inclusive ao ajustar intensidade no Inspector.
+Máscaras com contraste reforçado e bordas suaves; segunda camada com 82% da primeira.
+Períodos reduzidos para 920×720 e 1360×1000 unidades; velocidades horizontais 25 e 16 unidades/s.
+A transição de clima e horário continua gradual. Chuva, tempestade e noite sem sombras.
+O Inspector Remoto de WorldDayLight mantém cloud_shadow_strength e cloud_shadow_speed (padrão 1.0).
+Para uma sombra mais leve, use cloud_shadow_strength=0.8; mais forte, 1.2.
+O efeito não modifica colisões, relógio, salvamento ou UI.
+Testes atualizados, não executados dentro do Godot (indisponível no ambiente).

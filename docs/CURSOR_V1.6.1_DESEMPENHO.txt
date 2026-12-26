@@ -1,0 +1,24 @@
+Cursor V1.6.1 — Correção de desempenho do hover em terreno vazio
+Base: Cursor V1.6 + Ambientação V1.5.
+
+Diagnóstico estático: sem objeto posicionado no ponto, o provedor de cursor
+percorre tool_resources, marcadores de cama e regras agrícolas; algumas
+validações agrícolas percorrem recursos e consultam o espaço de física.
+Antes, isso era executado a cada frame. O custo real ainda precisa ser medido
+no Godot do usuário.
+
+Alterações:
+- Consultas de mundo limitadas a uma a cada 83 ms, sem recuperação de atrasos.
+- Resultados de mundo (inclusive vazios) são reutilizados entre consultas.
+- Cache descartado ao trocar de cena, perder foco, abrir UI, pausar, arrastar
+  ou registrar/remover um provedor de mundo.
+- UI, animação do cursor e comandos de jogo continuam por frame ou evento.
+- Cursor e nome dos drops validam geometria antes de consultar o HUD.
+- Não altera efeitos ambientais, salvamento, colisões, cliques ou project.godot.
+
+Instalação: extrair na raiz do projeto, sobre as versões acima.
+Teste: observar FPS com mouse parado no chão, sobre bancada, árvore e drop;
+repetir andando e movimentando o mouse; testar Shift e inventário.
+Se persistir, usar Profiler do Godot e comparar Script Functions / Frame Time.
+Teste automatizado (não executado aqui):
+  godot --headless --path . -s res://tests/test_cursor_performance.gd

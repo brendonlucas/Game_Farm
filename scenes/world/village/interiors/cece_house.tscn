@@ -1,0 +1,169 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v223_cece_house_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v223_cece_rug.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/cama_solteiro.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/armario.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/estante.png" id="f2"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/mesa_madeira.png" id="f3"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/cadeira_madeira.png" id="f4"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/bau_madeira.png" id="f5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/decor/pot_flowers.png" id="f6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/decor/pot_flowers.png" id="f7"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="CeceHouse" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(384, 288)
+metadata/building_id = "cece_house"
+metadata/display_name = "Casa da Cece"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("2")
+centered = false
+
+[node name="Rug" type="Sprite2D" parent="."]
+z_index = -5
+texture = ExtResource("3")
+centered = false
+position = Vector2(144, 164)
+
+[node name="Bed" type="StaticBody2D" parent="."]
+position = Vector2(70, 150)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-14.0, -42, 28, 42)
+
+[node name="Sprite" type="Sprite2D" parent="Bed"]
+texture = ExtResource("f0")
+centered = false
+position = Vector2(-16.0, -64)
+
+[node name="Wardrobe" type="StaticBody2D" parent="."]
+position = Vector2(122, 116)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22.0, -22, 44, 22)
+
+[node name="Sprite" type="Sprite2D" parent="Wardrobe"]
+texture = ExtResource("f1")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Bookshelf" type="StaticBody2D" parent="."]
+position = Vector2(315, 116)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22.0, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="Bookshelf"]
+texture = ExtResource("f2")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Desk" type="StaticBody2D" parent="."]
+position = Vector2(285, 170)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21.0, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="Desk"]
+texture = ExtResource("f3")
+centered = false
+position = Vector2(-24.0, -32)
+
+[node name="Chair" type="StaticBody2D" parent="."]
+position = Vector2(285, 205)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-10.0, -14, 20, 14)
+
+[node name="Sprite" type="Sprite2D" parent="Chair"]
+texture = ExtResource("f4")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="Chest" type="StaticBody2D" parent="."]
+position = Vector2(70, 191)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-13.0, -18, 26, 18)
+
+[node name="Sprite" type="Sprite2D" parent="Chest"]
+texture = ExtResource("f5")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="FlowersLeft" type="StaticBody2D" parent="."]
+position = Vector2(40, 117)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-11.0, -14, 22, 14)
+
+[node name="Sprite" type="Sprite2D" parent="FlowersLeft"]
+texture = ExtResource("f6")
+centered = false
+position = Vector2(-16.0, -64)
+
+[node name="FlowersRight" type="StaticBody2D" parent="."]
+position = Vector2(350, 150)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-11.0, -14, 22, 14)
+
+[node name="Sprite" type="Sprite2D" parent="FlowersRight"]
+texture = ExtResource("f7")
+centered = false
+position = Vector2(-16.0, -64)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(192, 144)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "cece_house"
+bounds = Rect2(0, 0, 384, 288)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="HouseEntry" parent="." instance=ExtResource("transition")]
+position = Vector2(192, 226)
+map_id = "cece_house"
+point_id = "house_entry"
+facing = "down"
+target_map_id = "village"
+target_point_id = "cece_house_door"
+
+[node name="Bedside" parent="." instance=ExtResource("activity")]
+position = Vector2(100, 170)
+map_id = "cece_house"
+point_id = "cece_bedside"
+activity_id = "home"
+facing = "left"
+
+[node name="Reading" parent="." instance=ExtResource("activity")]
+position = Vector2(247, 196)
+map_id = "cece_house"
+point_id = "cece_reading"
+activity_id = "reading"
+facing = "right"
+
+[node name="Flowers" parent="." instance=ExtResource("activity")]
+position = Vector2(322, 176)
+map_id = "cece_house"
+point_id = "cece_house_flowers"
+activity_id = "water_flowers"
+facing = "right"
+
+[node name="Home" parent="." instance=ExtResource("activity")]
+position = Vector2(192, 150)
+map_id = "cece_house"
+point_id = "cece_home"
+activity_id = "home"
+facing = "down"

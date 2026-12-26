@@ -1,0 +1,10 @@
+VILA V1.3 — VEGETAÇÃO
+Depende de V1.1, V1.1.1, V1.2 e V1.2.1.
+Abra scenes/world/village_vegetation_demo.tscn (F6).
+As peças nativas ficam em assets/tilesets/village/vegetation/native16; as versões do jogo são exatamente 2x nearest-neighbor.
+As árvores e arbustos partem dos sprites existentes do FazendaRPG (oak, pine, bush_a/b, grass_a/b). Variantes floridas e peças pequenas foram adaptadas/criadas para esta etapa.
+Cenas decorativas independentes em scenes/world/village/vegetation; raiz no pé, colisão restrita à base quando aplicável. Não usam recursos coletáveis.
+Para mapa final: Vegetation deve ter y_sort_enabled=true; jogador e objetos ordenáveis devem compartilhar a mesma hierarquia de ordenação Y.
+Atlas de detalhes sem colisão: resources/tilesets/village_vegetation.tres e village_vegetation_16.tres.
+Ordem do atlas: grass_tuft_a, grass_tuft_b, flowers_white, flowers_pink, flowers_yellow, flowers_blue, reeds_1, reeds_2, lily_pad, lily_bloom
+Demonstração estática, sem jogador; não altera os mapas existentes. Não inclui estações completas.

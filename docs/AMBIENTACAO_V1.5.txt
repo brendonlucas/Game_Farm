@@ -1,0 +1,19 @@
+Ambientação V1.5 — Polimento e consolidação
+
+Instalação: feche o Godot e extraia na raiz do projeto, sobre a V1.4.
+Inclui todas as alterações ambientais V1.0–V1.4 e os novos ajustes.
+Não substitui project.godot, cenas, dados de save nem controles.
+
+- WorldDayLight: sincronização dos ajustes remotos dos três efeitos em intervalos de 0,15 s;
+  prévia de horário e força da iluminação atualizadas mesmo com o relógio congelado.
+- Nuvens: intensidade, máscara, velocidades e shader V1.1 preservados. Deslocamento continua
+  enquanto invisível; evita reaplicar transformações e visibilidade sem necessidade.
+- Folhas e vagalumes: reinicializam a área de emissão após mudança brusca de câmera;
+  evitam redesenho quando vazios; vagalumes descartam pontos de habitat fora da região próxima.
+- Poeira: versão V1.2 preservada integralmente, inclusive sons e detecção de piso.
+- Todos os efeitos continuam exclusivamente visuais, com limites existentes de partículas.
+
+Testes manuais sugeridos: meio-dia ensolarado; noite de verão; chuva/tempestade; troca de
+estação; caminhada em terra e grama; teleporte; relógio congelado e preview_hour no Inspector.
+Testes GDScript incluídos em tests/. Exemplo: godot --headless --path . --script tests/test_ambient_polish.gd
+Verificação do pacote e revisão estática realizadas; execução no Godot não realizada.

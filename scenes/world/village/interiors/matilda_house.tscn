@@ -1,0 +1,176 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v236_matilda_house_floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/barril.png" id="barrel"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/cama_solteiro.png" id="bed"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/banco_madeira.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/estante.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/bau_madeira.png" id="chest"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/vaso_madeira.png" id="pot"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/mesa_madeira.png" id="table"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/armario.png" id="ward"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="MatildaHouse" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(576, 384)
+metadata/building_id = "matilda_house"
+metadata/display_name = "Residência de Matilda"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("floor")
+centered = false
+
+[node name="Bed" type="StaticBody2D" parent="."]
+position = Vector2(104, 150)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-14, -42, 28, 42)
+
+[node name="Sprite" type="Sprite2D" parent="Bed"]
+texture = ExtResource("bed")
+centered = false
+position = Vector2(-16, -64)
+
+[node name="Wardrobe" type="StaticBody2D" parent="."]
+position = Vector2(184, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22, -22, 44, 22)
+
+[node name="Sprite" type="Sprite2D" parent="Wardrobe"]
+texture = ExtResource("ward")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="MusicShelf" type="StaticBody2D" parent="."]
+position = Vector2(424, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="MusicShelf"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="Dining" type="StaticBody2D" parent="."]
+position = Vector2(288, 258)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="Dining"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="Lounge" type="StaticBody2D" parent="."]
+position = Vector2(432, 288)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -14, 42, 14)
+
+[node name="Sprite" type="Sprite2D" parent="Lounge"]
+texture = ExtResource("bench")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="Chest" type="StaticBody2D" parent="."]
+position = Vector2(76, 240)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-13, -18, 26, 18)
+
+[node name="Sprite" type="Sprite2D" parent="Chest"]
+texture = ExtResource("chest")
+centered = false
+position = Vector2(-16, -32)
+
+[node name="Drinks" type="StaticBody2D" parent="."]
+position = Vector2(504, 148)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-12, -16, 24, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Drinks"]
+texture = ExtResource("barrel")
+centered = false
+position = Vector2(-16, -32)
+
+[node name="Plant" type="StaticBody2D" parent="."]
+position = Vector2(536, 300)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-10, -16, 20, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Plant"]
+texture = ExtResource("pot")
+centered = false
+position = Vector2(-16, -32)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(288, 192)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "matilda_house"
+bounds = Rect2(0, 0, 576, 384)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="matilda_entry" parent="." instance=ExtResource("transition")]
+position = Vector2(288, 322)
+map_id = "matilda_house"
+point_id = "matilda_entry"
+facing = "down"
+target_map_id = "tavern"
+target_point_id = "matilda_stairs"
+
+[node name="matilda_home" parent="." instance=ExtResource("activity")]
+position = Vector2(152, 200)
+map_id = "matilda_house"
+point_id = "matilda_home"
+facing = "up"
+activity_id = "home"
+
+[node name="matilda_bed" parent="." instance=ExtResource("activity")]
+position = Vector2(104, 180)
+map_id = "matilda_house"
+point_id = "matilda_bed"
+facing = "up"
+activity_id = "sleep"
+
+[node name="matilda_music" parent="." instance=ExtResource("activity")]
+position = Vector2(424, 150)
+map_id = "matilda_house"
+point_id = "matilda_music"
+facing = "up"
+activity_id = "music_listen"
+
+[node name="matilda_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(288, 288)
+map_id = "matilda_house"
+point_id = "matilda_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="matilda_lounge" parent="." instance=ExtResource("activity")]
+position = Vector2(408, 312)
+map_id = "matilda_house"
+point_id = "matilda_lounge"
+facing = "up"
+activity_id = "rest"
+
+[node name="antonio_lounge" parent="." instance=ExtResource("activity")]
+position = Vector2(464, 312)
+map_id = "matilda_house"
+point_id = "antonio_lounge"
+facing = "up"
+activity_id = "rest"

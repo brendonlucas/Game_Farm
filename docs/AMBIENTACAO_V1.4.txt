@@ -1,0 +1,13 @@
+Ambientação V1.4 — Vagalumes noturnos
+Instalação: extrair na raiz do projeto sobre V1.3, com Godot fechado.
+Controles no Inspector Remoto do WorldDayLight:
+fireflies_enabled, fireflies_density, fireflies_brightness, fireflies_speed.
+Presença à noite: primavera 12, verão 16, outono 8 (metas por área visível).
+Inverno, chuva, tempestade e neve: sem novos vagalumes, fade dos existentes.
+Aparecem no entardecer e somem antes do amanhecer conforme SeasonRules.
+Habitat preferencial: árvores vivas, vegetação e margem de Water (TileMap/TileMapLayer).
+Aproximadamente 85% dos nascimentos perto de habitats disponíveis; demais dispersos.
+Máximo de 24 partículas. Halo procedural não usa PointLight2D; sem alterações no save.
+Teste sugerido: primavera, clima Ensolarado, 21h; conferir dia, inverno e chuva.
+Teste automatizado: godot --headless --path . --script res://tests/test_fireflies.gd
+Validação estática do pacote; execução no Godot ainda pendente.

@@ -1,0 +1,9 @@
+# V2.3.1.1 — Visita ao lago
+
+Base V2.3.1. Nenhuma exclusão. O mapa da vila principal (`village.tscn`) não é substituído. As regiões `lake.tscn` e `path_village_lake.tscn` recebem apenas os nós NPCPoints e referências a cenas de marcadores. Se já tiver editado esses mapas localmente, NÃO substitua suas versões: copie as novas referências PackedScene e os nós NPCPoints dos arquivos do patch para suas cenas, ajustando os bounds e posições conforme necessário. Se você editou o arquivo village_npc_layout.tscn diretamente, preserve os seus pontos e acrescente só o novo marcador village_lake_path (e opcionalmente altere a atividade do antigo cece_flowers para idle).
+
+Caminho: general_store -> village -> path_village_lake -> lake. Volta: lake -> path_village_lake -> village -> cece_house. Os pontos de passagem foram posicionados nas coordenadas de chegada internas dos marcadores de transição do jogador. Pode reposicionar todos no editor sem mudar IDs. O ponto lake/cece_flowers é provisório (560,280), em terreno livre do mapa base. O antigo village/cece_flowers fica como âncora de compatibilidade para saves existentes e não é mais usado na agenda. Não foram desenhadas flores nem terreno.
+
+Teste imediato: F9 > NPCs > Cece > Map ID = lake, Point ID = cece_flowers > Caminhar até destino (entre mapas). Feche F9, siga a personagem e atravesse as passagens normais. Limpe o destino de teste para voltar à agenda. Teste natural: dia 5, 16h50, tempo ensolarado, sem override. Às 17h sai para o lago; dia 6/7 sai às 14h. O horário representa a meta, não chegada garantida. As viagens em mapas descarregados ainda usam a estimativa do sistema V2.2.3B.2 se não houver rota física capturada.
+
+Testes: `godot --headless --path . --script res://tests/test_npc_cece_routine_v231.gd` e `godot --headless --path . --script res://tests/test_npc_village_layout_v223a.gd`. Não executados no Godot neste ambiente.

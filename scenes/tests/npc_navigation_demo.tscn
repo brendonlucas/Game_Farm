@@ -1,0 +1,148 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/NPCNavigationDemo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npcs/NPCNavigationArea.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/npcs/NPCLocation.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc_actor.tscn" id="4"]
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(192, 260)
+
+[sub_resource type="RectangleShape2D" id="SmallWall"]
+size = Vector2(96, 108)
+
+[node name="NPCNavigationDemo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Navigation" type="Node2D" parent="."]
+script = ExtResource("2")
+bounds = Rect2(48, 144, 896, 432)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(496, 348)
+
+[node name="Shape" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("Wall")
+
+[node name="SmallWall" type="StaticBody2D" parent="."]
+position = Vector2(698, 350)
+
+[node name="Shape" type="CollisionShape2D" parent="SmallWall"]
+shape = SubResource("SmallWall")
+
+[node name="Points" type="Node2D" parent="."]
+
+[node name="merchant_home" type="Marker2D" parent="Points"]
+position = Vector2(144, 250)
+script = ExtResource("3")
+point_id = "merchant_home"
+
+[node name="resident_home" type="Marker2D" parent="Points"]
+position = Vector2(144, 430)
+script = ExtResource("3")
+point_id = "resident_home"
+
+[node name="town_square" type="Marker2D" parent="Points"]
+position = Vector2(856, 250)
+script = ExtResource("3")
+point_id = "town_square"
+
+[node name="garden" type="Marker2D" parent="Points"]
+position = Vector2(856, 430)
+script = ExtResource("3")
+point_id = "garden"
+
+[node name="blocked_point" type="Marker2D" parent="Points"]
+position = Vector2(496, 348)
+script = ExtResource("3")
+point_id = "blocked_point"
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Merchant" parent="NPCs" instance=ExtResource("4")]
+npc_id = "test_merchant"
+preview_only = true
+show_debug_marker = true
+
+[node name="Resident" parent="NPCs" instance=ExtResource("4")]
+npc_id = "test_resident"
+preview_only = true
+show_debug_marker = true
+
+[node name="Title" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 22.0
+offset_right = 988.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+text = "NPCs V1.3 • Navegação física"
+
+[node name="Help" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 58.0
+offset_right = 988.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "1: ir aos destinos   2: voltar para casa   3: destino bloqueado   Espaço: parar   R: rotas"
+
+[node name="Status" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 89.0
+offset_right = 988.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Pressione 1 para iniciar. Nenhum save é alterado."
+
+[node name="State" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 605.0
+offset_right = 988.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Comerciante: idle • Moradora: idle"
+
+[node name="Home1" type="Label" parent="."]
+offset_left = 70.0
+offset_top = 265.0
+offset_right = 218.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "merchant_home"
+horizontal_alignment = 1
+
+[node name="Home2" type="Label" parent="."]
+offset_left = 70.0
+offset_top = 445.0
+offset_right = 218.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "resident_home"
+horizontal_alignment = 1
+
+[node name="Square" type="Label" parent="."]
+offset_left = 782.0
+offset_top = 265.0
+offset_right = 930.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "town_square"
+horizontal_alignment = 1
+
+[node name="Garden" type="Label" parent="."]
+offset_left = 782.0
+offset_top = 445.0
+offset_right = 930.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "garden"
+horizontal_alignment = 1
+
+[node name="Blocked" type="Label" parent="."]
+offset_left = 421.0
+offset_top = 363.0
+offset_right = 571.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "blocked_point"
+horizontal_alignment = 1

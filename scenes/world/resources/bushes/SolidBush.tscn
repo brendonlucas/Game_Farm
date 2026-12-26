@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://6nwrxldd570"]
+
+[ext_resource type="Script" uid="uid://p8o720f81q1w" path="res://scripts/world/BushResource.gd" id="1"]
+[ext_resource type="Script" uid="uid://b27wtovdvgafj" path="res://scripts/world/LootEntry.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://by8072d6vrdwk" path="res://assets/world/bushes/bush_a.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ojtsea7yah2k" path="res://assets/world/bushes/bush_b.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://b213kqnd112f6" path="res://assets/world/trees/leaf.png" id="5"]
+
+[sub_resource type="Resource" id="Loot_0"]
+script = ExtResource("2")
+item_id = "fibra"
+
+[sub_resource type="Resource" id="Loot_1"]
+script = ExtResource("2")
+item_id = "graveto"
+max_amount = 2
+chance_percent = 40.0
+
+[sub_resource type="Resource" id="Loot_2"]
+script = ExtResource("2")
+item_id = "semente_silvestre"
+max_amount = 1
+chance_percent = 10.0
+
+[sub_resource type="Resource" id="Loot_Gift_0"]
+script = ExtResource("2")
+item_id = "flores_campo"
+min_amount = 1
+max_amount = 1
+chance_percent = 20.0
+
+[sub_resource type="Resource" id="Loot_Gift_1"]
+script = ExtResource("2")
+item_id = "cogumelo"
+min_amount = 1
+max_amount = 1
+chance_percent = 15.0
+
+[node name="SolidBush" type="Node2D" unique_id=1896507385]
+texture_filter = 1
+script = ExtResource("1")
+alternate_texture = ExtResource("4")
+leaf_texture = ExtResource("5")
+resource_name = "Arbusto comum"
+required_tool = "foice"
+resistance = 1
+reward_xp = 3
+custom_texture = ExtResource("3")
+loot_table = Array[Resource]([SubResource("Loot_0"), SubResource("Loot_1"), SubResource("Loot_2"), SubResource("Loot_Gift_0"), SubResource("Loot_Gift_1")])
+texture_scale = 1.0

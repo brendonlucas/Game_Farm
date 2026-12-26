@@ -1,0 +1,7 @@
+FazendaRPG — Vila V1.1.1 — Revisão de terrenos (16 px nativos)
+
+108 tiles: 8 gramas, 50 terras, 50 calçadas. Cada atlas native16 contém células de 16 x 16 pixels. A base de grama e terra reutiliza pixels da imagem SV_TS2.png fornecida pelo usuário; bordas de caminho adaptadas e calçada desenhada na resolução nativa. Não é um conjunto integralmente original; antes de distribuição comercial, substituir os pixels do Stardew por arte própria/licenciada.
+
+Os três atlas antigos (grass.png, dirt.png, stone.png) são substituídos por cópias 2x nearest-neighbor dos nativos. Isto preserva a grade de 32 px, IDs e coordenadas de atlas usados pelos demos V1.1 e V1.2. Não é preciso alterar player, mapas, colisões ou saves. Para um mapa efetivamente de 16 px, há resources/tilesets/village_terrain_16.tres, com regiões e tile_size de 16.
+
+Teste a aparência abrindo scenes/world/village_terrain_demo.tscn (F6). A água e as elevações V1.2 continuam inalteradas e serão revisadas separadamente após aprovação. Testes estáticos: resolução, equivalência 2x e encaixe alfa dos 47 formatos. Não houve execução no Godot.

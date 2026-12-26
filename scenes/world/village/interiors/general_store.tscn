@@ -1,0 +1,167 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v223_general_store_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/rug.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/stock_shelf.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/barril.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/estante.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/sacks.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/counter.png" id="8"]
+
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="GeneralStore" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(512, 384)
+metadata/building_id = "general_store"
+metadata/shop_id = "agriculture"
+metadata/display_name = "Loja geral"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("2")
+centered = false
+
+[node name="Rug" type="Sprite2D" parent="."]
+z_index = -5
+texture = ExtResource("3")
+centered = false
+position = Vector2(208, 292)
+
+[node name="Fixture0" type="StaticBody2D" parent="."]
+position = Vector2(80, 110)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -16, 56, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture0"]
+texture = ExtResource("4")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="Fixture1" type="StaticBody2D" parent="."]
+position = Vector2(144, 110)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -16, 56, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture1"]
+texture = ExtResource("4")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="Fixture2" type="StaticBody2D" parent="."]
+position = Vector2(368, 110)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -16, 56, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture2"]
+texture = ExtResource("4")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="Fixture3" type="StaticBody2D" parent="."]
+position = Vector2(432, 110)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -16, 56, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture3"]
+texture = ExtResource("4")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="Fixture4" type="StaticBody2D" parent="."]
+position = Vector2(64, 250)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-12.0, -16, 24, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture4"]
+texture = ExtResource("5")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="Fixture5" type="StaticBody2D" parent="."]
+position = Vector2(448, 250)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-20.0, -16, 40, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture5"]
+texture = ExtResource("6")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Fixture6" type="StaticBody2D" parent="."]
+position = Vector2(80, 180)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-36.0, -16, 72, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture6"]
+texture = ExtResource("7")
+centered = false
+position = Vector2(-40.0, -50)
+
+[node name="Fixture7" type="StaticBody2D" parent="."]
+position = Vector2(256, 176)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-60.0, -30, 120, 30)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture7"]
+texture = ExtResource("8")
+centered = false
+position = Vector2(-64.0, -48)
+
+[node name="Merchant" type="Marker2D" parent="."]
+position = Vector2(256, 116)
+
+[node name="Customer" type="Marker2D" parent="."]
+position = Vector2(256, 210)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(256, 192)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "general_store"
+bounds = Rect2(0, 0, 512, 384)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="NPCEntry" parent="." instance=ExtResource("transition")]
+position = Vector2(256, 322)
+map_id = "general_store"
+point_id = "store_entrance"
+facing = "down"
+target_map_id = "village"
+target_point_id = "general_store_door"
+
+[node name="NPCWork" parent="." instance=ExtResource("activity")]
+position = Vector2(256, 116)
+map_id = "general_store"
+point_id = "general_store_counter"
+activity_id = "work"
+facing = "down"
+
+[node name="NPCCustomer" parent="." instance=ExtResource("activity")]
+position = Vector2(256, 210)
+map_id = "general_store"
+point_id = "general_store_customer"
+activity_id = "leisure"
+facing = "up"
+
+[node name="NPCWork_cece_work" parent="." instance=ExtResource("activity")]
+position = Vector2(184, 118)
+map_id = "general_store"
+point_id = "cece_work"
+activity_id = "work"
+facing = "down"

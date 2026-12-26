@@ -1,0 +1,10 @@
+Cursor Dinâmico V1.4 — Agricultura e decoração
+Aplicar sobre Cursor V1.3. Feche o Godot e substitua os arquivos.
+- Cursor visual do solo, cultivo, água, adubação e colheita; usa validações existentes.
+- Portões refletem o estado aberto/fechado; fechamento sobre o jogador indica bloqueio.
+- Luminárias, camas posicionadas e marcador de interação da cama fixa.
+- Shift+direito: cursor de remoção ou bloqueio também na decoração.
+- O mouse identifica o contexto, mas as ferramentas e o plantio continuam usando o tile à frente do personagem; a prévia existente indica o alvo efetivo.
+- Nenhuma mudança de comandos, receitas, colisões, sprites ou persistência.
+Teste sugerido: godot --headless --path . -s res://tests/test_farm_decor_cursor.gd
+Teste não executado: ambiente sem Godot.

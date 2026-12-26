@@ -1,0 +1,198 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v223_carpentry_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/rug.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/stations/carpintaria.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/stations/bancada_trabalho.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/armario.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/estante.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/mesa_madeira.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/barril.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/bau_madeira.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/counter.png" id="11"]
+
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="Carpentry" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(576, 416)
+metadata/building_id = "carpentry"
+metadata/shop_id = "carpenter"
+metadata/display_name = "Carpintaria"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("2")
+centered = false
+
+[node name="Rug" type="Sprite2D" parent="."]
+z_index = -5
+texture = ExtResource("3")
+centered = false
+position = Vector2(240, 324)
+
+[node name="Fixture0" type="StaticBody2D" parent="."]
+position = Vector2(80, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-20.0, -16, 40, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture0"]
+texture = ExtResource("4")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Fixture1" type="StaticBody2D" parent="."]
+position = Vector2(144, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-20.0, -16, 40, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture1"]
+texture = ExtResource("5")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Fixture2" type="StaticBody2D" parent="."]
+position = Vector2(480, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-20.0, -16, 40, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture2"]
+texture = ExtResource("6")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Fixture3" type="StaticBody2D" parent="."]
+position = Vector2(416, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-20.0, -16, 40, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture3"]
+texture = ExtResource("7")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Fixture4" type="StaticBody2D" parent="."]
+position = Vector2(90, 260)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-20.0, -16, 40, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture4"]
+texture = ExtResource("8")
+centered = false
+position = Vector2(-24.0, -32)
+
+[node name="Fixture5" type="StaticBody2D" parent="."]
+position = Vector2(480, 270)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-12.0, -16, 24, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture5"]
+texture = ExtResource("9")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="Fixture6" type="StaticBody2D" parent="."]
+position = Vector2(480, 335)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-12.0, -16, 24, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture6"]
+texture = ExtResource("10")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="Fixture7" type="StaticBody2D" parent="."]
+position = Vector2(288, 176)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-60.0, -30, 120, 30)
+
+[node name="Sprite" type="Sprite2D" parent="Fixture7"]
+texture = ExtResource("11")
+centered = false
+position = Vector2(-64.0, -48)
+
+[node name="Merchant" type="Marker2D" parent="."]
+position = Vector2(288, 116)
+
+[node name="Customer" type="Marker2D" parent="."]
+position = Vector2(288, 210)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(288, 208)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "carpentry"
+bounds = Rect2(0, 0, 576, 416)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="NPCEntry" parent="." instance=ExtResource("transition")]
+position = Vector2(288, 354)
+map_id = "carpentry"
+point_id = "carpentry_entry"
+facing = "down"
+target_map_id = "village"
+target_point_id = "carpentry_door"
+
+[node name="NPCWork" parent="." instance=ExtResource("activity")]
+position = Vector2(288, 116)
+map_id = "carpentry"
+point_id = "carpentry_counter"
+activity_id = "work"
+facing = "down"
+
+[node name="NPCCustomer" parent="." instance=ExtResource("activity")]
+position = Vector2(288, 210)
+map_id = "carpentry"
+point_id = "carpentry_customer"
+activity_id = "leisure"
+facing = "up"
+
+[node name="NPCWork_liza_work" parent="." instance=ExtResource("activity")]
+position = Vector2(390, 218)
+map_id = "carpentry"
+point_id = "liza_work"
+activity_id = "work"
+facing = "down"
+
+[node name="eduardo_visit" parent="." instance=ExtResource("activity")]
+position = Vector2(352, 232)
+map_id = "carpentry"
+point_id = "eduardo_visit"
+facing = "up"
+activity_id = "socialize"
+
+[node name="matheus_workbench" parent="." instance=ExtResource("activity")]
+position = Vector2(144, 148)
+map_id = "carpentry"
+point_id = "matheus_workbench"
+facing = "up"
+activity_id = "work"
+
+[node name="matheus_lunch" parent="." instance=ExtResource("activity")]
+position = Vector2(90, 286)
+map_id = "carpentry"
+point_id = "matheus_lunch"
+facing = "up"
+activity_id = "meal"
+
+[node name="liza_lunch" parent="." instance=ExtResource("activity")]
+position = Vector2(136, 286)
+map_id = "carpentry"
+point_id = "liza_lunch"
+facing = "up"
+activity_id = "meal"

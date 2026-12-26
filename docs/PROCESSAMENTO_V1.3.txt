@@ -1,0 +1,34 @@
+FAZENDA RPG — Processamento V1.3 / Maionese e queijo
+
+Instalar sobre Processamento V1.2, preservando os caminhos internos.
+As receitas já existentes no núcleo são aproveitadas, sem duplicar o sistema:
+1 ovo → 1 maionese (40 segundos reais).
+1 leite → 1 queijo (60 segundos reais).
+Fila de 20 materiais por máquina, inclusive a unidade atual.
+
+Alterações desta versão:
+- Área de informações com sprites do ingrediente e produto nas duas máquinas.
+- Tempo total restante da fila, além do tempo do produto atual, em todas as máquinas.
+- Aviso de coleta parcial quando sobra produto na máquina por falta de espaço.
+- Descrições atualizadas dos objetos no banco de itens.
+- Teste de integração com PlaceableManager, inventário, painel, sprites, relógio,
+  cancelamento, coleta parcial, restauração de snapshot e estado visual.
+
+Uso: clique direito para abrir; adicione quantidade pela interface; recolha
+manualmente. Cancelar devolve os materiais pendentes, mantendo a unidade atual.
+O processamento continua enquanto o mapa está carregado e não está pausado.
+Não há novas profissões ou XP. A inserção por hotbar e a animação de entrada
+continuam reservadas para a V1.7; não foram implementadas aqui.
+
+Teste manual sugerido:
+1. Posicionar duas máquinas de maionese e uma de queijo.
+2. Adicionar 3 ovos em uma máquina, 1 ovo na outra e 2 leites na de queijo.
+3. Conferir a previsão da fila e o progresso independente. Fechar o painel.
+4. Recolher a primeira maionese após 40 s e o primeiro queijo após 60 s.
+5. Cancelar uma fila com materiais pendentes, testar coleta parcial, salvar e recarregar.
+6. Conferir os sprites em funcionamento e as fornalhas anteriores.
+
+Teste automatizado (com Godot instalado e projeto já importado):
+godot --headless --path . --script res://tests/test_animal_processors.gd
+O teste utiliza um snapshot temporário em memória, sem salvar arquivo de mundo.
+Revisão estática feita; execução no Godot não realizada neste ambiente.

@@ -1,0 +1,50 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/TreeResource.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/LootEntry.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/trees/pine_upper.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/trees/pine_base.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/trees/pine_stump.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/trees/needle.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/trees/chip.png" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/world/resources/trees/PineStump.tscn" id="8"]
+
+[sub_resource type="Resource" id="Loot_0"]
+script = ExtResource("2")
+item_id = "madeira"
+min_amount = 6
+max_amount = 12
+chance_percent = 100.0
+
+[sub_resource type="Resource" id="Loot_1"]
+script = ExtResource("2")
+item_id = "graveto"
+min_amount = 1
+max_amount = 4
+chance_percent = 70.0
+
+[sub_resource type="Resource" id="Loot_2"]
+script = ExtResource("2")
+item_id = "semente_pinheiro"
+min_amount = 1
+max_amount = 2
+chance_percent = 30.0
+
+[node name="PineTree" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+resource_name = "Pinheiro"
+required_tool = "machado"
+minimum_tier = 1
+resistance = 12
+reward_id = "madeira"
+reward_xp = 15
+visual_kind = 1
+texture_scale = 1.7
+loot_table = Array[Resource]([SubResource("Loot_0"), SubResource("Loot_1"), SubResource("Loot_2")])
+upper_texture = ExtResource("3")
+base_texture = ExtResource("4")
+stump_texture = ExtResource("5")
+leaf_texture = ExtResource("6")
+chip_texture = ExtResource("7")
+stump_scene = ExtResource("8")

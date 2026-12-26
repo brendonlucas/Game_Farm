@@ -1,0 +1,191 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/NPCScheduleDemo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npcs/NPCNavigationArea.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/npcs/NPCLocation.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc_actor.tscn" id="4"]
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(112, 184)
+
+[node name="NPCScheduleDemo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="VillageNav" type="Node2D" parent="."]
+script = ExtResource("2")
+map_id = "village"
+bounds = Rect2(48, 160, 672, 400)
+
+[node name="StoreNav" type="Node2D" parent="."]
+script = ExtResource("2")
+map_id = "general_store"
+bounds = Rect2(760, 160, 224, 400)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(376, 347)
+
+[node name="Shape" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("Wall")
+
+[node name="Points" type="Node2D" parent="."]
+
+[node name="merchant_home" type="Marker2D" parent="Points"]
+position = Vector2(144, 264)
+script = ExtResource("3")
+map_id = "village"
+point_id = "merchant_home"
+
+[node name="resident_home" type="Marker2D" parent="Points"]
+position = Vector2(144, 456)
+script = ExtResource("3")
+map_id = "village"
+point_id = "resident_home"
+
+[node name="town_square" type="Marker2D" parent="Points"]
+position = Vector2(600, 264)
+script = ExtResource("3")
+map_id = "village"
+point_id = "town_square"
+
+[node name="general_store_door" type="Marker2D" parent="Points"]
+position = Vector2(640, 472)
+script = ExtResource("3")
+map_id = "village"
+point_id = "general_store_door"
+
+[node name="store_entrance" type="Marker2D" parent="Points"]
+position = Vector2(872, 472)
+script = ExtResource("3")
+map_id = "general_store"
+point_id = "store_entrance"
+
+[node name="merchant_counter" type="Marker2D" parent="Points"]
+position = Vector2(872, 264)
+script = ExtResource("3")
+map_id = "general_store"
+point_id = "merchant_counter"
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MerchantVillage" parent="NPCs" instance=ExtResource("4")]
+npc_id = "test_merchant"
+map_id = "village"
+show_debug_marker = true
+walk_speed = 120.0
+
+[node name="MerchantStore" parent="NPCs" instance=ExtResource("4")]
+npc_id = "test_merchant"
+map_id = "general_store"
+show_debug_marker = true
+walk_speed = 120.0
+
+[node name="Resident" parent="NPCs" instance=ExtResource("4")]
+npc_id = "test_resident"
+map_id = "village"
+show_debug_marker = true
+walk_speed = 120.0
+
+[node name="Title" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 978.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+text = "NPCs V1.4 • Agenda e deslocamento"
+
+[node name="Help" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 57.0
+offset_right = 978.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "1–5: 06h / 08h / 10h / 18h / 21h   •   Espaço: relógio   •   →: +30 min"
+
+[node name="Help2" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 82.0
+offset_right = 978.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "C: clima   •   D: domingo/segunda   •   I: inverno/primavera   •   sem gravação em disco"
+
+[node name="Clock" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 116.0
+offset_right = 978.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "06:00"
+
+[node name="VillageLabel" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 164.0
+offset_right = 210.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "VILA"
+
+[node name="StoreLabel" type="Label" parent="."]
+offset_left = 770.0
+offset_top = 164.0
+offset_right = 960.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "LOJA GERAL"
+
+[node name="Label_merchant_home" type="Label" parent="."]
+offset_left = 84.0
+offset_top = 276.0
+offset_right = 244.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Casa comerciante"
+
+[node name="Label_resident_home" type="Label" parent="."]
+offset_left = 84.0
+offset_top = 468.0
+offset_right = 244.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Casa moradora"
+
+[node name="Label_town_square" type="Label" parent="."]
+offset_left = 540.0
+offset_top = 276.0
+offset_right = 700.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Praça"
+
+[node name="Label_general_store_door" type="Label" parent="."]
+offset_left = 580.0
+offset_top = 484.0
+offset_right = 740.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Porta da loja"
+
+[node name="Label_store_entrance" type="Label" parent="."]
+offset_left = 812.0
+offset_top = 484.0
+offset_right = 972.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Entrada"
+
+[node name="Label_merchant_counter" type="Label" parent="."]
+offset_left = 812.0
+offset_top = 276.0
+offset_right = 972.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Balcão"
+
+[node name="Status" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 590.0
+offset_right = 978.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Inicializando..."

@@ -1,0 +1,6 @@
+V1.8 — Interiores comerciais (base experimental)
+Requer V1.7 e patches anteriores. Extraia na raiz.
+Na vila, aproxime-se da porta de um dos cinco comércios e pressione a tecla de interação (F por padrão). Para retornar, caminhe até o centro da saída inferior. Cada interior possui colisões, balcão, dois marcadores (Merchant e Customer) e metadados shop_id para a futura integração de lojas. O modo F6 está disponível nas cinco cenas em scenes/world/village/interiors/.
+O MapManager mantém a vila e fazenda residentes. As lojas usam um estado separado dos interiores de animais; a restrição de ferramentas da V1.7 continua. A câmera enquadra o ambiente com reserva para HUD e o relógio recebe set_interior. Os saves registram o id da loja e coordenadas locais, preservando retorno seguro à vila/fazenda.
+Ainda não há NPCs, horários, compras pelo balcão ou residência acessível. Os móveis são decorativos. Sem exclusões. Não foi executado no Godot neste ambiente.
+Teste recomendado: visitar cada comércio, caminhar até balcão e sair, testar colisões, salvar/carregar no interior, desmaiar, verificar o relógio e máquinas após retornar à fazenda. Teste headless: res://tests/test_village_interiors_v1_8.gd.

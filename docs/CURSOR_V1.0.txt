@@ -1,0 +1,23 @@
+CURSOR V1.0 — Arte e registro inicial
+Base: Processamento V1.9 consolidado.
+
+30 PNG individuais RGBA 32x32, desenhados em grade de pixels, sem reamostragem.
+Os hotspots de todas as variantes estão em docs/cursor_hotspots.json.
+A V1.0 registra 6 formas nativas de cursor (seta, apontar, aceitar drop,
+arrastar, texto, proibido). Essas formas aparecem onde o Godot já as utiliza.
+Não altera os controles de interface nem faz detecção contextual no mundo.
+Os outros 24 PNG ficam prontos para as próximas versões.
+
+Instalação: extraia na raiz (pasta que contém project.godot). O project.godot
+incluído é o último disponível nos patches anteriores, com apenas uma linha
+nova em [autoload]. Se houver ajustes locais nesse arquivo, preserve-o e adicione
+manualmente CursorManager="*res://autoload/CursorManager.gd" em [autoload],
+ou registre CursorManager apontando para res://autoload/CursorManager.gd
+em Projeto > Configurações do projeto > Globais > Autoload.
+Feche o editor antes de substituir project.godot; reabra para importar os PNG.
+
+Teste manual: confira seta no menu e mapa, mão nos botões que já solicitam
+CURSOR_POINTING_HAND e cursor de texto nos campos. Confira alinhamento do clique.
+O teste de assets pode ser executado com Godot --headless --path . --script
+res://tests/test_cursor_assets.gd (após importar o projeto).
+Não altera scripts de crafting, armazenamento, processamento, saves ou input map.

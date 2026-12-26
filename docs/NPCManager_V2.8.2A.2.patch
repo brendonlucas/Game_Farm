@@ -1,0 +1,80 @@
+--- a/autoload/NPCManager.gd
++++ b/autoload/NPCManager.gd
+@@ -8,6 +8,8 @@
+ const CALENDAR = preload("res://scripts/npcs/NPCSocialCalendar.gd")
+ const GIFTS = preload("res://scripts/npcs/NPCGifts.gd")
+ const EVENTS = preload("res://scripts/npcs/NPCRelationshipEvents.gd")
++const EVENT_SESSION = preload("res://scripts/npcs/events/NPCEventSession.gd")
++var _event_session = EVENT_SESSION.new()
+ const MARRIAGE = preload("res://scripts/npcs/NPCMarriage.gd")
+ const ROMANCE = preload("res://scripts/npcs/NPCRomance.gd")
+ const FRIENDSHIP = preload("res://scripts/npcs/NPCFriendship.gd")
+@@ -50,6 +52,8 @@
+ 	return not str(Saves.current.get("id", "")).is_empty()
+ 
+ func _on_world_changed() -> void:
++	# Uma cena pendente pertence apenas ao mundo anterior e nunca entra no save.
++	_event_session.reset()
+ 	_social.reset()
+ 	if is_instance_valid(_friendship_toast): _friendship_toast.call("clear")
+ 	schedules_enabled = true
+@@ -922,17 +926,53 @@
+ 
+ 
+ ## Eventos narrativos não consomem o limite diário de conversas ou presentes.
+-func relationship_event_offer(id: String, ctx: Dictionary) -> Dictionary:
+-	return EVENTS.offer(DB.info(id), state(id), ctx)
+-
+-func complete_relationship_event(id: String, ctx: Dictionary, event_id: String, choice_id: String) -> bool:
+-	var record := state(id)
+-	var updated := EVENTS.apply(DB.info(id), record, ctx, event_id, choice_id)
++## Retorna todas as opções elegíveis na ordem definida no catálogo.
++func relationship_event_offers(id: String, ctx: Dictionary, trigger: String = "dialogue") -> Array[Dictionary]:
++	return EVENTS.eligible(DB.info(id), state(id), ctx, trigger)
++
++func relationship_event_offer(id: String, ctx: Dictionary, trigger: String = "dialogue") -> Dictionary:
++	return EVENTS.offer(DB.info(id), state(id), ctx, trigger)
++
++func relationship_event_by_id(id: String, ctx: Dictionary, event_id: String, trigger: String = "dialogue") -> Dictionary:
++	return EVENTS.event_by_id(DB.info(id), state(id), ctx, event_id, trigger)
++
++## Somente reserva o evento: nenhuma alteração de amizade ou save.
++## Gatilhos de localização e de história serão conectados às cenas na V2.8.1B.
++func begin_relationship_event(id: String, ctx: Dictionary, event_id: String, trigger: String = "dialogue") -> Dictionary:
++	if not has_world() or _event_session.active(): return {}
++	var event := relationship_event_by_id(id, ctx, event_id, trigger)
++	if event.is_empty(): return {}
++	if not _event_session.begin(str(Saves.current["id"]), id, event_id, ctx, trigger): return {}
++	return event
++
++func relationship_event_session() -> Dictionary:
++	return _event_session.snapshot()
++
++func cancel_relationship_event(id: String, event_id: String, world_id: String = "") -> bool:
++	var source_world := str(Saves.current.get("id", "")) if world_id.is_empty() else world_id
++	return _event_session.cancel(source_world, id, event_id)
++
++## Compatibilidade V1.12: testes e demonstrações antigas concluem diretamente.
++## Quando uma sessão está reservada, nenhuma conclusão diferente é permitida.
++func complete_relationship_event(id: String, ctx: Dictionary, event_id: String, choice_id: String, trigger: String = "dialogue") -> bool:
++	if not has_world(): return false
++	if _event_session.active() and not _event_session.matches(str(Saves.current["id"]), id, event_id, ctx, trigger): return false
++	var record := state(id)
++	var updated := EVENTS.apply(DB.info(id), record, ctx, event_id, choice_id, trigger)
+ 	if updated.is_empty() or not _commit(id, updated): return false
+ 	var previous := int(record["friendship"])
+ 	var current := int(updated["friendship"])
+ 	if previous != current: friendship_changed.emit(id, current - previous, previous, current)
+ 	return true
++
++## Fluxo seguro da interface nova: só confirma o evento reservado.
++func finish_relationship_event(id: String, ctx: Dictionary, event_id: String, choice_id: String, trigger: String = "dialogue") -> bool:
++	if not has_world() or not _event_session.matches(str(Saves.current["id"]), id, event_id, ctx, trigger): return false
++	var done := complete_relationship_event(id, ctx, event_id, choice_id, trigger)
++	# Mesmo que o evento tenha sido invalidado por uma mudança de estado,
++	# não mantemos uma reserva órfã depois que a cena termina.
++	_event_session.reset()
++	return done
+ 
+ func completed_relationship_events(id: String) -> Array[String]:
+ 	return EVENTS.completed_titles(DB.info(id), state(id))

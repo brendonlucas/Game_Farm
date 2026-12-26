@@ -1,0 +1,26 @@
+Ambientação V1.0 — Sombras dinâmicas de nuvens
+Base: Cursor Dinâmico V1.6 / Processamento V1.9.
+
+Instalação: feche o Godot, extraia na raiz do projeto e substitua os arquivos.
+Único script existente substituído: scripts/world/WorldDayLight.gd.
+O restante é novo. Não altera project.godot, cenas, TimeSystem, controles ou saves.
+
+Duas máscaras orgânicas contínuas passam por cima do mundo em coordenadas
+absolutas, com velocidades distintas (13 e 8 unidades/segundo no eixo X).
+O shader fica abaixo da precipitação e das CanvasLayers da interface. O efeito
+não cria colisões, áreas, eventos de input ou objetos por nuvem.
+Ensolarado: 14% de opacidade máxima; neve: 8%; nublado (futuro): 18%.
+Chuva, tempestade e noite: efeito desativado com transição suave.
+Amanhecer e entardecer seguem os horários sazonais de SeasonRules.
+
+Ajustes opcionais pelo Inspector Remoto, nó WorldDayLight:
+cloud_shadows_enabled: ativar/desativar;
+cloud_shadow_strength: intensidade relativa (padrão 1.0, limite final 18%);
+cloud_shadow_speed: velocidade relativa (padrão 1.0).
+As opções são visuais e não fazem parte do save.
+
+Teste automatizado (após importação dos assets):
+godot --headless --path . --script res://tests/test_cloud_shadows.gd
+O teste foi incluído mas não executado, pois não há Godot no ambiente de geração.
+Teste visual: avance para 12:00 ensolarado, observe as sombras durante alguns
+segundos, mova a câmera, abra o inventário, mude para chuva e depois noite.

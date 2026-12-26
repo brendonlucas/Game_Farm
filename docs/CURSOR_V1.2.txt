@@ -1,0 +1,18 @@
+Cursor Dinâmico V1.2 — Recursos e ferramentas
+Base: Cursor V1.1 e Processamento V1.9.
+
+O cursor muda por contexto sobre recursos do mapa: machado para árvores e tocos,
+picareta para pedras/minérios, foice para arbustos e mato. Coqueiro com cocos:
+colheita quando não estiver selecionado o machado. Drops: ícone de coleta.
+Recurso indestrutível ou ferramenta correspondente com nível insuficiente: bloqueado.
+Com ferramenta diferente (ou mão vazia), mostra a ferramenta necessária.
+O cursor não indica garantia de alcance nem modifica a forma de usar ferramentas.
+A detecção usa áreas visuais retangulares, incluindo a copa e a altura do drop.
+O gerenciador V1.1 mantém a prioridade da UI; inventário, pausa e hotbar bloqueiam
+este provedor. Objetos posicionados e prévia de posicionamento não são reivindicados.
+
+Instalação: extrair os arquivos na raiz do projeto, preservando as pastas.
+Nenhuma alteração ao project.godot, sprites, save, inventário ou comandos.
+Teste (após importar o projeto): godot --headless --path . --script tests/test_resource_cursor.gd
+Validação de jogo: mover mouse sobre copa, pedra, mato e drop; trocar a ferramenta;
+abrir/fechar inventário; mudar de mapa; conferir retorno à seta padrão.

@@ -1,0 +1,212 @@
+{
+  "default": {
+    "label": "Padrão",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "interact": {
+    "label": "Interagir",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "pickup": {
+    "label": "Item no chão",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "harvest": {
+    "label": "Colher",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "talk": {
+    "label": "Conversar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "chest": {
+    "label": "Baú",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "craft": {
+    "label": "Crafting",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "pickaxe": {
+    "label": "Minerar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "axe": {
+    "label": "Cortar madeira",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "hoe": {
+    "label": "Arar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "scythe": {
+    "label": "Foice",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "water": {
+    "label": "Regar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "plant": {
+    "label": "Plantar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "fertilize": {
+    "label": "Adubar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "sword": {
+    "label": "Atacar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "machine": {
+    "label": "Máquina",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "fire": {
+    "label": "Fornalha",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "sleep": {
+    "label": "Dormir",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "gate_open": {
+    "label": "Abrir portão",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "gate_close": {
+    "label": "Fechar portão",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "rotate": {
+    "label": "Girar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "insert": {
+    "label": "Inserir material",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "remove": {
+    "label": "Recolher objeto",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "fish": {
+    "label": "Pescar",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "blocked": {
+    "label": "Bloqueado",
+    "hotspot": [
+      2,
+      2
+    ]
+  },
+  "point": {
+    "label": "Botão",
+    "hotspot": [
+      12,
+      3
+    ]
+  },
+  "grab": {
+    "label": "Pegar item",
+    "hotspot": [
+      17,
+      15
+    ]
+  },
+  "drag": {
+    "label": "Arrastar",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  "text": {
+    "label": "Texto",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  "ui_blocked": {
+    "label": "Indisponível",
+    "hotspot": [
+      16,
+      16
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+AMBIENTAÇÃO V1.2 — Poeira dos passos
+Aplicar sobre Ambientação V1.1. Fechar o Godot antes de extrair.
+
+Usa o detector existente de superfícies dos passos, sem alterar movimento,
+sons, colisões, sombras de nuvens ou salvamento. Emite em terra seca, areia,
+solo arado seco e superfícies de neve; durante o clima Neve usa partículas
+claras nas superfícies elegíveis. Não emite na chuva, tempestade, solo
+molhado, grama, pedra, madeira, água ou tiles de construções.
+
+O efeito tem coordenadas de mundo, máximo de 64 partículas e duração inferior
+a 0,6 segundo. Movimento mais rápido aumenta a quantidade e a dispersão.
+O jogador atual não tem um modo de corrida separado; a reação à velocidade
+já está preparada sem mudar os controles.
+
+Ajustes no Inspector Remoto do FootstepController:
+  dust_enabled = true
+  dust_intensity = 1.0 (0–2)
+  dust_step_distance = 23.0 (8–48 unidades de mundo, menor = mais frequente)
+
+Teste automatizado (executar na pasta do projeto com Godot):
+  godot --headless --path . --script res://tests/test_footstep_dust.gd
+Não executado no ambiente de criação: binário Godot indisponível.

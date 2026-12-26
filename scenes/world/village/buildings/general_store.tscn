@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/buildings/general_store.png" id="1"]
+
+[sub_resource type="RectangleShape2D" id="Footprint"]
+size = Vector2(159, 64)
+
+[node name="GeneralStore" type="StaticBody2D"]
+texture_filter = 1
+collision_layer = 1
+collision_mask = 0
+metadata/building_id = "general_store"
+metadata/display_name = "Loja geral"
+metadata/shop_id = "agriculture"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+position = Vector2(-96, -224)
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32.0)
+shape = SubResource("Footprint")
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(-33, 20)

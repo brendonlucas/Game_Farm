@@ -1,0 +1,9 @@
+FazendaRPG — Vila V1.6 — Mapa experimental
+Requer patches Vila V1.1 a V1.5, incluindo revisões V1.1.1 e V1.2.1.
+Mapa de 64 x 48 células de 32 px (2048 x 1536). Abra scenes/world/village.tscn e pressione F6.
+Roda do mouse: zoom. WASD/setas: mover câmera. F: enquadrar mapa inteiro.
+Terrenos gerados uma vez pelo script VillageMap.gd; objetos editáveis na árvore Objects. Marcadores Connections reservados para futuras transições.
+Não há player, NPCs, lojas acessíveis ou mudança no mapa principal. A etapa V1.7 cuidará da integração e das colisões definitivas.
+As colisões provisórias dos assets existentes permanecem; água sem colisão somente sob os decks das pontes.
+A arte que reutiliza pixels de Stardew é temporária e deve ser substituída por arte própria/licenciada antes da distribuição.
+Verificações estáticas: referências, coordenadas do atlas, conectividade das vias e integridade do ZIP. Não foi executado no Godot.

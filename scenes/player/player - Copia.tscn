@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://5766mfnr0hql"]
+
+[ext_resource type="Script" uid="uid://omgjmcwcl5hv" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="SpriteFrames" uid="uid://ckg1chni4oj5o" path="res://scenes/player/female_movement.tres" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://uimqx83scogn" path="res://scripts/player/ToolController.gd" id="3_tools"]
+[ext_resource type="Script" uid="uid://d3a0rthym8lx1" path="res://scripts/fishing/FishingController.gd" id="4_fishing"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7p2l"]
+size = Vector2(18, 8)
+
+[node name="Player" type="CharacterBody2D" unique_id=391492361]
+script = ExtResource("1_dovo2")
+speed = 150.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=32208894]
+texture_filter = 1
+sprite_frames = ExtResource("2_gmlin")
+animation = &"walk_right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=29980359]
+position = Vector2(0, 28)
+shape = SubResource("RectangleShape2D_x7p2l")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1604955405]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="ToolController" type="Node2D" parent="." unique_id=2045258473]
+script = ExtResource("3_tools")
+
+[node name="FishingController" type="Node" parent="." unique_id=678820793]
+script = ExtResource("4_fishing")

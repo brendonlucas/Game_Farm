@@ -1,0 +1,1 @@
+Adicione arquivos .ogg, .mp3 ou .wav e aguarde a importação do Godot. Reinicie o mapa para atualizar a lista.

@@ -1,0 +1,5 @@
+VILA V1.4 — DECORAÇÃO
+Depende das etapas V1.1 a V1.3 (revisões 16px incluídas). Abra scenes/world/village_decor_demo.tscn com F6.
+Sprites originais desenhados na grade nativa de 16px, salvo barril e portão fechado adaptados dos recursos existentes do projeto. Cada sprite tem dimensões múltiplas de 16 e versão 2x nearest-neighbor.
+Cenas reutilizáveis com origem na base, colisão restrita à pegada quando aplicável. Cercas por máscara N=1 E=2 S=4 W=8, segmentos laterais encaixáveis; use a cena correspondente a cada máscara. Portão fechado e aberto são peças estáticas, não interativas. Fonte estática, poste aceso apenas visual; luz real e animação ficam para ambientação.
+A cena demonstrativa herda as etapas anteriores e não altera o mapa atual. Para mapa final, jogador e objetos devem compartilhar hierarquia Y-sort.

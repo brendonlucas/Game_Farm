@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bkugehwlupkqm"]
+
+[ext_resource type="Script" uid="uid://h6g37esywiys" path="res://scripts/world/ResourceNode.gd" id="1"]
+[ext_resource type="Script" uid="uid://b27wtovdvgafj" path="res://scripts/world/LootEntry.gd" id="2"]
+
+[sub_resource type="Resource" id="Loot_0"]
+script = ExtResource("2")
+item_id = "minerio_ferro"
+min_amount = 2
+max_amount = 5
+
+[sub_resource type="Resource" id="Loot_1"]
+script = ExtResource("2")
+chance_percent = 50.0
+
+[sub_resource type="Resource" id="Loot_2"]
+script = ExtResource("2")
+item_id = "carvao"
+max_amount = 2
+chance_percent = 25.0
+
+[node name="IronOre" type="Node2D" unique_id=811100318]
+texture_filter = 1
+script = ExtResource("1")
+resource_name = "Minério de ferro"
+resistance = 7
+reward_id = "minerio_ferro"
+reward_xp = 10
+ore_color = Color(0.78039217, 0.7882353, 0.81960785, 1)
+ore_icon_path = "res://assets/items/ores/minerio_ferro.png"
+loot_table = Array[Resource]([SubResource("Loot_0"), SubResource("Loot_1"), SubResource("Loot_2")])
+texture_scale = 1.0

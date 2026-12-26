@@ -1,0 +1,765 @@
+--- a/scripts/maps/MapManager.gd
++++ b/scripts/maps/MapManager.gd
+@@ -56,6 +56,9 @@
+ var _npc_event_director: Node
+ var _event_location_elapsed := 0.0
+ var _event_location_inside: Dictionary = {}
++# Uma tentativa automática por visita. Não encadeia o evento de 4 logo após o de 2.
++var _event_entry_remaining := 0.0
++var _event_entry_consumed := false
+ 
+ func setup(world: Node2D, player: CharacterBody2D, controller: Node, clock: Node) -> void:
+ 	_world = world
+@@ -74,7 +77,7 @@
+ 	_region_banner = REGION_BANNER.new()
+ 	add_child(_region_banner)
+ 	map_changed.connect(NPCManager.on_social_map_changed)
+-	map_changed.connect(func(_id: String): _event_location_inside.clear())
++	map_changed.connect(_on_event_map_changed)
+ 	map_changed.connect(_announce_region)
+ 	map_changed.connect(func(_id: String): NPCManager.sync_world_population.call_deferred())
+ 	_restore_saved.call_deferred()
+@@ -196,10 +199,19 @@
+ func _notification(what: int) -> void:
+ 	if what == NOTIFICATION_PAUSED and is_instance_valid(_entry_prompt): _entry_prompt.hide()
+ 
++func _on_event_map_changed(_id: String) -> void:
++	_event_location_inside.clear()
++	_event_entry_remaining = 6.0
++	_event_entry_consumed = false
++
+ func _process(delta: float) -> void:
++	# A janela conta somente enquanto a entrada já estiver concluída e o jogador livre.
++	if _event_entry_remaining > 0.0 and _can_transition():
++		_event_entry_remaining = maxf(0.0, _event_entry_remaining - delta)
+ 	_event_location_elapsed += delta
+ 	if _event_location_elapsed >= 0.4:
+ 		_event_location_elapsed = 0.0
++		_check_map_entry_events()
+ 		_check_location_events()
+ 	if not is_instance_valid(_entry_prompt): return
+ 	if get_tree().get_first_node_in_group("npc_interaction_active") != null:
+@@ -957,7 +969,7 @@
+ ## Integração futura da campanha e dos gatilhos de localização: não inventa locais.
+ ## O chamador precisa fornecer um evento existente e flags narrativas verificáveis.
+ func try_start_npc_event(id: String, event_id: String, trigger: String, story_flags: Dictionary = {}) -> bool:
+-	if trigger not in ["location", "story"] or not _can_transition(): return false
++	if trigger not in ["location", "story", "dialogue"] or not _can_transition(): return false
+ 	var actor := NPCManager.active_actor(id) as Node2D
+ 	if not is_instance_valid(actor) or not actor.is_visible_in_tree(): return false
+ 	if npc_scene_map_id(actor) != current_map_id(): return false
+@@ -967,6 +979,9 @@
+ 	ctx["story_flags"] = story_flags.duplicate(true)
+ 	var selected: Dictionary = NPCManager.relationship_event_by_id(id, ctx, event_id, trigger)
+ 	if selected.is_empty(): return false
++	# O gatilho de diálogo continua disponível manualmente; a entrada automática
++	# só pode forçar eventos explicitamente autorizados no catálogo.
++	if trigger == "dialogue" and not bool(selected.get("auto_on_map_enter", false)): return false
+ 	var panel := NPC_DIALOGUE.new()
+ 	add_child(panel)
+ 	if not panel.open_dialogue(id, ctx, null, Callable(), actor, event_id, trigger):
+@@ -977,8 +992,28 @@
+ 	_entry_prompt.hide()
+ 	return true
+ 
+-## Ativação automática apenas com opt-in explícito e marcador existente.
+-## Catálogo oficial vazio nesta versão: nenhuma cena será iniciada sem autorização narrativa.
++## Gatilho por visita: espera a população física chegar. Em mapas externos,
++## não arrasta o jogador através da vila para encontrar um NPC distante.
++func _check_map_entry_events() -> void:
++	if _event_entry_remaining <= 0.0 or _event_entry_consumed or not _can_transition() or not NPCManager.has_world(): return
++	var physical_map := current_map_id()
++	var logical_map := NPC_INTERACTION.logical_map(physical_map)
++	var ctx := NPC_DIALOGUE.context(_clock)
++	ctx["player_map"] = logical_map
++	for id in NPCManager.ids():
++		# Consulta regras antes de procurar atores; apenas eventos opt-in.
++		ctx["npc_point"] = str(NPCManager.state(id).get("point", ""))
++		for event in NPCManager.relationship_event_offers(id, ctx, "dialogue"):
++			if not bool(event.get("auto_on_map_enter", false)): continue
++			var actor := NPCManager.active_actor(id) as Node2D
++			if not is_instance_valid(actor) or not actor.is_visible_in_tree() or npc_scene_map_id(actor) != physical_map: continue
++			if not actor.has_method("begin_event_control"): continue
++			if not in_shop() and _player.to_global(FOOT).distance_to(Vector2(actor.call("navigation_foot_position"))) > 140.0: continue
++			if try_start_npc_event(id, str(event["id"]), "dialogue"):
++				_event_entry_consumed = true
++				return
++
++## Ativação automática por marcador: mantém a infraestrutura de localização existente.
+ func _check_location_events() -> void:
+ 	if not _can_transition() or not NPCManager.has_world(): return
+ 	var physical_map := current_map_id()
+--- a/scripts/npcs/NPCController.gd
++++ b/scripts/npcs/NPCController.gd
+@@ -50,6 +50,7 @@
+ var _event_facing := "down"
+ var _event_target_id := ""
+ var _event_target: Marker2D
++var _event_requires_marker := false
+ var _event_nav: NAV
+ var _event_route := PackedVector2Array()
+ var _event_route_index := 0
+@@ -328,14 +329,25 @@
+ 	var logical := interaction_map_id()
+ 	if logical.begins_with("village_"): logical = logical.trim_prefix("village_")
+ 	var marker := NPCManager.find_point(logical, point_id)
++	if not is_instance_valid(marker): return false
++	return _begin_event_path(marker.global_position, point_id, marker)
++
++## Destino físico transitório, validado pela mesma grade e colisão da rotina.
++func event_walk_to_position(position_world: Vector2, action_id: String) -> bool:
++	return _begin_event_path(position_world, action_id, null)
++
++func _begin_event_path(position_world: Vector2, action_id: String, marker: Marker2D) -> bool:
++	if not _event_controlled or not _event_target_id.is_empty() or action_id.is_empty() or not position_world.is_finite(): return false
++	var logical := interaction_map_id().trim_prefix("village_")
+ 	var area := _find_navigation(logical)
+-	if not is_instance_valid(marker) or not is_instance_valid(area) or area.obstacle_mask != world_mask or navigation_required_radius() > area.agent_radius + 0.01: return false
+-	var route: PackedVector2Array = area.route(navigation_foot_position(), marker.global_position, self, PackedVector2Array())
+-	if route.is_empty() and navigation_foot_position().distance_to(marker.global_position) <= 0.2:
+-		route = PackedVector2Array([marker.global_position])
++	if not is_instance_valid(area) or area.obstacle_mask != world_mask or navigation_required_radius() > area.agent_radius + 0.01: return false
++	var route: PackedVector2Array = area.route(navigation_foot_position(), position_world, self, PackedVector2Array())
++	if route.is_empty() and navigation_foot_position().distance_to(position_world) <= 0.2:
++		route = PackedVector2Array([position_world])
+ 	if route.is_empty(): return false
+-	_event_target_id = point_id
++	_event_target_id = action_id
+ 	_event_target = marker
++	_event_requires_marker = is_instance_valid(marker)
+ 	_event_nav = area
+ 	_event_route = route
+ 	_event_route_index = 0
+@@ -347,6 +359,7 @@
+ 	var finished_id := _event_target_id
+ 	_event_target_id = ""
+ 	_event_target = null
++	_event_requires_marker = false
+ 	_event_nav = null
+ 	_event_route.clear()
+ 	_event_route_index = 0
+@@ -379,7 +392,7 @@
+ 
+ func _event_physics(delta: float) -> void:
+ 	if _event_target_id.is_empty(): return
+-	if not is_visible_in_tree() or not is_instance_valid(_event_target) or not is_instance_valid(_event_nav) or not _event_target.is_visible_in_tree() or not _event_nav.is_visible_in_tree():
++	if not is_visible_in_tree() or not is_instance_valid(_event_nav) or not _event_nav.is_visible_in_tree() or (_event_requires_marker and (not is_instance_valid(_event_target) or not _event_target.is_visible_in_tree())):
+ 		_end_event_walk(false, "event_destination_unavailable")
+ 		return
+ 	_event_elapsed += delta
+--- a/scripts/npcs/NPCDialoguePanel.gd
++++ b/scripts/npcs/NPCDialoguePanel.gd
+@@ -96,6 +96,11 @@
+ var _event_directing := false
+ var _event_finishing := false
+ var _event_outro_done := false
++var _cinematic := false
++var _portrait_card: PanelContainer
++var _portrait_well: Control
++var _opening_forced := false
++var _cinematic_layout_queued := false
+ 
+ static func context(clock: Node) -> Dictionary:
+ 	return SCHEDULE.context_from_clock(clock)
+@@ -169,7 +174,11 @@
+ 	_acquire_soft_pause()
+ 	set_process(true)
+ 	set_process_input(true)
+-	if not forced_event_id.is_empty(): _start_event.call_deferred()
++	if not forced_event_id.is_empty():
++		_opening_forced = true
++		# Não pisca o menu cotidiano antes da cinematografia.
++		if bool(_event.get("cinematic", false)): _root.hide()
++		_start_event.call_deferred()
+ 	return true
+ 
+ func _acquire_soft_pause() -> void:
+@@ -245,6 +254,7 @@
+ 	portrait_column.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+ 	columns.add_child(portrait_column)
+ 	var portrait_card := PanelContainer.new()
++	_portrait_card = portrait_card
+ 	portrait_card.add_theme_stylebox_override("panel", _style(Color("#c7a16e"), Color("#91683f"), 8, 6))
+ 	portrait_card.custom_minimum_size = Vector2(176, 176)
+ 	portrait_card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+@@ -252,6 +262,7 @@
+ 	# Recorte interno independente do quadro. Duas camadas no mesmo espaço
+ 	# permitem mudar de expressão sem apagar o retrato entre as falas.
+ 	var portrait_well := Control.new()
++	_portrait_well = portrait_well
+ 	portrait_well.name = "DialoguePortraitWell"
+ 	portrait_well.custom_minimum_size = Vector2(160, 160)
+ 	portrait_well.mouse_filter = Control.MOUSE_FILTER_IGNORE
+@@ -411,6 +422,7 @@
+ 	add_child(_voice)
+ 	_build_floating_menu()
+ 	get_viewport().size_changed.connect(_layout)
++	_frame.minimum_size_changed.connect(_queue_cinematic_layout)
+ 	_layout()
+ 
+ func _build_floating_menu() -> void:
+@@ -515,7 +527,7 @@
+ 	var popup := _floating_mode and _menu_open
+ 	_frame.visible = not popup
+ 	# Sem escurecer a cena durante a escolha ao lado do NPC.
+-	_shade.color.a = 0.0 if popup else 0.14
++	_shade.color.a = 0.0 if popup or _cinematic else 0.14
+ 	_floating.visible = popup
+ 	if popup: _sync_floating_menu()
+ 
+@@ -553,6 +565,20 @@
+ 	if x + displayed.x > view.x - 12.0: x = left - displayed.x - 12.0
+ 	_floating.position = Vector2(clampf(x, 12.0, maxf(12.0, view.x - displayed.x - 12.0)), clampf(top, 12.0, maxf(12.0, view.y - displayed.y - 12.0)))
+ 
++## Os botões com quebra de linha calculam o mínimo depois da largura do container.
++## Reaplica a caixa após essa atualização para que mínimos antigos não deixem
++## um painel de milhares de pixels reduzido por escala.
++func _queue_cinematic_layout() -> void:
++	if not _cinematic or _cinematic_layout_queued or _closed: return
++	_cinematic_layout_queued = true
++	_settle_cinematic_layout.call_deferred()
++
++func _settle_cinematic_layout() -> void:
++	await get_tree().process_frame
++	await get_tree().process_frame
++	_cinematic_layout_queued = false
++	if _cinematic and not _closed: _layout()
++
+ func _layout() -> void:
+ 	if not is_instance_valid(_frame): return
+ 	if _floating_mode and _menu_open:
+@@ -562,6 +588,18 @@
+ 	# A altura depende da quantidade de opções visíveis, não de um painel fixo.
+ 	var width := minf(830.0, maxf(650.0, view.x - 40.0))
+ 	var height := 258.0
++	if _cinematic:
++		width = minf(880.0, maxf(560.0, view.x - 36.0))
++		height = 245.0 if _event_choices.visible else 197.0
++		_frame.scale = Vector2.ONE
++		var cinematic_min := _frame.get_combined_minimum_size()
++		_frame.size = Vector2(maxf(width, cinematic_min.x), maxf(height, cinematic_min.y))
++		# A caixa narrativa usa só a faixa inferior; mantém o restante do mapa visível.
++		var cinematic_factor := minf(1.0, minf((view.x - 24.0) / _frame.size.x, view.y * 0.46 / _frame.size.y))
++		_frame.scale = Vector2.ONE * maxf(0.1, cinematic_factor)
++		var cinematic_displayed := _frame.size * _frame.scale
++		_frame.position = Vector2((view.x - cinematic_displayed.x) * 0.5, maxf(6.0, view.y - cinematic_displayed.y - 12.0))
++		return
+ 	if _menu_open:
+ 		var visible_actions := 0
+ 		for child in _actions.get_children():
+@@ -682,7 +720,7 @@
+ 	_auto_wait = 0.0
+ 	_last_tick = 0
+ 	if is_instance_valid(_voice): _voice.stop()
+-	_header.text = "O QUE DESEJA FAZER?" if _menu_open else "CONVERSA"
++	_header.text = str(_event.get("title", "Evento")) if _cinematic else ("O QUE DESEJA FAZER?" if _menu_open else "CONVERSA")
+ 	_counter.text = "Escolha uma opção" if _menu_open else "Fala %d / %d  •  Espaço" % [_index + 1, _lines.size()]
+ 	_next.visible = not _menu_open
+ 	_next.text = "Mostrar tudo"
+@@ -993,26 +1031,52 @@
+ 
+ func _release_director(completed: bool) -> void:
+ 	if not is_instance_valid(_event_director): return
++	if _event_director.scene_ended.is_connected(_director_ended): _event_director.scene_ended.disconnect(_director_ended)
+ 	var snapshot: Dictionary = _event_director.call("snapshot")
+ 	if bool(snapshot.get("active", false)) and str(snapshot.get("event_id", "")) == str(_event.get("id", "")) and str(snapshot.get("npc_id", "")) == _id:
+ 		_event_director.call("end_scene", completed, "completed" if completed else "dialogue_cancelled")
+ 	_event_director = null
+ 
++func _apply_cinematic_layout() -> void:
++	_cinematic = true
++	_floating_mode = false
++	_portrait_card.custom_minimum_size = Vector2(126, 126)
++	_portrait_well.custom_minimum_size = Vector2(110, 110)
++	_speaker.custom_minimum_size.x = 126
++	_speaker.add_theme_font_size_override("font_size", 16)
++	_line.custom_minimum_size.y = 68
++	_line.fit_content = false
++	_line.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
++	_line.add_theme_font_size_override("normal_font_size", 18)
++	_dialogue.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
++	_dialogue.add_theme_constant_override("separation", 6)
++	for button in _choice_buttons:
++		button.custom_minimum_size.y = 34
++
++func _director_ended(_success: bool, _reason: String) -> void:
++	if not _closed: close(false)
++
+ func _start_event() -> void:
+ 	if not _owns_pause or _closed or _topic_locked or str(Saves.current.get("id", "")) != _world_id: return
+ 	var fresh := NPCManager.begin_relationship_event(_id, _context, str(_event.get("id", "")), _event_trigger)
+-	if fresh.is_empty(): return
++	if fresh.is_empty():
++		if _opening_forced: close(false)
++		return
+ 	_event = fresh
+ 	var director := get_tree().get_first_node_in_group("npc_event_director") as SCENE_DIRECTOR
+ 	if is_instance_valid(director) and is_instance_valid(_dialogue_actor) and _dialogue_actor.has_method("begin_event_control"):
+ 		if not bool(director.call("begin", _id, str(_event["id"]), _dialogue_actor)):
+ 			NPCManager.cancel_relationship_event(_id, str(_event["id"]), _world_id)
++			if _opening_forced or bool(_event.get("cinematic", false)): close(false)
+ 			return
+ 		_event_director = director
++		director.scene_ended.connect(_director_ended, CONNECT_ONE_SHOT)
+ 	elif not _event.get("intro_steps", []).is_empty() or not _event.get("outro_steps", []).is_empty():
+ 		NPCManager.cancel_relationship_event(_id, str(_event["id"]), _world_id)
++		if _opening_forced or bool(_event.get("cinematic", false)): close(false)
+ 		return
+ 	_event_active = true
++	if bool(_event.get("cinematic", false)): _apply_cinematic_layout()
+ 	_topic_locked = true
+ 	_gift_confirm = false
+ 	_romance_confirm = false
+@@ -1022,7 +1086,7 @@
+ 	_marriage_button.hide()
+ 	_cancel_engagement_button.hide()
+ 	_event_button.hide()
+-	_speaker.text = str(DB.info(_id).get("name", _id)) + " • " + str(_event["title"])
++	_speaker.text = str(DB.info(_id).get("name", _id)) if _cinematic else str(DB.info(_id).get("name", _id)) + " • " + str(_event["title"])
+ 	_expressions = _event.get("expressions", []).duplicate()
+ 	_lines = _event["lines"].duplicate()
+ 	_index = 0
+@@ -1033,11 +1097,13 @@
+ 		if _closed: return
+ 		_event_directing = false
+ 		if not ok or str(Saves.current.get("id", "")) != _world_id:
++			push_warning("Evento interrompido: percurso ou recurso indisponível (" + str(_event.get("id", "")) + ")")
+ 			close(false)
+ 			return
+ 		_root.show()
+ 	_show_line()
+ 	_layout.call_deferred()
++	_queue_cinematic_layout()
+ 
+ func _finish_event_with_outro() -> void:
+ 	_event_finishing = true
+@@ -1067,6 +1133,7 @@
+ 	_next.disabled = true
+ 	_counter.text = "Escolha uma resposta • 1 / %d" % _event.get("choices", []).size()
+ 	_layout.call_deferred()
++	_queue_cinematic_layout()
+ 
+ func _choose_event(index: int) -> void:
+ 	if not _owns_pause or _closed or _event_directing or not _event_waiting or index < 0 or index >= _event["choices"].size(): return
+@@ -1075,11 +1142,22 @@
+ 	_event_waiting = false
+ 	_event_choices.hide()
+ 	_next.disabled = false
++	if is_instance_valid(_event_director) and not option.get("response_steps", []).is_empty():
++		_event_directing = true
++		_root.hide()
++		var ok: bool = await _event_director.play_steps(option["response_steps"])
++		if _closed: return
++		_event_directing = false
++		if not ok:
++			close(false)
++			return
++		_root.show()
+ 	_expressions = option.get("expressions", []).duplicate()
+ 	_lines = option["lines"].duplicate()
+ 	_index = 0
+ 	_show_line()
+ 	_layout.call_deferred()
++	_queue_cinematic_layout()
+ 
+ 
+ func _update_marriage_buttons() -> void:
+--- a/scripts/npcs/NPCRelationshipEvents.gd
++++ b/scripts/npcs/NPCRelationshipEvents.gd
+@@ -4,6 +4,7 @@
+ const SCHEDULE = preload("res://scripts/npcs/NPCSchedule.gd")
+ const FRIENDSHIP = preload("res://scripts/npcs/NPCFriendship.gd")
+ 
++const SCENE_ACTIONS := ["face", "walk", "camera_focus", "camera_reset", "wait", "player_walk", "player_approach", "npc_approach", "npc_return", "face_pair"]
+ const TRIGGERS := ["dialogue", "location", "story"]
+ const ROMANCE_STATES := ["dating", "engaged", "married"]
+ 
+@@ -108,6 +109,8 @@
+ 		if trigger not in TRIGGERS: errors.append("Gatilho inválido: " + id)
+ 		if bool(event.get("auto_start", false)) and (trigger != "location" or str(event.get("trigger_point", "")).strip_edges().is_empty() or event.get("maps", []).is_empty()):
+ 			errors.append("Gatilho automático exige mapa e marcador: " + id)
++		if bool(event.get("auto_on_map_enter", false)) and (trigger != "dialogue" or event.get("maps", []).is_empty() or not bool(event.get("cinematic", false))):
++			errors.append("Entrada automática exige evento cinematográfico com mapa: " + id)
+ 		var hearts := int(event.get("hearts", -1))
+ 		if hearts < 0 or hearts > 14 or (hearts > 10 and str(event.get("romance", "")) not in ROMANCE_STATES): errors.append("Corações inválidos: " + id)
+ 		if int(event.get("start_minute", 360)) > int(event.get("end_minute", 1560)): errors.append("Janela de horário inválida: " + id)
+@@ -120,7 +123,7 @@
+ 		if options.size() < 1 or options.size() > 4: errors.append("Evento precisa de 1 a 4 escolhas: " + id)
+ 		for phase in ["intro_steps", "outro_steps"]:
+ 			for step in event.get(phase, []):
+-				if not step is Dictionary or str(step.get("type", "")) not in ["face", "walk", "camera_focus", "camera_reset", "wait"]:
++				if not step is Dictionary or str(step.get("type", "")) not in SCENE_ACTIONS:
+ 					errors.append("Ação de cena inválida: " + id + " / " + phase)
+ 		var choice_ids := {}
+ 		for option in options:
+@@ -129,8 +132,8 @@
+ 				continue
+ 			var key := str(option.get("id", ""))
+ 			if key.is_empty() or choice_ids.has(key) or str(option.get("text", "")).is_empty() or option.get("lines", []).is_empty() or not option.get("delta") is int: errors.append("Escolha inválida: " + id)
+-			for step in option.get("outro_steps", []):
+-				if not step is Dictionary or str(step.get("type", "")) not in ["face", "walk", "camera_focus", "camera_reset", "wait"]:
++			for step in option.get("outro_steps", []) + option.get("response_steps", []):
++				if not step is Dictionary or str(step.get("type", "")) not in SCENE_ACTIONS:
+ 					errors.append("Ação de resposta inválida: " + id)
+ 			choice_ids[key] = true
+ 	return errors
+--- a/scripts/npcs/events/NPCEventCatalog.gd
++++ b/scripts/npcs/events/NPCEventCatalog.gd
+@@ -10,6 +10,19 @@
+ 			"hearts": 2,
+ 			"trigger": "dialogue",
+ 			"maps": ["general_store"],
++			"cinematic": true,
++			"auto_on_map_enter": true,
++			"intro_steps": [
++				{"type": "player_walk", "point": "general_store_customer"},
++				{"type": "npc_approach", "distance": 36.0},
++				{"type": "face_pair"},
++				{"type": "camera_focus", "zoom": 1.12, "duration": 0.6},
++				{"type": "wait", "seconds": 0.35}
++			],
++			"outro_steps": [
++				{"type": "npc_return"},
++				{"type": "camera_reset", "duration": 0.45}
++			],
+ 			"start_minute": 540,
+ 			"end_minute": 1080,
+ 			"expressions": ["shy", "shy", "serious"],
+@@ -23,6 +36,7 @@
+ 					"id": "encourage_beauty",
+ 					"text": "Acho que a vila ficaria ainda mais bonita.",
+ 					"delta": 25,
++					"response_steps": [{"type": "face", "direction": "left"}, {"type": "wait", "seconds": 0.35}, {"type": "face_pair"}],
+ 					"lines": [
+ 						"Sério? Eu... fico muito feliz que você pense assim.",
+ 						"Talvez eu pudesse começar com um pequeno jardim, sem precisar ter tudo pronto de uma vez."
+@@ -33,6 +47,7 @@
+ 					"id": "focus_work",
+ 					"text": "É melhor se concentrar no trabalho que você já tem.",
+ 					"delta": 5,
++					"response_steps": [{"type": "face", "direction": "down"}, {"type": "wait", "seconds": 0.45}, {"type": "face_pair"}],
+ 					"lines": [
+ 						"Sim... você tem razão. Não quero parecer ingrata pelo emprego que o Luiz me deu.",
+ 						"Mas ainda gosto de imaginar como seria. Talvez um dia eu encontre um jeito."
+@@ -48,6 +63,20 @@
+ 			"trigger": "dialogue",
+ 			"requires": ["cece_flowers_store_2"],
+ 			"maps": ["village", "general_store"],
++			"cinematic": true,
++			"auto_on_map_enter": true,
++			"intro_steps": [
++				{"type": "player_walk", "point": "general_store_customer", "map": "general_store"},
++				{"type": "player_approach", "distance": 62.0, "map": "village"},
++				{"type": "npc_approach", "distance": 36.0},
++				{"type": "face_pair"},
++				{"type": "camera_focus", "zoom": 1.12, "duration": 0.6},
++				{"type": "wait", "seconds": 0.35}
++			],
++			"outro_steps": [
++				{"type": "npc_return"},
++				{"type": "camera_reset", "duration": 0.45}
++			],
+ 			"start_minute": 540,
+ 			"end_minute": 1080,
+ 			"expressions": ["happy", "shy", "serious", "shy"],
+@@ -62,6 +91,7 @@
+ 					"id": "start_her_way",
+ 					"text": "Você pode começar do seu jeito, sem precisar fazer tudo de uma vez.",
+ 					"delta": 35,
++					"response_steps": [{"type": "face", "direction": "left"}, {"type": "wait", "seconds": 0.35}, {"type": "face_pair"}],
+ 					"lines": [
+ 						"Do meu jeito... eu gostei disso.",
+ 						"Obrigada por não fazer parecer que eu preciso ter todas as respostas agora."
+@@ -72,6 +102,7 @@
+ 					"id": "wait_for_certainty",
+ 					"text": "Talvez seja melhor esperar até ter certeza.",
+ 					"delta": 10,
++					"response_steps": [{"type": "face", "direction": "down"}, {"type": "wait", "seconds": 0.45}, {"type": "face_pair"}],
+ 					"lines": [
+ 						"Talvez... eu realmente não saiba se estou pronta.",
+ 						"Ainda assim, vou continuar escrevendo as ideias. Só para não deixar esse sonho desaparecer."
+--- a/scripts/npcs/events/NPCEventDirector.gd
++++ b/scripts/npcs/events/NPCEventDirector.gd
+@@ -3,6 +3,8 @@
+ ## Apenas interpreta ações declaradas nos eventos aprovados; nenhum ponto é criado.
+ signal scene_ended(success: bool, reason: String)
+ const ACTIVE_GROUP := "npc_event_active"
++const NAV = preload("res://scripts/npcs/NPCNavigationArea.gd")
++const INTERACTION = preload("res://scripts/npcs/NPCDialogueInteraction.gd")
+ var _maps: Node
+ var _player: CharacterBody2D
+ var _camera: Camera2D
+@@ -14,6 +16,11 @@
+ var _actors: Array[Node2D] = []
+ var _camera_before: Dictionary = {}
+ var _camera_tween: Tween
++var _actor_origins: Dictionary = {}
++var _player_physics_before := true
++var _player_origin := Vector2.ZERO
++var _player_facing_before := "down"
++var _map_before := ""
+ 
+ func setup(maps: Node, player: CharacterBody2D, camera: Camera2D) -> void:
+ 	_maps = maps
+@@ -44,6 +51,14 @@
+ 	_event_id = event_id
+ 	_actors.clear()
+ 	_actors.append(actor)
++	_actor_origins.clear()
++	remember_actor(actor)
++	_map_before = str(_maps.call("current_map_id"))
++	_player_origin = _player.global_position
++	_player_physics_before = _player.is_physics_processing()
++	_player_facing_before = str(_player.get("last_direction")) if _player.has_method("update_animation") else "down"
++	_player.velocity = Vector2.ZERO
++	_player.set_physics_process(false)
+ 	_camera_before.clear()
+ 	if is_instance_valid(_camera):
+ 		_camera_before = {"offset": _camera.offset, "zoom": _camera.zoom, "smoothing": _camera.position_smoothing_enabled}
+@@ -70,7 +85,133 @@
+ 	var actor := _find_actor(id)
+ 	if not is_instance_valid(actor) or not bool(actor.call("begin_event_control")): return null
+ 	_actors.append(actor)
++	remember_actor(actor)
+ 	return actor
++
++func remember_actor(actor: Node2D) -> void:
++	if actor.has_method("navigation_foot_position"):
++		_actor_origins[actor.get_instance_id()] = Vector2(actor.call("navigation_foot_position"))
++
++func _player_foot() -> Vector2:
++	return Vector2(_player.call("navigation_foot_position")) if _player.has_method("navigation_foot_position") else _player.global_position
++
++func _face_pair(actor: Node2D) -> bool:
++	if not is_instance_valid(actor) or not _player.has_method("update_animation"): return false
++	INTERACTION.face_player(actor, _player_foot())
++	var direction := Vector2(actor.call("navigation_foot_position")) - _player_foot()
++	if direction.length_squared() > 0.01:
++		var facing := "right" if direction.x > 0 else "left"
++		if absf(direction.y) >= absf(direction.x): facing = "down" if direction.y > 0 else "up"
++		_player.set("last_direction", facing)
++		_player.call("update_animation", Vector2.ZERO)
++	return true
++
++func _nav() -> Node2D:
++	var found: Node2D
++	var logical := INTERACTION.logical_map(str(_maps.call("current_map_id")))
++	for candidate in get_tree().get_nodes_in_group(NAV.GROUP):
++		if not candidate is NAV or not candidate.is_visible_in_tree() or candidate.is_queued_for_deletion() or str(candidate.get("map_id")) != logical: continue
++		if is_instance_valid(found): return null
++		found = candidate
++	return found
++
++## Destinos próximos testados fisicamente: nenhuma coordenada gravada no mapa.
++func _approach_candidates(start: Vector2, target: Vector2, distance: float) -> Array[Vector2]:
++	var result: Array[Vector2] = []
++	var toward := (start - target).normalized()
++	if toward.is_zero_approx(): toward = Vector2.DOWN
++	for angle in [0.0, PI / 2, -PI / 2, PI, PI / 4, -PI / 4, 3 * PI / 4, -3 * PI / 4]:
++		result.append(target + toward.rotated(angle) * distance)
++	return result
++
++func _player_walk(step: Dictionary, token: int, approach: bool) -> bool:
++	if not _player.has_method("navigation_foot_position") or not _player.has_method("update_animation"): return false
++	await get_tree().physics_frame
++	if not _current(token): return false
++	var area := _nav()
++	if not is_instance_valid(area): return false
++	var start := _player_foot()
++	var candidates: Array[Vector2] = []
++	if approach:
++		var actor := _actor_for(step)
++		if not is_instance_valid(actor): return false
++		var target := Vector2(actor.call("navigation_foot_position"))
++		var distance := clampf(float(step.get("distance", 60.0)), 30.0, 100.0)
++		if start.distance_to(target) <= distance: return true
++		candidates = _approach_candidates(start, target, distance)
++	else:
++		var marker := NPCManager.find_point(INTERACTION.logical_map(str(_maps.call("current_map_id"))), str(step.get("point", "")))
++		if not is_instance_valid(marker): return false
++		candidates.append(marker.global_position)
++	var route := PackedVector2Array()
++	for candidate in candidates:
++		if start.distance_to(candidate) <= 0.2: return true
++		route = area.call("route", start, candidate, _player, PackedVector2Array())
++		if not route.is_empty(): break
++	if route.is_empty(): return false
++	var elapsed := 0.0
++	for destination in route:
++		while _current(token) and _player_foot().distance_to(destination) > 0.2:
++			var delta := get_physics_process_delta_time()
++			elapsed += delta
++			if elapsed > 12.0 or not is_instance_valid(area): return false
++			var offset := destination - _player_foot()
++			if not bool(area.call("segment_clear", _player, _player_foot(), destination)): return false
++			var motion := offset.limit_length(100.0 * delta)
++			var before := _player.global_position
++			var collision := _player.move_and_collide(motion)
++			var actual := _player.global_position - before
++			_player.call("update_animation", actual.normalized())
++			if collision != null and actual.dot(offset.normalized()) < motion.length() - 0.05: return false
++			if actual.length_squared() < 0.00001: return false
++			await get_tree().physics_frame
++		if not _current(token): return false
++	_player.velocity = Vector2.ZERO
++	_player.call("update_animation", Vector2.ZERO)
++	return true
++
++## A espera não fica suspensa para sempre caso Esc ou troca de mundo mate o tween/ator.
++func _await_walk(actor: Node2D, action_id: String, token: int, start: Callable) -> bool:
++	var result := {"done": false, "ok": false}
++	var callback := func(id: String, success: bool, _reason: String):
++		if id == action_id:
++			result["done"] = true
++			result["ok"] = success
++	actor.connect("event_walk_finished", callback)
++	if not bool(start.call()):
++		actor.disconnect("event_walk_finished", callback)
++		return false
++	var elapsed := 0.0
++	while _current(token) and is_instance_valid(actor) and not bool(result["done"]) and elapsed < 22.0:
++		await get_tree().physics_frame
++		elapsed += get_physics_process_delta_time()
++	if is_instance_valid(actor) and actor.is_connected("event_walk_finished", callback): actor.disconnect("event_walk_finished", callback)
++	return _current(token) and bool(result["done"]) and bool(result["ok"])
++
++func _npc_position(step: Dictionary, token: int, retreat: bool) -> bool:
++	var actor := _actor_for(step)
++	if not is_instance_valid(actor) or not actor.has_method("event_walk_to_position"): return false
++	await get_tree().physics_frame
++	if not _current(token) or not is_instance_valid(actor): return false
++	var start := Vector2(actor.call("navigation_foot_position"))
++	var candidates: Array[Vector2] = []
++	if retreat:
++		if not _actor_origins.has(actor.get_instance_id()): return false
++		candidates.append(_actor_origins[actor.get_instance_id()])
++	else:
++		var target := _player_foot()
++		var distance := clampf(float(step.get("distance", 34.0)), 24.0, 80.0)
++		if start.distance_to(target) <= distance + 2.0: return true
++		candidates = _approach_candidates(start, target, distance)
++	# Pré-valida os candidatos antes de iniciar o percurso, nunca teleporta.
++	var area := _nav()
++	if not is_instance_valid(area) or not actor is CharacterBody2D: return false
++	for candidate in candidates:
++		if start.distance_to(candidate) <= 0.2: return true
++		var route: PackedVector2Array = area.call("route", start, candidate, actor, PackedVector2Array())
++		if route.is_empty(): continue
++		return await _await_walk(actor, "cinematic_position", token, actor.call.bind("event_walk_to_position", candidate, "cinematic_position"))
++	return false
+ 
+ func _face(actor: Node2D, direction: String) -> bool:
+ 	if direction not in ["down", "left", "up", "right"]: return false
+@@ -86,7 +227,7 @@
+ 	_camera.reset_smoothing()
+ 	_camera.force_update_scroll()
+ 
+-func _camera_action(step: Dictionary, reset: bool) -> bool:
++func _camera_action(step: Dictionary, reset: bool, token: int) -> bool:
+ 	if not is_instance_valid(_camera) or _camera_before.is_empty(): return false
+ 	var desired_offset: Vector2 = _camera_before["offset"]
+ 	var desired_zoom: Vector2 = _camera_before["zoom"]
+@@ -94,8 +235,11 @@
+ 		var actor := _actor_for(step)
+ 		if not is_instance_valid(actor): return false
+ 		var target: Vector2 = actor.call("navigation_foot_position")
+-		desired_offset += (target - _player.global_position).limit_length(180.0) * 0.6
+-		desired_zoom *= clampf(float(step.get("zoom", 1.15)), 0.8, 1.5)
++		desired_zoom *= clampf(float(step.get("zoom", 1.15)), 0.8, 1.25)
++		var midpoint := (target + _player_foot()) * 0.5
++		# Deixa espaço abaixo para a caixa de diálogo, sem perder os dois atores.
++		var screen_bias := Vector2(0, get_viewport().get_visible_rect().size.y * 0.10 / maxf(0.1, desired_zoom.y))
++		desired_offset = _camera.offset + (midpoint + screen_bias - _camera.get_screen_center_position()).limit_length(150.0)
+ 	var seconds := clampf(float(step.get("duration", 0.35)), 0.0, 1.5)
+ 	if is_instance_valid(_camera_tween) and _camera_tween.is_running(): _camera_tween.kill()
+ 	if seconds <= 0.0:
+@@ -105,12 +249,25 @@
+ 	_camera_tween = create_tween().set_parallel(true)
+ 	_camera_tween.tween_property(_camera, "offset", desired_offset, seconds)
+ 	_camera_tween.tween_property(_camera, "zoom", desired_zoom, seconds)
+-	await _camera_tween.finished
+-	return _active
++	while _current(token) and is_instance_valid(_camera_tween) and _camera_tween.is_running():
++		await get_tree().process_frame
++	return _current(token)
+ 
+ func _run_step(step: Dictionary, token: int) -> bool:
+ 	if not _current(token): return false
++	var only_map := str(step.get("map", ""))
++	if not only_map.is_empty() and INTERACTION.logical_map(str(_maps.call("current_map_id"))) != only_map: return true
+ 	match str(step.get("type", "")):
++		"player_walk":
++			return await _player_walk(step, token, false)
++		"player_approach":
++			return await _player_walk(step, token, true)
++		"npc_approach":
++			return await _npc_position(step, token, false)
++		"npc_return":
++			return await _npc_position(step, token, true)
++		"face_pair":
++			return _face_pair(_actor_for(step))
+ 		"face":
+ 			var facing_actor := _actor_for(step)
+ 			return is_instance_valid(facing_actor) and _face(facing_actor, str(step.get("direction", "")))
+@@ -118,14 +275,13 @@
+ 			var walking_actor := _actor_for(step)
+ 			if not is_instance_valid(walking_actor): return false
+ 			var point := str(step.get("point", ""))
+-			if point.is_empty() or not bool(walking_actor.call("event_walk_to_point", point)): return false
+-			var result: Array = await Signal(walking_actor, &"event_walk_finished")
+-			return _current(token) and result.size() >= 3 and str(result[0]) == point and bool(result[1])
++			if point.is_empty(): return false
++			return await _await_walk(walking_actor, point, token, walking_actor.call.bind("event_walk_to_point", point))
+ 		"camera_focus":
+-			var focused: bool = await _camera_action(step, false)
++			var focused: bool = await _camera_action(step, false, token)
+ 			return _current(token) and focused
+ 		"camera_reset":
+-			var restored: bool = await _camera_action(step, true)
++			var restored: bool = await _camera_action(step, true, token)
+ 			return _current(token) and restored
+ 		"wait":
+ 			var seconds := clampf(float(step.get("seconds", 0.2)), 0.0, 3.0)
+@@ -155,9 +311,27 @@
+ 	_active = false
+ 	_sequence += 1
+ 	_restore_camera()
++	var same_world := is_instance_valid(_maps) and str(Saves.current.get("id", "")) == _world_id and str(_maps.call("current_map_id")) == _map_before
+ 	for actor in _actors:
+-		if is_instance_valid(actor) and not actor.is_queued_for_deletion(): actor.call("end_event_control")
++		if not is_instance_valid(actor) or actor.is_queued_for_deletion(): continue
++		actor.call("end_event_control")
++		# Cancelamento restaura a posição anterior apenas se ainda for fisicamente segura.
++		if not success and same_world and actor.has_method("restore_travel_position") and _actor_origins.has(actor.get_instance_id()):
++			var facing := str(actor.call("travel_facing")) if actor.has_method("travel_facing") else "down"
++			actor.call("restore_travel_position", _actor_origins[actor.get_instance_id()], facing)
+ 	_actors.clear()
++	_actor_origins.clear()
++	if is_instance_valid(_player):
++		_player.velocity = Vector2.ZERO
++		if not success and same_world and _player.is_inside_tree():
++			var pose := _player.global_transform
++			pose.origin = _player_origin
++			if not _player.test_move(pose, Vector2.ZERO, null, _player.safe_margin, true):
++				_player.global_position = _player_origin
++		if _player.has_method("update_animation"):
++			if not success: _player.set("last_direction", _player_facing_before)
++			_player.call("update_animation", Vector2.ZERO)
++		_player.set_physics_process(_player_physics_before)
+ 	_world_id = ""
+ 	_npc_id = ""
+ 	_event_id = ""
+--- a/scripts/player/player.gd
++++ b/scripts/player/player.gd
+@@ -164,6 +164,11 @@
+ func finish_tool_animation() -> void:
+ 	sprite.play("idle_" + last_direction)
+ 
++## Mesmo ponto físico usado pelo MapManager e pelas rotas cinematográficas.
++func navigation_foot_position() -> Vector2:
++	var feet := get_node_or_null("CollisionShape2D") as CollisionShape2D
++	return feet.global_position if is_instance_valid(feet) else to_global(Vector2(0, 28))
++
+ func get_facing_direction() -> Vector2:
+ 	match last_direction:
+ 		"up": return Vector2.UP

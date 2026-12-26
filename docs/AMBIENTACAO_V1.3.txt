@@ -1,0 +1,14 @@
+Ambientação V1.3 — Folhas ao vento
+Aplicar sobre Ambientação V1.2, na raiz do projeto.
+
+- Camada visual em coordenadas de mundo, z=89, abaixo de nuvens/precipitação.
+- 12 combinações de silhuetas/paletas de pixel art geradas em memória; até 32 folhas.
+- Primavera: verdes claros; verão: verdes escuros; outono: amarelas e laranjas;
+  inverno: marrons ocasionais. Chuva/neve reduzem a frequência, tempestade aumenta
+  as rajadas e inverte o sentido para acompanhar a precipitação.
+- Folhas nascem fora da área visível, salvo a distribuição inicial, e dissipam-se.
+- Sem mudança de relógio, saves, colisões, controles, sons ou shader das nuvens.
+- Ajustes no Inspector Remoto do WorldDayLight: wind_leaves_enabled,
+  wind_leaves_frequency (1.0), wind_leaves_speed (1.0), wind_leaves_opacity (0.90).
+- Teste de regras: godot --headless --path . -s res://tests/test_wind_leaves.gd
+  Testes de execução e aparência ainda pendentes no Godot.

@@ -1,0 +1,291 @@
+[gd_scene format=3 uid="uid://b0l3f4dideh12"]
+
+[ext_resource type="Script" uid="uid://6c4jkhmbhb0f" path="res://scripts/npcs/NPCCharactersDemo.gd" id="1"]
+[ext_resource type="Script" uid="uid://dtt2vtv586asq" path="res://scripts/npcs/NPCNavigationArea.gd" id="2"]
+[ext_resource type="Script" uid="uid://bx5p4pkupsk8w" path="res://scripts/npcs/NPCLocation.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://bicgrjo18etg7" path="res://scenes/npcs/characters/cece.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bhbyq4npp6eex" path="res://scenes/npcs/characters/julia.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://6r76r6cw742w" path="res://scenes/npcs/characters/luna.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://ckpc4hu5jo2q6" path="res://scenes/npcs/characters/astrid.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://t2cx2iaplkpr" path="res://scenes/npcs/characters/eduardo.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://dulkdsv1k1vhu" path="res://scenes/npcs/characters/patricia.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://cywub50ylm23k" path="res://scenes/npcs/characters/luiz.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://dq3kw4s5nt11w" path="res://scenes/npcs/characters/elizabeth.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://blduwtkkm15b2" path="res://scenes/npcs/characters/matilda.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://bmcrqfrst2nly" path="res://scenes/npcs/characters/antonio.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://dgleot5a33v5w" path="res://scenes/npcs/characters/rodrigo.tscn" id="14"]
+[ext_resource type="PackedScene" uid="uid://e6a0211754jy" path="res://scenes/npcs/characters/matheus.tscn" id="15"]
+[ext_resource type="PackedScene" uid="uid://b56n2s0l4k80y" path="res://scenes/npcs/characters/liza.tscn" id="16"]
+[ext_resource type="PackedScene" uid="uid://bj68sy0j4l7xa" path="res://scenes/player/player.tscn" id="17_jumvu"]
+
+[node name="NPCCharactersDemo" type="Node2D" unique_id=269966453]
+script = ExtResource("1")
+
+[node name="Navigation" type="Node2D" parent="." unique_id=295480060]
+script = ExtResource("2")
+bounds = Rect2(0, 80, 1120, 672)
+
+[node name="Points" type="Node2D" parent="." unique_id=1430461728]
+
+[node name="cece_start" type="Marker2D" parent="Points" unique_id=1496218170]
+position = Vector2(104, 222)
+script = ExtResource("3")
+point_id = "cece_start"
+
+[node name="cece_right" type="Marker2D" parent="Points" unique_id=413336749]
+position = Vector2(194, 222)
+script = ExtResource("3")
+point_id = "cece_right"
+
+[node name="cece_up" type="Marker2D" parent="Points" unique_id=1236766234]
+position = Vector2(194, 180)
+script = ExtResource("3")
+point_id = "cece_up"
+
+[node name="julia_start" type="Marker2D" parent="Points" unique_id=1296279234]
+position = Vector2(374, 222)
+script = ExtResource("3")
+point_id = "julia_start"
+
+[node name="julia_right" type="Marker2D" parent="Points" unique_id=297103941]
+position = Vector2(464, 222)
+script = ExtResource("3")
+point_id = "julia_right"
+
+[node name="julia_up" type="Marker2D" parent="Points" unique_id=1052644232]
+position = Vector2(464, 180)
+script = ExtResource("3")
+point_id = "julia_up"
+
+[node name="luna_start" type="Marker2D" parent="Points" unique_id=858123182]
+position = Vector2(644, 222)
+script = ExtResource("3")
+point_id = "luna_start"
+
+[node name="luna_right" type="Marker2D" parent="Points" unique_id=1938784660]
+position = Vector2(734, 222)
+script = ExtResource("3")
+point_id = "luna_right"
+
+[node name="luna_up" type="Marker2D" parent="Points" unique_id=85514980]
+position = Vector2(734, 180)
+script = ExtResource("3")
+point_id = "luna_up"
+
+[node name="astrid_start" type="Marker2D" parent="Points" unique_id=819734129]
+position = Vector2(914, 222)
+script = ExtResource("3")
+point_id = "astrid_start"
+
+[node name="astrid_right" type="Marker2D" parent="Points" unique_id=1502429985]
+position = Vector2(1004, 222)
+script = ExtResource("3")
+point_id = "astrid_right"
+
+[node name="astrid_up" type="Marker2D" parent="Points" unique_id=2096704085]
+position = Vector2(1004, 180)
+script = ExtResource("3")
+point_id = "astrid_up"
+
+[node name="eduardo_start" type="Marker2D" parent="Points" unique_id=352310715]
+position = Vector2(104, 373)
+script = ExtResource("3")
+point_id = "eduardo_start"
+
+[node name="eduardo_right" type="Marker2D" parent="Points" unique_id=1347238897]
+position = Vector2(194, 373)
+script = ExtResource("3")
+point_id = "eduardo_right"
+
+[node name="eduardo_up" type="Marker2D" parent="Points" unique_id=2119673411]
+position = Vector2(194, 331)
+script = ExtResource("3")
+point_id = "eduardo_up"
+
+[node name="patricia_start" type="Marker2D" parent="Points" unique_id=1256968674]
+position = Vector2(374, 373)
+script = ExtResource("3")
+point_id = "patricia_start"
+
+[node name="patricia_right" type="Marker2D" parent="Points" unique_id=682746251]
+position = Vector2(464, 373)
+script = ExtResource("3")
+point_id = "patricia_right"
+
+[node name="patricia_up" type="Marker2D" parent="Points" unique_id=1672085591]
+position = Vector2(464, 331)
+script = ExtResource("3")
+point_id = "patricia_up"
+
+[node name="luiz_start" type="Marker2D" parent="Points" unique_id=2047023115]
+position = Vector2(644, 373)
+script = ExtResource("3")
+point_id = "luiz_start"
+
+[node name="luiz_right" type="Marker2D" parent="Points" unique_id=1638983524]
+position = Vector2(734, 373)
+script = ExtResource("3")
+point_id = "luiz_right"
+
+[node name="luiz_up" type="Marker2D" parent="Points" unique_id=1243390865]
+position = Vector2(734, 331)
+script = ExtResource("3")
+point_id = "luiz_up"
+
+[node name="elizabeth_start" type="Marker2D" parent="Points" unique_id=1792391131]
+position = Vector2(914, 373)
+script = ExtResource("3")
+point_id = "elizabeth_start"
+
+[node name="elizabeth_right" type="Marker2D" parent="Points" unique_id=1694909828]
+position = Vector2(1004, 373)
+script = ExtResource("3")
+point_id = "elizabeth_right"
+
+[node name="elizabeth_up" type="Marker2D" parent="Points" unique_id=2058257874]
+position = Vector2(1004, 331)
+script = ExtResource("3")
+point_id = "elizabeth_up"
+
+[node name="matilda_start" type="Marker2D" parent="Points" unique_id=1546161572]
+position = Vector2(104, 524)
+script = ExtResource("3")
+point_id = "matilda_start"
+
+[node name="matilda_right" type="Marker2D" parent="Points" unique_id=920302182]
+position = Vector2(194, 524)
+script = ExtResource("3")
+point_id = "matilda_right"
+
+[node name="matilda_up" type="Marker2D" parent="Points" unique_id=1719569247]
+position = Vector2(194, 482)
+script = ExtResource("3")
+point_id = "matilda_up"
+
+[node name="antonio_start" type="Marker2D" parent="Points" unique_id=1910137898]
+position = Vector2(374, 524)
+script = ExtResource("3")
+point_id = "antonio_start"
+
+[node name="antonio_right" type="Marker2D" parent="Points" unique_id=958454592]
+position = Vector2(464, 524)
+script = ExtResource("3")
+point_id = "antonio_right"
+
+[node name="antonio_up" type="Marker2D" parent="Points" unique_id=569971224]
+position = Vector2(464, 482)
+script = ExtResource("3")
+point_id = "antonio_up"
+
+[node name="rodrigo_start" type="Marker2D" parent="Points" unique_id=1340055290]
+position = Vector2(644, 524)
+script = ExtResource("3")
+point_id = "rodrigo_start"
+
+[node name="rodrigo_right" type="Marker2D" parent="Points" unique_id=1973074073]
+position = Vector2(734, 524)
+script = ExtResource("3")
+point_id = "rodrigo_right"
+
+[node name="rodrigo_up" type="Marker2D" parent="Points" unique_id=1878305864]
+position = Vector2(734, 482)
+script = ExtResource("3")
+point_id = "rodrigo_up"
+
+[node name="matheus_start" type="Marker2D" parent="Points" unique_id=2138603901]
+position = Vector2(914, 524)
+script = ExtResource("3")
+point_id = "matheus_start"
+
+[node name="matheus_right" type="Marker2D" parent="Points" unique_id=1951633686]
+position = Vector2(1004, 524)
+script = ExtResource("3")
+point_id = "matheus_right"
+
+[node name="matheus_up" type="Marker2D" parent="Points" unique_id=1538062498]
+position = Vector2(1004, 482)
+script = ExtResource("3")
+point_id = "matheus_up"
+
+[node name="liza_start" type="Marker2D" parent="Points" unique_id=389134533]
+position = Vector2(104, 675)
+script = ExtResource("3")
+point_id = "liza_start"
+
+[node name="liza_right" type="Marker2D" parent="Points" unique_id=1002438957]
+position = Vector2(194, 675)
+script = ExtResource("3")
+point_id = "liza_right"
+
+[node name="liza_up" type="Marker2D" parent="Points" unique_id=2002481142]
+position = Vector2(194, 633)
+script = ExtResource("3")
+point_id = "liza_up"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=759320569]
+y_sort_enabled = true
+
+[node name="Cece" parent="NPCs" unique_id=1649536576 instance=ExtResource("4")]
+position = Vector2(102, 224)
+preview_only = true
+
+[node name="Julia" parent="NPCs" unique_id=992799176 instance=ExtResource("5")]
+position = Vector2(374, 222)
+preview_only = true
+
+[node name="Luna" parent="NPCs" unique_id=809900315 instance=ExtResource("6")]
+position = Vector2(644, 222)
+preview_only = true
+
+[node name="Astrid" parent="NPCs" unique_id=2078062232 instance=ExtResource("7")]
+position = Vector2(914, 222)
+preview_only = true
+
+[node name="Eduardo" parent="NPCs" unique_id=144911052 instance=ExtResource("8")]
+position = Vector2(104, 373)
+preview_only = true
+
+[node name="Patricia" parent="NPCs" unique_id=1410603305 instance=ExtResource("9")]
+position = Vector2(374, 373)
+preview_only = true
+
+[node name="Luiz" parent="NPCs" unique_id=928951045 instance=ExtResource("10")]
+position = Vector2(644, 373)
+preview_only = true
+
+[node name="Elizabeth" parent="NPCs" unique_id=227572817 instance=ExtResource("11")]
+position = Vector2(914, 373)
+preview_only = true
+
+[node name="Matilda" parent="NPCs" unique_id=29644991 instance=ExtResource("12")]
+position = Vector2(104, 524)
+preview_only = true
+
+[node name="Antonio" parent="NPCs" unique_id=885541168 instance=ExtResource("13")]
+position = Vector2(374, 524)
+preview_only = true
+
+[node name="Rodrigo" parent="NPCs" unique_id=1477832765 instance=ExtResource("14")]
+position = Vector2(644, 524)
+preview_only = true
+
+[node name="Matheus" parent="NPCs" unique_id=1827570747 instance=ExtResource("15")]
+position = Vector2(914, 524)
+preview_only = true
+
+[node name="Liza" parent="NPCs" unique_id=536892107 instance=ExtResource("16")]
+position = Vector2(104, 675)
+preview_only = true
+
+[node name="Title" type="Label" parent="." unique_id=848970470]
+offset_left = 24.0
+offset_top = 14.0
+theme_override_font_sizes/font_size = 24
+text = "FazendaRPG — 13 personagens | teste de movimento"
+
+[node name="Status" type="Label" parent="." unique_id=983851232]
+offset_left = 24.0
+offset_top = 48.0
+text = "1: direita   2: acima   3: voltar   Espaço: parar | Sem modificar o save"
+
+[node name="Player" parent="." unique_id=391492361 instance=ExtResource("17_jumvu")]

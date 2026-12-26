@@ -1,0 +1,6 @@
+FazendaRPG — Vila V1.1 — Terrenos e caminhos
+
+Tiles de 32 x 32 pixels. 8 variantes de grama, 47 combinacoes de borda + 3 variantes de centro para cada caminho (108 tiles no total).
+Abra resources/tilesets/village_terrain.tres no Godot. Use a grama (source 0) em uma TileMapLayer de base. Use terra batida (terrain set 0) e calcada (terrain set 1) em TileMapLayers separadas sobre a grama. Pinte com Terrains > Connect. As margens sao transparentes; transicao direta terra-pedra ainda nao possui tile dedicado.
+Cena de teste: scenes/world/village_terrain_demo.tscn (F6). O mapa demonstrativo usa indices de atlas deterministicos, nao e a vila definitiva. Nao altera a cena principal, salvamento, relogio ou player.
+Texturas originais desenhadas por algoritmo, sem reutilizar pixels dos atlas existentes. Apenas visual de primavera/verao nesta etapa. Sem colisoes de terreno, pois todos os terrenos sao caminhaveis.

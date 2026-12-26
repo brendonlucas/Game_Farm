@@ -1,0 +1,25 @@
+extends SceneTree
+const Cursor = preload("res://scripts/cursors/ResourceCursor.gd")
+const Manager = preload("res://autoload/CursorManager.gd")
+
+func _initialize() -> void:
+	assert(Cursor.tool_cursor("machado", {}, 1, true) == "axe")
+	assert(Cursor.tool_cursor("picareta", {}, 1, true) == "pickaxe")
+	assert(Cursor.tool_cursor("foice", {}, 1, true) == "scythe")
+	assert(Cursor.tool_cursor("machado", {}, 1, false) == "blocked")
+	assert(Cursor.tool_cursor("machado", {}, 1, false, true) == "pickup")
+	assert(Cursor.tool_cursor("machado", {}, 1, true, false, true) == "harvest")
+	var axe: Dictionary = {"category": "Ferramenta", "subcategory": "machado", "tier": 1}
+	assert(Cursor.tool_cursor("machado", axe, 1, true, false, true) == "axe")
+	assert(Cursor.tool_cursor("machado", axe, 2, true) == "blocked")
+	assert(Cursor.tool_cursor("picareta", axe, 2, true) == "pickaxe")
+	var tree: Rect2 = Cursor.tree_rect(Vector2(96, 128))
+	assert(tree.has_point(Vector2(0, -110)))
+	assert(not tree.has_point(Vector2(0, 20)))
+	var grass: Rect2 = Cursor.grass_rect(Vector2(32, 32), 1.15, 1.5)
+	assert(grass.has_point(Vector2(0, -29)))
+	assert(not grass.has_point(Vector2(0, -40)))
+	for key in Cursor.TOOL_CURSORS.values(): assert(Manager.valid_cursor(str(key)))
+	assert(Manager.valid_cursor("pickup") and Manager.valid_cursor("harvest") and Manager.valid_cursor("blocked"))
+	print("Cursor V1.2: regras e geometria OK")
+	quit()

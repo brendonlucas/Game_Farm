@@ -1,0 +1,17 @@
+CURSOR V1.3 — Bancadas, máquinas, fornalhas e baús
+Base: Cursor V1.2 e Processamento V1.9 consolidado.
+
+Sem Shift: cursor temático do objeto, inclusive à distância.
+Com Shift: material compatível numa processadora prioriza o cursor de inserção.
+Se a inserção estiver indisponível, mostra bloqueado. Sem material compatível,
+indica remoção (Shift + direito) se o objeto estiver vazio, ao alcance e couber no inventário.
+Fornalhas mantêm sua inserção pela interface; não recebem novo atalho.
+O cursor não altera eventos, não executa ações e não grava dados.
+A verificação da capacidade de remoção opera em uma cópia do inventário.
+A previsão do limite de produtos considera a produção máxima das sementes.
+
+Instalação: extraia na raiz do projeto por cima da Cursor V1.2.
+Não modifica project.godot, sprites, receitas ou saves.
+Próxima etapa: agricultura e decoração.
+Teste (não executado neste ambiente):
+godot --headless --path . --script res://tests/test_station_cursor.gd

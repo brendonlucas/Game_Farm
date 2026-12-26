@@ -1,0 +1,301 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v232_miranda_house_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/cama_casal.png" id="bed2"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/cama_solteiro.png" id="bed1"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/armario.png" id="ward"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/estante.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/mesa_madeira.png" id="table"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/bau_madeira.png" id="chest"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/banco_madeira.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/barril.png" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="MirandaHouse" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(640, 416)
+metadata/building_id = "miranda_house"
+metadata/display_name = "Casa dos Miranda"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("2")
+centered = false
+
+[node name="CoupleBed" type="StaticBody2D" parent="."]
+position = Vector2(104, 164)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-29.0, -42, 58, 42)
+
+[node name="Sprite" type="Sprite2D" parent="CoupleBed"]
+texture = ExtResource("bed2")
+centered = false
+position = Vector2(-32.0, -64)
+
+[node name="CoupleWard" type="StaticBody2D" parent="."]
+position = Vector2(174, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22.0, -22, 44, 22)
+
+[node name="Sprite" type="Sprite2D" parent="CoupleWard"]
+texture = ExtResource("ward")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="JuliaBed" type="StaticBody2D" parent="."]
+position = Vector2(270, 164)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-14.0, -42, 28, 42)
+
+[node name="Sprite" type="Sprite2D" parent="JuliaBed"]
+texture = ExtResource("bed1")
+centered = false
+position = Vector2(-16.0, -64)
+
+[node name="JuliaBooks" type="StaticBody2D" parent="."]
+position = Vector2(372, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22.0, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="JuliaBooks"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="JuliaDesk" type="StaticBody2D" parent="."]
+position = Vector2(360, 178)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21.0, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="JuliaDesk"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24.0, -32)
+
+[node name="RodrigoBed" type="StaticBody2D" parent="."]
+position = Vector2(480, 164)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-14.0, -42, 28, 42)
+
+[node name="Sprite" type="Sprite2D" parent="RodrigoBed"]
+texture = ExtResource("bed1")
+centered = false
+position = Vector2(-16.0, -64)
+
+[node name="RodrigoChest" type="StaticBody2D" parent="."]
+position = Vector2(574, 164)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-13.0, -18, 26, 18)
+
+[node name="Sprite" type="Sprite2D" parent="RodrigoChest"]
+texture = ExtResource("chest")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="RodrigoWard" type="StaticBody2D" parent="."]
+position = Vector2(574, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22.0, -22, 44, 22)
+
+[node name="Sprite" type="Sprite2D" parent="RodrigoWard"]
+texture = ExtResource("ward")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="DiningTable" type="StaticBody2D" parent="."]
+position = Vector2(320, 320)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21.0, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="DiningTable"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24.0, -32)
+
+[node name="KitchenShelf" type="StaticBody2D" parent="."]
+position = Vector2(64, 300)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22.0, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="KitchenShelf"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="KitchenTable" type="StaticBody2D" parent="."]
+position = Vector2(134, 300)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21.0, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="KitchenTable"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24.0, -32)
+
+[node name="LivingBench" type="StaticBody2D" parent="."]
+position = Vector2(532, 304)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21.0, -14, 42, 14)
+
+[node name="Sprite" type="Sprite2D" parent="LivingBench"]
+texture = ExtResource("bench")
+centered = false
+position = Vector2(-24.0, -32)
+
+[node name="LivingShelf" type="StaticBody2D" parent="."]
+position = Vector2(584, 262)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22.0, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="LivingShelf"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24.0, -48)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320.0, 208.0)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "miranda_house"
+bounds = Rect2(0, 0, 640, 416)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="miranda_entry" parent="." instance=ExtResource("transition")]
+position = Vector2(320, 354)
+map_id = "miranda_house"
+point_id = "miranda_entry"
+facing = "down"
+target_map_id = "village"
+target_point_id = "miranda_house_door"
+
+[node name="luiz_home" parent="." instance=ExtResource("activity")]
+position = Vector2(72, 205)
+map_id = "miranda_house"
+point_id = "luiz_home"
+facing = "up"
+activity_id = "home"
+
+[node name="luiz_bed" parent="." instance=ExtResource("activity")]
+position = Vector2(72, 184)
+map_id = "miranda_house"
+point_id = "luiz_bed"
+facing = "up"
+activity_id = "sleep"
+
+[node name="luiz_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(272, 320)
+map_id = "miranda_house"
+point_id = "luiz_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="luiz_hobby" parent="." instance=ExtResource("activity")]
+position = Vector2(500, 335)
+map_id = "miranda_house"
+point_id = "luiz_hobby"
+facing = "up"
+activity_id = "reading"
+
+[node name="elizabeth_home" parent="." instance=ExtResource("activity")]
+position = Vector2(136, 205)
+map_id = "miranda_house"
+point_id = "elizabeth_home"
+facing = "up"
+activity_id = "home"
+
+[node name="elizabeth_bed" parent="." instance=ExtResource("activity")]
+position = Vector2(136, 184)
+map_id = "miranda_house"
+point_id = "elizabeth_bed"
+facing = "up"
+activity_id = "sleep"
+
+[node name="elizabeth_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(368, 320)
+map_id = "miranda_house"
+point_id = "elizabeth_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="elizabeth_hobby" parent="." instance=ExtResource("activity")]
+position = Vector2(134, 335)
+map_id = "miranda_house"
+point_id = "elizabeth_hobby"
+facing = "up"
+activity_id = "reading"
+
+[node name="julia_home" parent="." instance=ExtResource("activity")]
+position = Vector2(270, 205)
+map_id = "miranda_house"
+point_id = "julia_home"
+facing = "up"
+activity_id = "home"
+
+[node name="julia_bed" parent="." instance=ExtResource("activity")]
+position = Vector2(270, 184)
+map_id = "miranda_house"
+point_id = "julia_bed"
+facing = "up"
+activity_id = "sleep"
+
+[node name="julia_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(320, 346)
+map_id = "miranda_house"
+point_id = "julia_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="julia_hobby" parent="." instance=ExtResource("activity")]
+position = Vector2(360, 208)
+map_id = "miranda_house"
+point_id = "julia_hobby"
+facing = "up"
+activity_id = "reading"
+
+[node name="rodrigo_home" parent="." instance=ExtResource("activity")]
+position = Vector2(480, 205)
+map_id = "miranda_house"
+point_id = "rodrigo_home"
+facing = "up"
+activity_id = "home"
+
+[node name="rodrigo_bed" parent="." instance=ExtResource("activity")]
+position = Vector2(480, 184)
+map_id = "miranda_house"
+point_id = "rodrigo_bed"
+facing = "up"
+activity_id = "sleep"
+
+[node name="rodrigo_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(320, 274)
+map_id = "miranda_house"
+point_id = "rodrigo_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="rodrigo_hobby" parent="." instance=ExtResource("activity")]
+position = Vector2(574, 204)
+map_id = "miranda_house"
+point_id = "rodrigo_hobby"
+facing = "up"
+activity_id = "reading"

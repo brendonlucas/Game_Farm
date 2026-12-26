@@ -1,0 +1,76 @@
+extends SceneTree
+# godot --headless --path . --script res://tests/test_building_placement_v1_2_2.gd
+const Buildings = preload("res://scripts/buildings/BuildingManager.gd")
+const DB = preload("res://scripts/buildings/BuildingDatabase.gd")
+const Animals = preload("res://scripts/animals/AnimalManager.gd")
+const Placement = preload("res://scripts/buildings/BuildingPlacement.gd")
+const SaveScript = preload("res://autoload/SaveManager.gd")
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	var original: Dictionary = Saves.current.duplicate(true)
+	Saves.current = {"id": "placement_test", "name": "Teste", "farm": "Teste"}
+	assert(Buildings.site_action("coop").is_empty())
+	assert(not Buildings.commit_site("coop", Vector2i(10, 10))["ok"])
+	assert(Buildings.register_contract("coop")["ok"])
+	assert(Buildings.register_contract("barn")["ok"])
+	assert(Buildings.site_action("coop") == "position")
+	var before: Dictionary = Saves.current.duplicate(true)
+	assert(Buildings.real_sites().is_empty())
+	assert(DB.footprint("coop", Vector2i(10, 10)) == Rect2i(10, 10, 4, 3))
+	assert(Saves.current == before) # Consultar/prévia não reserva.
+	assert(Buildings.commit_site("coop", Vector2i(10, 10))["ok"])
+	assert(Buildings.reserved_at(Vector2i(13, 12)))
+	assert(not Buildings.reserved_at(Vector2i(14, 12)))
+	assert(not Buildings.reserved_at(Vector2i(13, 12), "coop"))
+	assert(Buildings.site_action("coop").is_empty()) # Obra real não pode mover.
+	before = Saves.current.duplicate(true)
+	assert(not Buildings.commit_site("barn", Vector2i(13, 11))["ok"])
+	assert(not Buildings.commit_site("coop", Vector2i(30, 30))["ok"])
+	assert(Saves.current == before)
+	assert(Buildings.commit_site("barn", Vector2i(14, 10))["ok"])
+	for i in range(4): Buildings.advance_day()
+	assert(Animals.create_animal("chicken", "Lola", true)["ok"])
+	assert(Buildings.site_action("coop") == "move")
+	before = Saves.current.duplicate(true)
+	assert(not Buildings.commit_site("coop", Vector2i(12, 12))["ok"])
+	assert(Saves.current == before)
+	assert(Buildings.commit_site("coop", Vector2i(8, 10))["ok"])
+	assert(not Buildings.reserved_at(Vector2i(13, 10)))
+	assert(Buildings.reserved_at(Vector2i(8, 10)))
+	assert(Animals.occupancy("coop") == 1)
+	assert(Buildings.snapshot()["coop"]["progress"] == 100)
+	var disk := SaveScript.new()
+	disk.storage_dir = "user://placement_test_%d_%d" % [Time.get_ticks_usec(), randi()]
+	disk.current = Saves.current.duplicate(true)
+	assert(disk.save_current() == OK)
+	assert(disk.load_world("placement_test"))
+	Saves.current = disk.current.duplicate(true)
+	assert(Buildings.reserved_at(Vector2i(8, 10)))
+	assert(Animals.occupancy("coop") == 1)
+	assert(disk.delete_world("placement_test") == OK)
+	assert(DirAccess.remove_absolute(disk.storage_dir) == OK)
+	disk.free()
+	# Migração de instalação V1.0/V1.1 com nível e animais.
+	Saves.current = {"id": "placement_legacy"}
+	assert(Animals.build("coop")["ok"])
+	assert(Animals.upgrade("coop")["ok"])
+	assert(Animals.create_animal("chicken", "Antiga", true)["ok"])
+	assert(Buildings.commit_site("coop", Vector2i(1, 1))["ok"])
+	assert(Buildings.snapshot()["coop"]["status"] == "ready")
+	assert(Buildings.snapshot()["coop"]["level"] == 2)
+	assert(Animals.occupancy("coop") == 1)
+	# Uma obra simulada pode receber terreno definitivo sem zerar progresso.
+	assert(Buildings.register_contract("barn")["ok"])
+	assert(Buildings.begin_construction("barn", Vector2i(30, 30))["ok"])
+	Buildings.advance_day()
+	assert(Buildings.site_action("barn") == "position")
+	assert(not Buildings.reserved_at(Vector2i(30, 30)))
+	assert(Buildings.commit_site("barn", Vector2i(10, 10))["ok"])
+	assert(Buildings.snapshot()["barn"]["days_elapsed"] == 1)
+	assert(Buildings.reserved_at(Vector2i(10, 10)))
+	Saves.current = original
+	print("Posicionamento V1.2.2: OK")
+	quit()

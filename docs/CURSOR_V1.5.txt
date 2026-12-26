@@ -1,0 +1,13 @@
+Cursor Dinâmico V1.5 — Interfaces e correção dos drops
+Aplicar sobre Cursor V1.4, sem substituir project.godot.
+
+- Botões disponíveis: mão apontando; indisponíveis: bloqueado.
+- Campos editáveis: texto; não editáveis: bloqueado.
+- Hotbar fechada: apontar. Mochila/baús abertos: mão aberta nos slots com itens.
+- Arraste real do inventário: mão fechada com prioridade sobre controles e mapa.
+- Drops: provedor independente do ToolController, prioridade sobre recursos, construções e seleção da hotbar. Usa o mesmo retângulo visual e as mesmas condições do nome flutuante. Não exige proximidade do jogador. O magnetismo e a coleta permanecem inalterados.
+- Os cursores nativos são restaurados ao terminar o contexto de interface.
+
+Validação sugerida: passe sobre um drop distante, inclusive com ferramenta e objeto posicionável selecionados; compare nome e cursor. Abra mochila, baú e máquina; teste campos, botões indisponíveis, slots, arraste e Esc. Confira também mudança de mapa e perda de foco.
+Teste automatizado: godot --headless --path . --script res://tests/test_cursor_ui_drops.gd
+Não executado no ambiente de criação (Godot indisponível).

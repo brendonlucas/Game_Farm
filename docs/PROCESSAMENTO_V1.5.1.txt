@@ -1,0 +1,5 @@
+PROCESSAMENTO V1.5.1 — Composteira: lotes e contagem
+Instalar sobre V1.5, mantendo o restante do projeto.
+A interface usa quantidade de lotes completos. Cada lote custa 5 ingredientes iguais; fibra rende 1 adubo em 30 s, vegetal rende 2 em 45 s. Limite inalterado: 20 materiais incluindo o lote em andamento (4 lotes completos). Reservas anteriores são usadas primeiro; o botão cobra apenas os ingredientes faltantes. A futura hotbar continua com 1 material por clique.
+O núcleo separa os arrays de reservas e lotes e confere a conservação de materiais antes de retornar uma operação bem-sucedida. O save permanece no formato anterior. Não recupera ingredientes que eventualmente tenham sido perdidos antes de instalar a correção.
+Testes incluídos: test_compost_batches.gd e test_processor_panel.gd atualizado. Não executados no Godot por indisponibilidade do motor neste ambiente.

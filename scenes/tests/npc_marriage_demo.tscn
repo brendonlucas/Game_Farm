@@ -1,0 +1,149 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/NPCDialogueDemo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npcs/NPCLocation.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc_actor.tscn" id="3"]
+
+[ext_resource type="Script" path="res://scripts/npcs/NPCNavigationArea.gd" id="4"]
+
+[sub_resource type="CircleShape2D" id="PlayerShape"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(24, 90)
+
+[node name="NPCMarriageDemo" type="Node2D"]
+script = ExtResource("1")
+marriage_test = true
+
+[node name="MerchantHome" type="Marker2D" parent="."]
+position = Vector2(300, 350)
+script = ExtResource("2")
+map_id = "village"
+point_id = "merchant_home"
+
+[node name="ResidentHome" type="Marker2D" parent="."]
+position = Vector2(690, 350)
+script = ExtResource("2")
+map_id = "village"
+point_id = "resident_home"
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(488, 219)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("WallShape")
+
+[node name="Actors" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Merchant" parent="Actors" instance=ExtResource("3")]
+npc_id = "test_merchant"
+map_id = "village"
+show_debug_marker = true
+
+[node name="Resident" parent="Actors" instance=ExtResource("3")]
+npc_id = "test_resident"
+map_id = "village"
+show_debug_marker = true
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(480, 470)
+motion_mode = 1
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="Body" type="Polygon2D" parent="Player"]
+color = Color(0.96, 0.84, 0.56, 1)
+polygon = PackedVector2Array(-7, -18, 7, -18, 10, -6, 0, 3, -10, -6)
+
+[node name="Name" type="Label" parent="Player"]
+offset_left = -45.0
+offset_top = 12.0
+offset_right = 45.0
+horizontal_alignment = 1
+text = "Jogador"
+
+[node name="Title" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 18.0
+theme_override_font_sizes/font_size = 26
+text = "NPCs V1.13 • Casamento e convivência"
+
+[node name="Help" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 57.0
+theme_override_font_sizes/font_size = 16
+text = "WASD: mover   •   F: conversar   •   C: clima   •   I: estação   •   T: horário"
+
+[node name="Help2" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 80.0
+theme_override_font_sizes/font_size = 16
+text = "K: preparar eventos (após namoro)   •   H: rotinas   •   N: dia +1   •   R: reset"
+
+[node name="Status" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 112.0
+theme_override_font_sizes/font_size = 18
+text = "Aproxime-se de um NPC."
+
+[node name="GiftStatus" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 570.0
+theme_override_font_sizes/font_size = 18
+text = "G: escolher presente"
+
+[node name="Square" type="Marker2D" parent="."]
+position = Vector2(610, 430)
+script = ExtResource("2")
+map_id = "village"
+point_id = "town_square"
+
+[node name="StoreDoor" type="Marker2D" parent="."]
+position = Vector2(300, 260)
+script = ExtResource("2")
+map_id = "village"
+point_id = "general_store_door"
+
+[node name="FarmExit" type="Marker2D" parent="."]
+position = Vector2(720, 350)
+script = ExtResource("2")
+map_id = "village"
+point_id = "farm_gate"
+
+[node name="VillageExit" type="Marker2D" parent="."]
+position = Vector2(785, 350)
+script = ExtResource("2")
+map_id = "farm"
+point_id = "village_gate"
+
+[node name="SpouseHome" type="Marker2D" parent="."]
+position = Vector2(850, 350)
+script = ExtResource("2")
+map_id = "farm"
+point_id = "spouse_home"
+
+[node name="SpouseYard" type="Marker2D" parent="."]
+position = Vector2(850, 460)
+script = ExtResource("2")
+map_id = "farm"
+point_id = "spouse_yard"
+
+[node name="VillageNavigation" type="Node2D" parent="."]
+script = ExtResource("4")
+map_id = "village"
+bounds = Rect2(40, 150, 710, 420)
+
+[node name="FarmNavigation" type="Node2D" parent="."]
+script = ExtResource("4")
+map_id = "farm"
+bounds = Rect2(758, 150, 182, 420)
+
+[node name="Spouse" parent="Actors" instance=ExtResource("3")]
+npc_id = "test_resident"
+map_id = "farm"
+show_debug_marker = true

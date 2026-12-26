@@ -1,0 +1,56 @@
+extends SceneTree
+# Em um projeto importado: godot --headless --path . --script res://tests/test_profession_progress.gd
+const Progress = preload("res://scripts/crafting/ProfessionProgress.gd")
+const Core = preload("res://scripts/crafting/CraftingManager.gd")
+const Production = preload("res://scripts/crafting/FurnaceProduction.gd")
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	var backup: Dictionary = Saves.current.duplicate(true)
+	Saves.current = {"id": "test_profession", "level": 7}
+	assert(Progress.threshold(2) == 100 and Progress.threshold(3) == 250)
+	assert(Progress.threshold(20) == 10450)
+	assert(Progress.describe(99)["level"] == 1)
+	assert(Progress.describe(100)["level"] == 2)
+	assert(Progress.describe(349)["xp"] == 99)
+	assert(Progress.describe(10451)["level"] == 20 and Progress.describe(10451)["total"] == 10450)
+	var core := Core.new()
+	assert(core.load_database())
+	assert(not core.is_unlocked(core.get_recipe("barra_ouro")))
+	assert(core.is_unlocked(core.get_recipe("barra_ferro")))
+	Progress.award("metalurgia", 700)
+	assert(Progress.level_for("metalurgia") == 5)
+	assert(Progress.level_for("ferraria") == 1)
+	assert(core.is_unlocked(core.get_recipe("barra_ouro")))
+	assert(not core.is_unlocked(core.get_recipe("picareta_ouro")))
+	assert(Saves.current["level"] == 7)
+	var state := Production.make_order(core.get_recipe("barra_cobre"), core.get_cost("barra_cobre"), 10, 3)
+	var before := int(state["completed"])
+	Production.advance(state, 21.0)
+	Progress.award("metalurgia", (int(state["completed"]) - before) * 5)
+	assert(Progress.total_for("metalurgia") == 710)
+	state["ready"] = 0
+	var restored: Dictionary = JSON.parse_string(JSON.stringify(state))
+	assert(Production.valid(restored, 2, core))
+	before = int(restored["completed"])
+	Production.advance(restored, 1.0)
+	Progress.award("metalurgia", (int(restored["completed"]) - before) * 5)
+	assert(Progress.total_for("metalurgia") == 710)
+	before = int(restored["completed"])
+	Production.advance(restored, 8.0)
+	Progress.award("metalurgia", (int(restored["completed"]) - before) * 5)
+	assert(Progress.total_for("metalurgia") == 715)
+	Progress.award("fabricacao", 999999)
+	assert(Progress.total_for("fabricacao") == Progress.MAX_XP)
+	Progress.award("fabricacao", 100)
+	assert(Progress.total_for("fabricacao") == Progress.MAX_XP)
+	Saves.current = JSON.parse_string(JSON.stringify(Saves.current))
+	assert(Progress.level_for("metalurgia") == 5)
+	assert(Progress.level_for("fabricacao") == 20)
+	Saves.current = {"id": "another_world"}
+	assert(Progress.level_for("fabricacao") == 1)
+	Saves.current = backup
+	print("ProfessionProgress: testes concluídos.")
+	quit()

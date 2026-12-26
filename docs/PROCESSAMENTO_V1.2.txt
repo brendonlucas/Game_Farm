@@ -1,0 +1,34 @@
+FAZENDA RPG — Processamento V1.2 / Interface
+
+Instalar sobre Processamento V1.1 (inclui núcleo V1.0 e Decoração V1.2.3).
+Extrair na raiz do projeto, preservando scripts/, tests/ e docs/.
+
+Clique direito em uma das cinco máquinas posicionadas para abrir a interface.
+Selecione o material à esquerda. Use -, + ou MAX para escolher a quantidade
+DE MATERIAIS, não a quantidade de receitas. Clique em Adicionar à fila.
+A fila comporta 20 materiais, inclusive os da produção atual e reservas
+incompletas. Na composteira, 5 materiais iguais formam uma receita.
+A produção atual termina mesmo ao cancelar o restante da fila. Cancelar
+reembolsa materiais pendentes se houver espaço no inventário. Recolher
+transfere os produtos disponíveis até o limite de espaço no inventário.
+A lista de produtos prontos tem rolagem horizontal para vários produtos.
+Passe o mouse pelos ícones para ver as informações dos itens.
+Esc, tecla de inventário ou X fecha. O tempo continua com o painel aberto.
+A remoção continua Shift + clique direito, desde que a máquina esteja vazia.
+
+Não incluído ainda: inserção direta pela hotbar, animação do item voando,
+feedback físico da máquina ao inserir, indicador flutuante de coleta e
+aplicação do fertilizante no solo. Nenhuma profissão ou XP novo.
+
+Verificação recomendada no Godot:
+1. Abrir as cinco máquinas, inclusive com semente selecionada na hotbar.
+2. Maionese: inserir 3 ovos, esperar 40 s, recolher; cancelar as próximas.
+3. Geleia: alternar frutas, inserir lotes, confirmar que a primeira não reinicia.
+4. Composteira: inserir 4 fibras, verificar reserva; inserir a quinta.
+5. Testar fila cheia, inventário cheio, fechar/reabrir e salvar/carregar.
+6. Conferir Esc, X, tecla de inventário, mudança de resolução, baús e fornalhas.
+7. Executar, na raiz (com Godot instalado e projeto importado):
+   godot --headless --path . --script res://tests/test_processor_panel.gd
+   godot --headless --path . --script res://tests/test_processor_core.gd
+
+Revisão estática realizada. Testes no motor não executados neste ambiente.

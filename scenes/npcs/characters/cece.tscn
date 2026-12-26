@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bicgrjo18etg7"]
+
+[ext_resource type="Script" uid="uid://xw25bmoq054u" path="res://scripts/npcs/NPCController.gd" id="1"]
+[ext_resource type="Script" uid="uid://1obdywf8acs5" path="res://scripts/npcs/NPCVisual.gd" id="2"]
+[ext_resource type="SpriteFrames" uid="uid://cfd184hg7s2ac" path="res://resources/npcs/cece_movement.tres" id="3"]
+
+[sub_resource type="CircleShape2D" id="Feet"]
+radius = 12.0
+
+[node name="Cece" type="CharacterBody2D" unique_id=306028096]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1")
+npc_id = "cece"
+show_missing_sprite_marker = true
+use_scene_spawn = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1644072441]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("3")
+animation = &"idle_down"
+frame_progress = 0.5246519
+script = ExtResource("2")
+auto_frame_layout = true
+display_frame_height = 75.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=402041564]
+position = Vector2(0, 23)
+shape = SubResource("Feet")

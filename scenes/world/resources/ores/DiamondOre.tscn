@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ResourceNode.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/LootEntry.gd" id="2"]
+
+[sub_resource type="Resource" id="Loot_0"]
+script = ExtResource("2")
+item_id = "minerio_diamante"
+min_amount = 1
+max_amount = 3
+chance_percent = 100.0
+
+[sub_resource type="Resource" id="Loot_1"]
+script = ExtResource("2")
+item_id = "cristal"
+min_amount = 1
+max_amount = 1
+chance_percent = 10.0
+
+[sub_resource type="Resource" id="Loot_2"]
+script = ExtResource("2")
+item_id = "opala"
+min_amount = 1
+max_amount = 1
+chance_percent = 5.0
+
+[node name="DiamondOre" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+texture_scale = 0.55
+resource_name = "Minério de diamante"
+minimum_tier = 4
+resistance = 15
+reward_id = "minerio_diamante"
+reward_xp = 28
+ore_color = Color(0.27058823529411763, 0.8509803921568627, 0.9490196078431372, 1)
+ore_icon_path = "res://assets/items/ores/minerio_diamante.png"
+loot_table = Array[Resource]([SubResource("Loot_0"), SubResource("Loot_1"), SubResource("Loot_2")])

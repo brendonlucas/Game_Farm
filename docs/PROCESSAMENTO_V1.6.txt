@@ -1,0 +1,9 @@
+PROCESSAMENTO V1.6 — GERADOR DE SEMENTES
+Base: V1.5.1. Extraia na raiz do projeto, substituindo os arquivos.
+
+O núcleo e o formato de save existentes já suportam as 15 receitas, o sorteio persistente de 2–3 sementes, a fila e o cancelamento. Não foram duplicados nem alterados nesta versão. O gerador usa as sementes já existentes no banco e no FarmSoil, sem novos ícones.
+Interface: previsão do rendimento e tempo, estoque e sementes prontas de cada tipo, resumo da fila, tooltip com rendimento reservado para cada pedido, produto atual com quantidade exata. Mantém as sombras de ícones e a correção da composteira V1.5.1.
+
+Teste manual: coloque o gerador, abra com clique direito, adicione tomate e cenoura, confira o tempo de 25 s por unidade. Feche a interface, salve e carregue, recolha as sementes e plante em solo preparado respeitando a estação. Cancele uma fila com vários materiais e confira a devolução dos pendentes. Não há novas profissões nem XP específico.
+Teste automatizado (não executado neste ambiente): godot --headless --path . --script res://tests/test_seed_processor.gd
+Hotbar e animação de inserção continuam previstas na V1.7.

@@ -1,0 +1,13 @@
+PROCESSAMENTO V1.8 — atalhos e indicadores de coleta
+Base: V1.7 (instalar sobre a V1.7).
+Shift + clique esquerdo na máquina: insere 1 material do slot ativo; incompatível não consome e não aciona ferramentas.
+Clique direito normal: abre interface mesmo com material compatível selecionado.
+Shift + clique direito: recolhe objeto vazio (regra existente).
+O balão dos cinco processadores mostra o produto pronto e a quantidade por tipo; alterna entre tipos a cada 1,65 s.
+Coleta parcial mantém o indicador, coleta completa o oculta. A animação de coleta usa somente produtos transferidos, até cinco ícones representativos, e não altera inventário. A interface também exibe confirmação animada.
+Fornalhas, receitas, tempo, save e profissões sem alterações.
+Testes para execução no projeto Godot:
+godot --headless --path . --script res://tests/test_processor_ready_visual.gd
+godot --headless --path . --script res://tests/test_animal_processors.gd
+godot --headless --path . --script res://tests/test_processor_hotbar.gd
+Não executados neste ambiente: Godot não instalado.

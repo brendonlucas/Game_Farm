@@ -1,0 +1,141 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v232_fishing_shop_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v232_rod_rack.png" id="rack"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/counter.png" id="counter"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/stock_shelf.png" id="shelf"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/barril.png" id="barrel"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/bau_madeira.png" id="chest"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="FishingShop" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(512, 384)
+metadata/building_id = "fishing_shop"
+metadata/display_name = "Loja de pesca"
+metadata/shop_id = "fishing"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("2")
+centered = false
+
+[node name="RodRack" type="StaticBody2D" parent="."]
+position = Vector2(76, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -18, 56, 18)
+
+[node name="Sprite" type="Sprite2D" parent="RodRack"]
+texture = ExtResource("rack")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="RodRack2" type="StaticBody2D" parent="."]
+position = Vector2(438, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -18, 56, 18)
+
+[node name="Sprite" type="Sprite2D" parent="RodRack2"]
+texture = ExtResource("rack")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="Shelf" type="StaticBody2D" parent="."]
+position = Vector2(144, 110)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -16, 56, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Shelf"]
+texture = ExtResource("shelf")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="Shelf2" type="StaticBody2D" parent="."]
+position = Vector2(368, 110)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-28.0, -16, 56, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Shelf2"]
+texture = ExtResource("shelf")
+centered = false
+position = Vector2(-32.0, -80)
+
+[node name="Counter" type="StaticBody2D" parent="."]
+position = Vector2(256, 176)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-60.0, -30, 120, 30)
+
+[node name="Sprite" type="Sprite2D" parent="Counter"]
+texture = ExtResource("counter")
+centered = false
+position = Vector2(-64.0, -48)
+
+[node name="Barrel" type="StaticBody2D" parent="."]
+position = Vector2(64, 260)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-13.0, -16, 26, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Barrel"]
+texture = ExtResource("barrel")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="Chest" type="StaticBody2D" parent="."]
+position = Vector2(448, 250)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-13.0, -18, 26, 18)
+
+[node name="Sprite" type="Sprite2D" parent="Chest"]
+texture = ExtResource("chest")
+centered = false
+position = Vector2(-16.0, -32)
+
+[node name="Merchant" type="Marker2D" parent="."]
+position = Vector2(256, 116)
+
+[node name="Customer" type="Marker2D" parent="."]
+position = Vector2(256, 210)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(256.0, 192.0)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "fishing_shop"
+bounds = Rect2(0, 0, 512, 384)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="fishing_shop_entry" parent="." instance=ExtResource("transition")]
+position = Vector2(256, 322)
+map_id = "fishing_shop"
+point_id = "fishing_shop_entry"
+facing = "down"
+target_map_id = "beach"
+target_point_id = "fishing_shop_door"
+
+[node name="fishing_shop_counter" parent="." instance=ExtResource("activity")]
+position = Vector2(256, 116)
+map_id = "fishing_shop"
+point_id = "fishing_shop_counter"
+facing = "down"
+activity_id = "work"
+
+[node name="fishing_shop_customer" parent="." instance=ExtResource("activity")]
+position = Vector2(256, 210)
+map_id = "fishing_shop"
+point_id = "fishing_shop_customer"
+facing = "up"
+activity_id = "leisure"

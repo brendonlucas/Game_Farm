@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ResourceNode.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/LootEntry.gd" id="2"]
+
+[sub_resource type="Resource" id="Loot_0"]
+script = ExtResource("2")
+item_id = "minerio_ouro"
+min_amount = 2
+max_amount = 4
+chance_percent = 100.0
+
+[sub_resource type="Resource" id="Loot_1"]
+script = ExtResource("2")
+item_id = "rubi"
+min_amount = 1
+max_amount = 1
+chance_percent = 5.0
+
+[sub_resource type="Resource" id="Loot_2"]
+script = ExtResource("2")
+item_id = "carvao"
+min_amount = 1
+max_amount = 2
+chance_percent = 25.0
+
+[node name="GoldOre" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+texture_scale = 0.55
+resource_name = "Minério de ouro"
+minimum_tier = 2
+resistance = 9
+reward_id = "minerio_ouro"
+reward_xp = 14
+ore_color = Color(0.9490196078431372, 0.7490196078431373, 0.1803921568627451, 1)
+ore_icon_path = "res://assets/items/ores/minerio_ouro.png"
+loot_table = Array[Resource]([SubResource("Loot_0"), SubResource("Loot_1"), SubResource("Loot_2")])

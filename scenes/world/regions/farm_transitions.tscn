@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[node name="FarmTransitionTemplate" type="Node2D"]
+
+[node name="MapTransitions" type="Node2D" parent="."]
+
+[node name="To_grove_pond" type="Marker2D" parent="MapTransitions"]
+position = Vector2(766, -190)
+metadata/target_map = "grove_pond"
+
+[node name="Arrival" type="Marker2D" parent="MapTransitions/To_grove_pond"]
+position = Vector2(0, 48)
+
+[node name="Sign" type="Label" parent="MapTransitions/To_grove_pond"]
+z_index = 5
+offset_left = -145.0
+offset_top = -54.0
+offset_right = 145.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.14, 0.09, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "Bosque do laguinho"
+horizontal_alignment = 1
+
+[node name="Point" type="Polygon2D" parent="MapTransitions/To_grove_pond"]
+z_index = 2
+color = Color(0.98, 0.82, 0.42, 0.85)
+polygon = PackedVector2Array(-12, 0, 0, -8, 12, 0, 0, 8)
+
+[node name="To_path_village_farm" type="Marker2D" parent="MapTransitions"]
+position = Vector2(606, -160)
+metadata/target_map = "path_village_farm"
+
+[node name="Arrival" type="Marker2D" parent="MapTransitions/To_path_village_farm"]
+position = Vector2(48, 0)
+
+[node name="Sign" type="Label" parent="MapTransitions/To_path_village_farm"]
+z_index = 5
+offset_left = -145.0
+offset_top = -54.0
+offset_right = 145.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.14, 0.09, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "Caminho entre vila e fazenda"
+horizontal_alignment = 1
+
+[node name="Point" type="Polygon2D" parent="MapTransitions/To_path_village_farm"]
+z_index = 2
+color = Color(0.98, 0.82, 0.42, 0.85)
+polygon = PackedVector2Array(-12, 0, 0, -8, 12, 0, 0, 8)
+
+[node name="To_lake" type="Marker2D" parent="MapTransitions"]
+position = Vector2(702, -32)
+metadata/target_map = "lake"
+
+[node name="Arrival" type="Marker2D" parent="MapTransitions/To_lake"]
+position = Vector2(0, -48)
+
+[node name="Sign" type="Label" parent="MapTransitions/To_lake"]
+z_index = 5
+offset_left = -145.0
+offset_top = -54.0
+offset_right = 145.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.14, 0.09, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "Lago"
+horizontal_alignment = 1
+
+[node name="Point" type="Polygon2D" parent="MapTransitions/To_lake"]
+z_index = 2
+color = Color(0.98, 0.82, 0.42, 0.85)
+polygon = PackedVector2Array(-12, 0, 0, -8, 12, 0, 0, 8)

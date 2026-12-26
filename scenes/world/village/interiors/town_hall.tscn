@@ -1,0 +1,141 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v236_town_hall_floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/banco_madeira.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/estante.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/bau_madeira.png" id="chest"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/vaso_madeira.png" id="pot"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/mesa_madeira.png" id="table"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="TownHall" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(576, 384)
+metadata/building_id = "town_hall"
+metadata/display_name = "Prefeitura"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("floor")
+centered = false
+
+[node name="ArchiveLeft" type="StaticBody2D" parent="."]
+position = Vector2(96, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="ArchiveLeft"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="ArchiveRight" type="StaticBody2D" parent="."]
+position = Vector2(480, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="ArchiveRight"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="MayorDesk" type="StaticBody2D" parent="."]
+position = Vector2(288, 152)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="MayorDesk"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="VisitorBench" type="StaticBody2D" parent="."]
+position = Vector2(108, 236)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -14, 42, 14)
+
+[node name="Sprite" type="Sprite2D" parent="VisitorBench"]
+texture = ExtResource("bench")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="MeetingTable" type="StaticBody2D" parent="."]
+position = Vector2(400, 250)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="MeetingTable"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="Plant" type="StaticBody2D" parent="."]
+position = Vector2(536, 290)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-10, -16, 20, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Plant"]
+texture = ExtResource("pot")
+centered = false
+position = Vector2(-16, -32)
+
+[node name="ArchiveChest" type="StaticBody2D" parent="."]
+position = Vector2(68, 296)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-13, -18, 26, 18)
+
+[node name="Sprite" type="Sprite2D" parent="ArchiveChest"]
+texture = ExtResource("chest")
+centered = false
+position = Vector2(-16, -32)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(288, 192)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "town_hall"
+bounds = Rect2(0, 0, 576, 384)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="town_hall_entry" parent="." instance=ExtResource("transition")]
+position = Vector2(288, 322)
+map_id = "town_hall"
+point_id = "town_hall_entry"
+facing = "down"
+target_map_id = "village"
+target_point_id = "town_hall_door"
+
+[node name="antonio_office" parent="." instance=ExtResource("activity")]
+position = Vector2(288, 182)
+map_id = "town_hall"
+point_id = "antonio_office"
+facing = "up"
+activity_id = "administration"
+
+[node name="antonio_hall_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(400, 280)
+map_id = "town_hall"
+point_id = "antonio_hall_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="town_hall_visitor" parent="." instance=ExtResource("activity")]
+position = Vector2(288, 232)
+map_id = "town_hall"
+point_id = "town_hall_visitor"
+facing = "up"
+activity_id = "idle"

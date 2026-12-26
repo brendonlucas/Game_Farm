@@ -1,0 +1,19 @@
+PROCESSAMENTO V1.7 — INSERÇÃO PELA HOTBAR
+Instalar sobre V1.6. Extrair mantendo as pastas, com o Godot fechado.
+
+Clique direito sobre uma máquina, segurando material compatível: insere 1 unidade
+exclusivamente do slot ativo. O limite de 20 inclui o lote ativo e as reservas.
+Material incompatível ou mão vazia: abre a interface, se estiver ao alcance.
+Shift + clique direito: mantém a remoção original, apenas para objeto vazio.
+Composteira: cinco cliques com o mesmo vegetal formam um lote de dois adubos;
+cinco fibras formam um lote de um. Não muda o botão de lotes completos da interface.
+
+A transação é registrada no snapshot do mundo antes da animação, como nas
+operações da V1.6. Nenhuma alteração no formato do save ou nas receitas.
+Arco do ícone: 0,24 s. Reação visual da máquina: 0,20 s. Partículas: 0,18 s.
+Reutiliza o ícone original, sombra e som ui_move. Colisão/sombra da máquina fixas.
+O efeito não bloqueia cliques subsequentes. Nenhum efeito em inserções recusadas.
+Produção em tempo real não depende da animação. Sem novas profissões ou XP.
+
+Teste incluído: godot --headless --path . --script res://tests/test_processor_hotbar.gd
+Teste ainda não executado: Godot não instalado neste ambiente.

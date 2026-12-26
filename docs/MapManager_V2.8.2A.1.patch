@@ -1,0 +1,11 @@
+--- a/scripts/maps/MapManager.gd
++++ b/scripts/maps/MapManager.gd
+@@ -965,7 +965,7 @@
+ 	ctx["player_map"] = NPC_INTERACTION.logical_map(current_map_id())
+ 	ctx["npc_point"] = str(NPCManager.state(id).get("point", ""))
+ 	ctx["story_flags"] = story_flags.duplicate(true)
+-	var selected := NPCManager.relationship_event_by_id(id, ctx, event_id, trigger)
++	var selected: Dictionary = NPCManager.relationship_event_by_id(id, ctx, event_id, trigger)
+ 	if selected.is_empty(): return false
+ 	var panel := NPC_DIALOGUE.new()
+ 	add_child(panel)

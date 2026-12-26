@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/buildings/animal_shop.png" id="1"]
+
+[sub_resource type="RectangleShape2D" id="Footprint"]
+size = Vector2(159, 64)
+
+[node name="AnimalShop" type="StaticBody2D"]
+texture_filter = 1
+collision_layer = 1
+collision_mask = 0
+metadata/building_id = "animal_shop"
+metadata/display_name = "Loja de animais"
+metadata/shop_id = "animals"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+position = Vector2(-96, -192)
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32.0)
+shape = SubResource("Footprint")
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(-20, 20)

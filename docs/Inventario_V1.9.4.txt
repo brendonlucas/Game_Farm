@@ -1,0 +1,23 @@
+FazendaRPG — Inventário V1.9.4 (sobre Crafting V1.9.3)
+
+Instalação: extrair na pasta principal, substituindo os três scripts. Fazer backup.
+
+- Prévia transparente de arraste, ícone pixel art e quantidade com contorno.
+- Soltar sobre o mundo: pilha inteira nos pés do personagem. Soltar sobre UI vazia cancela.
+- Menu de contexto: Dropar habilitado. Lixeira continua apagando itens.
+- Após soltar, fechar inventário, afastar-se mais de 48 unidades do mapa e voltar.
+- Pilhas manuais persistem por mapa no save normal; F6 apenas na sessão.
+- Se a mochila estiver cheia, a sobra permanece no chão. Regadores mantêm água.
+- Limite de segurança: 1000 pilhas manuais por mapa. Não remove itens ao exceder o limite.
+- Drops normais da colheita/mineração mantêm o comportamento anterior.
+
+Testes sugeridos (Godot):
+1. Arrastar 999 itens: ícone sem fundo e contagem legível.
+2. Mover entre mochila/hotbar, soltar em espaço vazio do painel, abas e lixeira.
+3. Soltar fora: slot esvazia, pilha aparece aos pés, sem coleta imediata.
+4. Afastar/retornar: quantidade íntegra; testar inventário cheio e coleta parcial.
+5. Soltar regador parcialmente cheio e recolher: água preservada.
+6. Salvar com pilha no chão, recarregar e recolher uma única vez; salvar novamente.
+7. Testar drops normais de recursos, crafting e tooltips.
+
+Revisão estática apenas: Godot indisponível no ambiente.

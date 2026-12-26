@@ -1,0 +1,39 @@
+PROCESSAMENTO V1.9 — CONSOLIDAÇÃO E REVISÃO
+
+Instalação: extrair na raiz do projeto (onde está project.godot), sobre a V1.8.4.
+Pacote cumulativo: contém os arquivos de todas as versões de Processamento V1.0–V1.8.4,
+na ordem correta, e as correções finais. Não é o projeto completo. Não inclui saves.
+Fazer backup do projeto e do save antes de substituir os arquivos.
+
+Correções:
+- Indicador da fornalha recebe apenas os produtos efetivamente prontos, sem limpar
+  e recriar seus dados a cada quadro. Atualiza quantidades e desaparece ao esvaziar.
+- Início, cancelamento e coleta da fornalha registram inventário e objetos no mesmo
+  snapshot de Saves.current; o autosave já existente continua responsável pelo disco.
+- Inserção visual na fornalha representa minério e demais ingredientes (ex. carvão).
+- Coleta da fornalha reutiliza o efeito visual das máquinas, apenas após sucesso.
+- Removida validação duplicada no avanço de cada máquina; a validação do núcleo permanece.
+- Mantidos os atalhos, limites, receitas, tempos, preços, profissões existentes, iluminação,
+  nomes ao passar o mouse e sombras. Sem profissão/XP novos para processadores.
+- Mantido formato dos saves. Não há produção offline nem durante a pausa.
+
+Balanceamento: valores atuais preservados. Maionese 15->35, queijo 25->55;
+geleias valorizam frutas. Fertilizantes e sementes têm finalidade agrícola;
+processar vegetais exclusivamente para venda geralmente não compensa.
+
+Verificação: 40 pares de receitas e ícones conferidos no banco, 11 PNGs 32x32 RGBA,
+referências dos ganchos de animação e snapshot conferidas estaticamente.
+Testes GDScript incluídos (não executados: Godot indisponível neste ambiente).
+Novo teste: tests/test_processor_final.gd — conservação, cancelamento, coleta,
+serialização JSON e todas as 40 receitas.
+Teste de luz/indicador: tests/test_furnace_light.gd.
+
+Roteiro de teste no jogo:
+1. Iniciar fornalha com minério e carvão; verificar animação e luz. Ao concluir
+   uma barra, conferir balão e quantidade; recolher parcialmente com inventário cheio.
+2. Inserir 20 itens por Shift+esquerdo e tentar o 21º; não deve consumir o material.
+3. Composteira: inserir quatro lotes de abóboras, esperar oito fertilizantes.
+4. Salvar e reabrir com produção parcial, reservas e produtos prontos.
+5. Cancelar fila com espaço e sem espaço; verificar retorno de materiais pendentes.
+6. Abrir interfaces e conferir tempo real; pausar e conferir congelamento do timer.
+7. Verificar nomes/contornos de stations e nomes de drops, luz e sombras.

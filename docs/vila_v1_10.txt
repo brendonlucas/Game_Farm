@@ -1,0 +1,10 @@
+Vila V1.10 — variações sazonais
+Requer Vila V1.1 a V1.9, incluindo as revisões V1.1.1 e V1.2.1.
+Instale sobre a raiz do projeto. Não exclua arquivos.
+
+Primavera usa a arte original. Verão, outono e inverno usam variações derivadas dos sprites nativos de 16 px e ampliadas em 2x por vizinho mais próximo. A arte é provisória, assim como a vila experimental. A água permanece líquida e animada no inverno; não há travessia sobre gelo. O interior das lojas permanece igual.
+
+VillageMap lê season_index do grupo world_time_system e escuta season_changed. A troca afeta exclusivamente a arte exterior. Os TileSets sazonais têm os mesmos IDs, animações, alternativas e polígonos de colisão dos recursos originais. A posição dos objetos e os marcadores de entrada permanecem inalterados. Na demonstração F6 de scenes/world/village.tscn, use 1/2/3/4 para primavera/verão/outono/inverno, F para enquadrar e scroll para zoom. Na partida normal, segue o calendário e as teclas 1–4 não mudam a estação.
+
+Teste automatizado: godot --headless --path . --script res://tests/test_village_seasons_v1_10.gd
+A prévia é uma composição dos recursos do mapa, não captura do Godot. Validação em engine ainda pendente.

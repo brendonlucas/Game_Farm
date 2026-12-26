@@ -1,0 +1,80 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/NPCLocation.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npcs/NPCController.gd" id="2"]
+
+[node name="NPCFoundationDemo" type="Node2D"]
+
+[node name="Background" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 760, 0, 760, 440, 0, 440)
+color = Color(0.18, 0.22, 0.17, 1)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 732.0
+theme_override_font_sizes/font_size = 25
+text = "NPCs V1.1 • Demonstração de marcadores"
+
+[node name="Help" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 58.0
+offset_right = 732.0
+text = "Apenas visualização. Não altera nenhum save.\nOs sprites representam NPCs provisórios; ainda não caminham."
+
+[node name="Path" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(75, 168, 685, 168, 685, 220, 406, 220, 406, 370, 354, 370, 354, 220, 75, 220)
+color = Color(0.53, 0.44, 0.3, 1)
+
+[node name="PontosNPC" type="Node2D" parent="."]
+
+[node name="merchant_home" type="Marker2D" parent="PontosNPC"]
+position = Vector2(185, 190)
+script = ExtResource("1")
+point_id = "merchant_home"
+
+[node name="resident_home" type="Marker2D" parent="PontosNPC"]
+position = Vector2(575, 190)
+script = ExtResource("1")
+point_id = "resident_home"
+
+[node name="town_square" type="Marker2D" parent="PontosNPC"]
+position = Vector2(380, 340)
+script = ExtResource("1")
+point_id = "town_square"
+
+[node name="SquareLabel" type="Label" parent="."]
+offset_left = 290.0
+offset_top = 375.0
+offset_right = 470.0
+horizontal_alignment = 1
+text = "town_square"
+
+[node name="MerchantHomeLabel" type="Label" parent="."]
+offset_left = 95.0
+offset_top = 222.0
+offset_right = 275.0
+horizontal_alignment = 1
+text = "merchant_home"
+
+[node name="ResidentHomeLabel" type="Label" parent="."]
+offset_left = 485.0
+offset_top = 222.0
+offset_right = 665.0
+horizontal_alignment = 1
+text = "resident_home"
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Merchant" type="CharacterBody2D" parent="NPCs"]
+script = ExtResource("2")
+npc_id = "test_merchant"
+preview_only = true
+show_debug_marker = true
+
+[node name="Resident" type="CharacterBody2D" parent="NPCs"]
+script = ExtResource("2")
+npc_id = "test_resident"
+preview_only = true
+show_debug_marker = true

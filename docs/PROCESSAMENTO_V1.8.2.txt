@@ -1,0 +1,14 @@
+Processamento V1.8.2 — Fornalhas com ícones prontos e animação de inserção
+
+Base: aplicar sobre a V1.8.1.
+
+Novidades:
+- Fornalhas agora exibem um indicador flutuante com o item pronto e a quantidade,
+  no mesmo estilo das máquinas de processamento.
+- Ao iniciar uma produção na fornalha, agora toca uma animação visual de envio do item
+  até a estação, seguida de uma pequena reação visual da própria fornalha.
+- A reação visual da fornalha não altera colisão, base, sombra nem posição lógica.
+
+Arquivos incluídos:
+- scripts/world/StationVisual.gd
+- scripts/world/PlaceableManager.gd

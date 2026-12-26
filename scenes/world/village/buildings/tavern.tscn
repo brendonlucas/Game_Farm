@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/buildings/tavern.png" id="1"]
+
+[sub_resource type="RectangleShape2D" id="Footprint"]
+size = Vector2(159, 64)
+
+[node name="Tavern" type="StaticBody2D"]
+texture_filter = 1
+collision_layer = 1
+collision_mask = 0
+metadata/building_id = "tavern"
+metadata/display_name = "Taverna"
+metadata/shop_id = "tavern"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+position = Vector2(-96, -192)
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32.0)
+shape = SubResource("Footprint")
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(-33, 20)

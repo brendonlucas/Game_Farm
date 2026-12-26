@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dqa3xs7innv7w"]
+
+[ext_resource type="Script" uid="uid://p8o720f81q1w" path="res://scripts/world/BushResource.gd" id="1"]
+[ext_resource type="Script" uid="uid://b27wtovdvgafj" path="res://scripts/world/LootEntry.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://d2wfu0qke8a6v" path="res://assets/world/bushes/grass_a.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b8gekd88pqbd0" path="res://assets/world/bushes/grass_b.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://b213kqnd112f6" path="res://assets/world/trees/leaf.png" id="5"]
+
+[sub_resource type="Resource" id="Loot_0"]
+script = ExtResource("2")
+item_id = "fibra"
+
+[sub_resource type="Resource" id="Loot_1"]
+script = ExtResource("2")
+item_id = "graveto"
+max_amount = 2
+chance_percent = 0.0
+
+[sub_resource type="Resource" id="Loot_2"]
+script = ExtResource("2")
+item_id = "semente_silvestre"
+max_amount = 1
+chance_percent = 10.0
+
+[node name="TallGrass" type="Node2D" unique_id=208909151]
+texture_filter = 1
+script = ExtResource("1")
+walk_through = true
+alternate_texture = ExtResource("4")
+leaf_texture = ExtResource("5")
+resource_name = "Mato alto"
+required_tool = "foice"
+resistance = 1
+reward_xp = 2
+custom_texture = ExtResource("3")
+loot_table = Array[Resource]([SubResource("Loot_0"), SubResource("Loot_1"), SubResource("Loot_2")])
+respawn_seconds = 1.0
+texture_scale = 1.0

@@ -1,0 +1,18 @@
+FAZENDARPG — VILA V1.9 / COMÉRCIO NOS ESTABELECIMENTOS
+Dependências: Vila V1.8, Economia V1.10.4 e V1.11, e patches anteriores.
+
+Na partida normal, entre em um estabelecimento e aproxime-se do balcão.
+Pressione a tecla configurada para interagir (F por padrão). O comércio usa
+os mesmos catálogos, estoque, preços, inventário e histórico do sistema Economia.
+Loja geral: agriculture; carpintaria: carpenter; ferraria: blacksmith;
+loja de animais: animals; taverna: tavern. Pesca reservada para a praia.
+Animais vivos e construções são acessíveis pelos botões já existentes.
+O jogo fica pausado durante a compra/venda, inclusive nos subpainéis.
+Esc retorna do subpainel ao catálogo; Esc ou X fecha a loja e retoma o jogo.
+A abertura por balcão não exige NPC nem altera o estado da localização.
+Sem horários de atendimento nesta etapa; o acesso é provisório.
+Nenhum preço, item, regra econômica ou dado de save foi alterado.
+
+Teste: godot --headless --path . --script res://tests/test_village_trade_v1_9.gd
+Verificação manual: abrir cada loja pelo balcão, comprar/vender, voltar de
+animais/construções, fechar com Esc e conferir movimentação, estoque e relógio.

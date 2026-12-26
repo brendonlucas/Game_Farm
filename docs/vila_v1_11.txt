@@ -1,0 +1,13 @@
+VILA V1.11 — AMBIENTAÇÃO E POLIMENTO
+Requer os patches de vila até V1.10 e os sistemas anteriores do projeto.
+- 11 postes acendem gradualmente seguindo os horários de luz de cada estação.
+- 4 quadros de brilho/fluxo da fonte; no inverno o efeito e o som da fonte param.
+- Fumaça em 6 chaminés, com horários e condições por tipo de prédio.
+- Vagalumes locais em noites sem chuva/neve, exceto inverno.
+- Áudio posicional da fonte e de dois pontos do rio, no bus Ambience. Os WAVs são síntese procedural, não gravações de campo.
+- Efeitos externos desligados em interiores; nenhum novo CanvasModulate na partida normal.
+- Uma atualização central a cada 0,1s; sem alocação de partículas por frame ou reconstrução do mapa. Luzes sem sombras físicas.
+- F6 em scenes/world/village.tscn: N alterna dia/noite, M ativa/desativa som (inicialmente mudo), 1–4 estações, F visão geral, WASD/setas e scroll mantidos.
+- Sem alterações de geografia, colisões, regras econômicas ou save.
+Teste disponível: godot --headless --path . --script res://tests/test_village_ambience_v1_11.gd
+A validação em runtime ainda deve ser realizada no Godot.

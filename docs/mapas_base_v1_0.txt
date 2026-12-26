@@ -1,0 +1,49 @@
+FAZENDARPG — MAPAS BASE V1.0
+Instalação: extraia na raiz, depois de NPCs V1.14. Somente MapManager.gd foi modificado.
+Se você já editou MapManager.gd, faça backup e mescle a integração, não sobrescreva seu trabalho.
+Nenhum arquivo do seu mapa manual, da fazenda ou da vila experimental foi substituído.
+
+TESTE: carregue uma partida normal na fazenda; três pontos provisórios ficam perto da posição inicial.
+Pressione a tecla de interação configurada (normalmente F) junto a uma placa amarela.
+O fade existente transporta o mesmo jogador para a chegada correspondente no destino.
+Um aviso central superior mostra o nome do mapa por cerca de três segundos.
+As nove cenas externas ficam em scenes/world/regions/. A fazenda atual é scenes/world/test_map.tscn.
+Cada cena tem Ground, Paths, Decoration e Above (TileMapLayer), Objects, NPCPoints,
+DefaultSpawn, Bounds e MapTransitions. TemporaryFloor é apenas um fundo temporário.
+Substitua o TileSet provisório por seus assets e pinte as camadas no editor.
+Ajuste map_size, TemporaryFloor e as quatro colisões Bounds caso mude o tamanho.
+Cada Marker2D em MapTransitions tem metadata/target_map e um filho Arrival.
+Mover a saída e o Arrival é suficiente; mantenha os IDs e as chegadas livres de colisão.
+Para a fazenda, instancie farm_transitions.tscn no seu mapa com nome FarmTransitionTemplate;
+o gerenciador usa essa instância editada em vez da provisória. Alternativamente crie
+MapTransitions diretamente na raiz do mapa da fazenda com os mesmos marcadores.
+Os pontos amarelos usam F, não a caminhada automática. Não há portais em uma direção só.
+
+CONEXÕES (TODAS BIDIRECIONAIS):
+Montanha <-> Floresta
+Floresta <-> Vila
+Floresta <-> Caminho entre vila e fazenda
+Floresta <-> Bosque do laguinho
+Bosque do laguinho <-> Fazenda
+Vila <-> Caminho entre vila e fazenda
+Vila <-> Caminho entre vila e lago
+Vila <-> Praia
+Caminho entre vila e fazenda <-> Fazenda
+Caminho entre vila e fazenda <-> Caminho entre vila e lago
+Caminho entre vila e lago <-> Lago
+Lago <-> Fazenda
+Lago <-> Caverna de mineração
+
+A vila vazia nova substitui a experimental APENAS como destino da partida; a cena antiga fica intacta.
+Para reativar interiores, instancie os prédios existentes em Objects, com metadata/building_id
+já utilizada pelo projeto e Marker2D Entrance. Não há lojas/objetos/NPCs na nova base.
+NPCPoints é reservado para seus marcadores futuros; NPCs não são gerados neste patch.
+O save legado da vila é migrado para DefaultSpawn (ou interior se houver entrada configurada).
+O campo village_location recebe region_id e posição local; x/y continuam guardando a posição segura na fazenda.
+A fazenda permanece carregada para manter produção/relógio. As regiões externas são descarregadas na saída.
+Ferramentas, descarte de itens e outras ações agrícolas continuam bloqueadas fora da fazenda,
+como no sistema anterior; coleta, pesca e mineração nas regiões novas serão integradas depois.
+Não houve teste de execução no Godot neste ambiente.
+
+Teste de estrutura opcional: godot --headless --path . --script res://tests/test_region_links.gd
+Abra as cenas no editor para montar; o teste de viagem é pela partida normal, não pelo F6 das bases.

@@ -1,0 +1,223 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/VillageShopInterior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/village/interiors/v235_carvalho_floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/cama_casal.png" id="bed"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/armario.png" id="ward"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/estante.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/mesa_madeira.png" id="table"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/banco_madeira.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/bau_madeira.png" id="chest"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/carpentry/vaso_madeira.png" id="pot"]
+[ext_resource type="Texture2D" path="res://assets/world/placeables/stations/bancada_trabalho.png" id="workbench"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_transition.tscn" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_activity.tscn" id="activity"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/markers/npc_navigation_area.tscn" id="nav"]
+
+[node name="CarvalhoHouse" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1")
+room_size = Vector2(576, 384)
+metadata/building_id = "carvalho_house"
+metadata/display_name = "Casa de Matheus e Liza"
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -6
+texture = ExtResource("floor")
+centered = false
+
+[node name="CoupleBed" type="StaticBody2D" parent="."]
+position = Vector2(116, 152)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-30, -42, 60, 42)
+
+[node name="Sprite" type="Sprite2D" parent="CoupleBed"]
+texture = ExtResource("bed")
+centered = false
+position = Vector2(-32, -64)
+
+[node name="Wardrobe" type="StaticBody2D" parent="."]
+position = Vector2(218, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22, -22, 44, 22)
+
+[node name="Sprite" type="Sprite2D" parent="Wardrobe"]
+texture = ExtResource("ward")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="Bookshelf" type="StaticBody2D" parent="."]
+position = Vector2(400, 120)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="Bookshelf"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="LizaDesk" type="StaticBody2D" parent="."]
+position = Vector2(472, 174)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="LizaDesk"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="MatheusBench" type="StaticBody2D" parent="."]
+position = Vector2(384, 222)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-20, -16, 40, 16)
+
+[node name="Sprite" type="Sprite2D" parent="MatheusBench"]
+texture = ExtResource("workbench")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="WoodChest" type="StaticBody2D" parent="."]
+position = Vector2(498, 222)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-13, -18, 26, 18)
+
+[node name="Sprite" type="Sprite2D" parent="WoodChest"]
+texture = ExtResource("chest")
+centered = false
+position = Vector2(-16, -32)
+
+[node name="KitchenShelf" type="StaticBody2D" parent="."]
+position = Vector2(64, 280)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-22, -20, 44, 20)
+
+[node name="Sprite" type="Sprite2D" parent="KitchenShelf"]
+texture = ExtResource("book")
+centered = false
+position = Vector2(-24, -48)
+
+[node name="KitchenTable" type="StaticBody2D" parent="."]
+position = Vector2(132, 280)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="KitchenTable"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="DiningTable" type="StaticBody2D" parent="."]
+position = Vector2(288, 278)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -18, 42, 18)
+
+[node name="Sprite" type="Sprite2D" parent="DiningTable"]
+texture = ExtResource("table")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="LivingBench" type="StaticBody2D" parent="."]
+position = Vector2(472, 308)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-21, -14, 42, 14)
+
+[node name="Sprite" type="Sprite2D" parent="LivingBench"]
+texture = ExtResource("bench")
+centered = false
+position = Vector2(-24, -32)
+
+[node name="Plant" type="StaticBody2D" parent="."]
+position = Vector2(535, 280)
+collision_layer = 1
+collision_mask = 0
+metadata/footprint = Rect2(-10, -16, 20, 16)
+
+[node name="Sprite" type="Sprite2D" parent="Plant"]
+texture = ExtResource("pot")
+centered = false
+position = Vector2(-16, -32)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(288, 192)
+enabled = false
+
+[node name="NPCNavigationArea" parent="." instance=ExtResource("nav")]
+map_id = "carvalho_house"
+bounds = Rect2(0, 0, 576, 384)
+cell_size = 8
+agent_radius = 12.0
+
+[node name="carvalho_entry" parent="." instance=ExtResource("transition")]
+position = Vector2(288, 322)
+map_id = "carvalho_house"
+point_id = "carvalho_entry"
+facing = "down"
+target_map_id = "village"
+target_point_id = "carvalho_house_door"
+
+[node name="matheus_home" parent="." instance=ExtResource("activity")]
+position = Vector2(96, 202)
+map_id = "carvalho_house"
+point_id = "matheus_home"
+facing = "up"
+activity_id = "home"
+
+[node name="liza_home" parent="." instance=ExtResource("activity")]
+position = Vector2(144, 202)
+map_id = "carvalho_house"
+point_id = "liza_home"
+facing = "up"
+activity_id = "home"
+
+[node name="matheus_bed" parent="." instance=ExtResource("activity")]
+position = Vector2(96, 174)
+map_id = "carvalho_house"
+point_id = "matheus_bed"
+facing = "up"
+activity_id = "sleep"
+
+[node name="liza_bed" parent="." instance=ExtResource("activity")]
+position = Vector2(136, 174)
+map_id = "carvalho_house"
+point_id = "liza_bed"
+facing = "up"
+activity_id = "sleep"
+
+[node name="matheus_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(246, 280)
+map_id = "carvalho_house"
+point_id = "matheus_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="liza_meal" parent="." instance=ExtResource("activity")]
+position = Vector2(330, 280)
+map_id = "carvalho_house"
+point_id = "liza_meal"
+facing = "up"
+activity_id = "meal"
+
+[node name="matheus_hobby" parent="." instance=ExtResource("activity")]
+position = Vector2(384, 248)
+map_id = "carvalho_house"
+point_id = "matheus_hobby"
+facing = "up"
+activity_id = "woodcarving"
+
+[node name="liza_hobby" parent="." instance=ExtResource("activity")]
+position = Vector2(472, 200)
+map_id = "carvalho_house"
+point_id = "liza_hobby"
+facing = "up"
+activity_id = "design"

@@ -1,0 +1,15 @@
+Processamento V1.8.1 — Animações de craft nas stations
+
+Base: aplicar sobre a V1.8.
+
+Alterações:
+- As estações de craft instantâneo (bancada de trabalho, ferreiro I, ferreiro II,
+  carpintaria e estação de culinária) agora mostram animação mais evidente ao fabricar.
+- O pulso visual existente foi mantido e ganhou uma mexida vertical curta na sprite,
+  sem mover colisão, sombra, base ou posição lógica do objeto.
+- A animação continua sendo disparada apenas quando a fabricação instantânea é concluída
+  com sucesso.
+- Processadores e fornalhas não tiveram seu comportamento alterado neste patch.
+
+Arquivos incluídos:
+- scripts/world/StationVisual.gd

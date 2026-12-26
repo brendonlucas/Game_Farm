@@ -1,0 +1,9 @@
+Processamento V1.8.3 — Inserção visual nas bancadas de fabricação
+Base: V1.8.2 (com os patches anteriores instalados).
+Bancada de trabalho, ferreiros I/II, carpintaria e culinária:
+- Após craft bem-sucedido, os ingredientes saltam do jogador à bancada.
+- Até cinco ícones representativos, um por tipo de material.
+- Ao chegar, pulso de trabalho existente, partículas e som.
+- Sem alteração no resultado, inventário, XP, colisão, tempo ou save.
+- Craft manual, fornalhas e processadores preservados.
+- Revisão estática; requer teste no Godot.

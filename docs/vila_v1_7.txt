@@ -1,0 +1,6 @@
+V1.7 — exploração e transição Fazenda ↔ Vila
+Pré-requisitos: todas as atualizações anteriores, inclusive Vila V1.6 e Economia V1.11.
+Entre numa partida pela tela normal do jogo. Perto do ponto inicial da fazenda (702,-190, coordenada dos pés), procure a indicação Vila → e pressione a tecla de interação (F por padrão). A saída de retorno fica no caminho oeste da vila, perto do marcador Farm. A câmera segue o jogador e respeita os limites do mapa. A cena village.tscn também continua disponível em modo demonstração por F6.
+O mapa da fazenda permanece residente; relógio, máquinas e animais continuam na mesma sessão. Ferramentas agrícolas, montaria, acompanhamento de animais e descarte de itens no chão da vila ficam bloqueados provisoriamente. Inventário, pausa, HUD e salvamento continuam disponíveis. Salvar na vila registra coordenadas locais e mantém a posição da fazenda como fallback. Desmaio usa a recuperação na fazenda.
+As outras saídas e os estabelecimentos são reservados para etapas futuras. A geometria da vila ainda é experimental.
+Teste recomendado: entrar/sair, atravessar ambas as pontes, testar água/rochas/casas/limites, salvar e reabrir na vila, desmaiar na vila, conferir máquinas e galinheiro após retornar. Nenhuma exclusão.
